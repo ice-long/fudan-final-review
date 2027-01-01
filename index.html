@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8 关理解导学闯关站 · 三门专业课 60 分稳过攻略</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --cn: #2563eb;
+  --cn-bg: #eff6ff;
+  --oo: #7c3aed;
+  --oo-bg: #f5f3ff;
+  --se: #059669;
+  --se-bg: #ecfdf5;
+  --warn: #d97706;
+  --warn-bg: #fffbeb;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --ok: #16a34a;
+  --ok-bg: #f0fdf4;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --radius: 16px;
+}
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --cn-bg: rgba(37,99,235,0.18);
+  --oo-bg: rgba(124,58,237,0.18);
+  --se-bg: rgba(5,150,105,0.18);
+  --warn-bg: rgba(217,119,6,0.18);
+  --danger-bg: rgba(220,38,38,0.18);
+  --ok-bg: rgba(22,163,74,0.18);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  padding-bottom: 64px;
+  transition: background .25s, color .25s;
+}
+a { color: inherit; text-decoration: none; }
+
+/* Top Site Nav */
+.site-bar {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #fff;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.site-brand {
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.site-link {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.12);
+  color: #e2e8f0;
+  transition: .2s;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.site-link:hover { background: rgba(255,255,255,0.22); }
+.site-link.active {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+/* Sticky Progress & Stage Capsules */
+.sticky-hud {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(15,23,42,0.05);
+  padding: 12px 16px;
+}
+.hud-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.progress-label {
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.progress-track {
+  flex: 1;
+  min-width: 140px;
+  max-width: 320px;
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #22c55e);
+  width: 0%;
+  transition: width .35s ease;
+}
+.hud-actions {
+  display: flex;
+  gap: 8px;
+}
+.btn-mini {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-mini:hover { opacity: 0.85; }
+
+.stage-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.pill:hover { transform: translateY(-1px); border-color: var(--muted); }
+.pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.pill[data-course="cn"] .dot { background: var(--cn); }
+.pill[data-course="oo"] .dot { background: var(--oo); }
+.pill[data-course="se"] .dot { background: var(--se); }
+.pill.active {
+  background: #1e293b;
+  color: #fff;
+  border-color: #1e293b;
+}
+body.dark .pill.active {
+  background: #38bdf8;
+  color: #0f172a;
+  border-color: #38bdf8;
+}
+.pill.cleared {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.pill.cleared.active {
+  background: var(--ok);
+  color: #fff;
+}
+
+/* Main Container */
+.container {
+  max-width: 980px;
+  margin: 22px auto 0;
+  padding: 0 16px;
+}
+
+/* Stage Hero Banner */
+.stage-hero {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.stage-hero::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6px;
+}
+.stage-hero.cn::before { background: var(--cn); }
+.stage-hero.oo::before { background: var(--oo); }
+.stage-hero.se::before { background: var(--se); }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tag.cn { background: var(--cn-bg); color: var(--cn); }
+.tag.oo { background: var(--oo-bg); color: var(--oo); }
+.tag.se { background: var(--se-bg); color: var(--se); }
+.tag.fire { background: var(--warn-bg); color: var(--warn); }
+.tag.cleared-badge { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+.stage-hero h1 {
+  font-size: 22px;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+.stage-hero .subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Teaching Cards */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.card h2 {
+  font-size: 17px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scene-box {
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warn);
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+.scene-box strong.scene-title {
+  color: var(--warn);
+  display: block;
+  margin-bottom: 4px;
+}
+.term-list {
+  display: grid;
+  gap: 10px;
+}
+.term-item {
+  background: var(--surface-2);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.term-head {
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+.literal {
+  color: var(--cn);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+body.dark .literal { color: #60a5fa; }
+.hl-red {
+  color: var(--danger);
+  font-weight: 900;
+  background: var(--danger-bg);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+.hl-green {
+  color: var(--ok);
+  font-weight: 800;
+}
+.hl-purple {
+  color: var(--oo);
+  font-weight: 800;
+}
+body.dark .hl-purple { color: #c4b5fd; }
+
+/* Abbreviation chips */
+.abbr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.abbr-chip {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.abbr-word {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+.key-letter {
+  color: #fff;
+  background: var(--danger);
+  padding: 1px 5px;
+  border-radius: 5px;
+  margin: 0 1px;
+}
+
+/* Step-by-step math blocks */
+.math-block {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.math-block h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: var(--cn);
+}
+body.dark .math-block h3 { color: #60a5fa; }
+.vocab-pill {
+  background: var(--cn-bg);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  margin-bottom: 10px;
+}
+.step-line {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  align-items: flex-start;
+}
+.step-num {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cn);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+  background: rgba(100,116,139,0.12);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+/* Compact Exam Score Tables */
+.exam-table-wrap {
+  overflow-x: auto;
+  margin: 10px 0;
+}
+table.exam-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  background: var(--surface);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+table.exam-table th, table.exam-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+}
+table.exam-table th {
+  background: var(--surface-2);
+  font-weight: 800;
+}
+
+/* SVG Wrapper */
+.svg-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+  overflow-x: auto;
+  color: #1e293b;
+}
+.svg-box svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.callout-tip {
+  background: var(--se-bg);
+  border-left: 4px solid var(--se);
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-top: 10px;
+}
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--cn);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+.cta-link:hover { opacity: 0.92; }
+
+/* Quiz Section */
+.quiz-section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--border);
+  margin-top: 20px;
+}
+.quiz-section.cleared-box {
+  border-color: var(--ok);
+}
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.quiz-header h2 {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.q-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 14px;
+  background: var(--surface-2);
+}
+.q-stem {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.q-source {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-left: 6px;
+}
+.q-options {
+  display: grid;
+  gap: 8px;
+}
+.q-opt {
+  text-align: left;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .15s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.q-opt:hover { border-color: var(--cn); }
+.q-opt .opt-key {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-weight: 800;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.q-opt.correct {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: var(--ok);
+  font-weight: 700;
+}
+.q-opt.correct .opt-key { background: var(--ok); color: #fff; }
+.q-opt.wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-weight: 700;
+}
+.q-opt.wrong .opt-key { background: var(--danger); color: #fff; }
+.q-feedback {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  display: none;
+}
+.q-feedback.show { display: block; }
+.q-feedback.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid rgba(22,163,74,0.3); }
+.q-feedback.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(220,38,38,0.3); }
+
+/* Stage Footer Nav */
+.stage-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.nav-btn {
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.nav-btn.primary {
+  background: var(--cn);
+  border-color: var(--cn);
+  color: #fff;
+}
+.nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.clear-banner {
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok);
+  color: var(--ok);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 800;
+  text-align: center;
+  margin-top: 14px;
+  display: none;
+}
+.clear-banner.show { display: block; }
+
+@media (max-width: 640px) {
+  .stage-hero { padding: 16px; }
+  .stage-hero h1 { font-size: 19px; }
+  .card, .quiz-section { padding: 15px; }
+  .abbr-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="site-bar">
+  <div class="site-brand">🎯 三门课 60 分稳过工作台</div>
+  <div class="site-links">
+    <a class="site-link active" href="index.html">① 8 关理解导学</a>
+    <a class="site-link" href="quiz.html">② 全量秒杀刷题站</a>
+    <a class="site-link" href="demo.html">③ CRC/PERT 交互演草纸</a>
+    <button class="site-link" id="darkToggle" title="切换护眼深色模式">🌙 护眼</button>
+  </div>
+</nav>
+
+<header class="sticky-hud">
+  <div class="hud-inner">
+    <div class="hud-top">
+      <div class="progress-label">
+        <span id="progressText">已通关 0 / 8 关</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="hud-actions">
+        <button class="btn-mini" id="resetStageBtn">重做本关题</button>
+        <button class="btn-mini" id="resetAllBtn">清空全部进度</button>
+      </div>
+    </div>
+    <div class="stage-pills" id="stagePills"></div>
+  </div>
+</header>
+
+<main class="container" id="stageMount"></main>
+
+<script>
+const STORAGE_KEY = 'fudan_final_8stages_v1';
+
+const STAGES = [
+  {
+    id: 1,
+    course: 'cn',
+    courseName: '计算机网络',
+    shortTitle: '1. 设备与七层',
+    title: '第 1 关：网络 4 件套设备 + OSI/TCP-IP 快递分层',
+    subtitle: '作业原题重复出现 15+ 次的超级送分大户！用一趟上海寄北京的快递彻底打通',
+    roi: '预计覆盖计网卷面 20~25 分',
+    lessonHTML: `
+      <div class="card">
+        <h2>🚚 生活画面：从上海发数据到北京遇到的 4 个麻烦</h2>
+        <div class="scene-box">
+          <strong class="scene-title">一句话因果画面</strong>
+          电信号顺着网线从上海跑到北京，会依次遇到 4 个麻烦：①跑太远信号没劲了 → 找<strong>信号放大器</strong>；②本楼广播太吵怕传到隔壁楼 → 找<strong>本地门卫</strong>；③出了小区遇到无数岔路口不知道走哪条 → 找<strong>岔路口导航站</strong>；④到了目的地发现对方用的协议语言体系完全不同 → 找<strong>跨体系高级翻译官</strong>！
+        </div>
+        <div class="term-list">
+          <div class="term-item">
+            <div class="term-head">① 第 1 层（物理层）：中继器 / 转发器 / 集线器 <span class="literal">（拆字：中继 = 中途接力，只给电信号续命，不懂地址）</span></div>
+            <div>只干一件事：放大整形电信号、连接相同类型的网段。作业高频考：<strong>中继器/转发器 → 物理层</strong>；星型局域网连服务器与工作站 → <strong>集线器</strong>。</div>
+          </div>
+          <div class="term-item">
+            <div class="term-head">② 第 2 层（数据链路层）：网桥 / 桥接器 / 交换机 <span class="literal">（拆字：网桥 = 连两段链路的桥，看 MAC 门牌过滤）</span></div>
+            <div>认识网卡物理地址（MAC），能隔离本楼冲突、<strong>支持即插即用</strong>、能<strong>对不同格式的帧进行重组</strong>，但<strong>没有</strong>跨网路由选路功能。传输单位叫<strong>帧（Frame）</strong>。</div>
+          </div>
+          <div class="term-item">
+            <div class="term-head">③ 第 3 层（网络层 / 网际层）：路由器 <span class="literal">（拆字：路由 = 选路走哪条）</span></div>
+            <div>看 <strong>IP 地址</strong>，靠路由表存“目的网络 + <strong>下一个路由器的 IP 地址</strong>”（不是完整路径！），在不同网络之间<strong>存储转发分组</strong>，提供网络层协议转换。</div>
+          </div>
+          <div class="term-item">
+            <div class="term-head">④ 第 4 层及以上（传输层及高层）：网关 <span class="literal">（拆字：网关 = 跨体系海关大门）</span></div>
+            <div>专治“两边协议体系完全不同”，负责<strong>传输层及其以上各层（高层）协议转换</strong>！看到题干“第三层以上 / 传输层及以上 / 高层协议转换”→ 闭眼选<strong>网关</strong>。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📦 OSI 七层 vs TCP/IP 四层：只记 5 个必考高频坑</h2>
+        <div class="scene-box">
+          <strong class="scene-title">对照记忆（从底往上 = 快递从马路到收件人手里）</strong>
+          TCP/IP 只有 <strong>4 层</strong>（从低到高）：<strong>主机-网络层 → 互连层(网际层) → 传输层 → 应用层</strong>。<br>
+          OSI 有 <strong>7 层</strong>：物理层(比特流) → 数据链路层(帧，含 MAC 介质访问控制子层) → 网络层(路径选择/分组) → 传输层(进程端到端) → 会话层 → <strong>表示层(加密/压缩/格式翻译)</strong> → 应用层。
+        </div>
+        <div class="term-list">
+          <div class="term-item"><strong>🔥 易错对比：</strong>问“解决<strong>计算机之间</strong>通信” → 选<strong>网际层（IP找机器）</strong>；问“提供<strong>应用进程之间端-端</strong>连接” → 选<strong>传输层（TCP/UDP找软件）</strong>！</div>
+          <div class="term-item"><strong>🔥 协议三要素：</strong><span class="hl-red">语法</span>（格式长啥样）、<span class="hl-red">语义</span>（每字段啥意思）、<span class="hl-red">时序/同步</span>（谁先发谁后发）。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔤 英文缩写“只盯 1 个关键字母”秒杀卡</h2>
+        <div class="abbr-grid">
+          <div class="abbr-chip"><div class="abbr-word">T<span class="key-letter">C</span>P</div>盯 <b>C</b> = Connect/Control → 面向连接、可靠，和 UDP 同属<strong>传输层</strong></div>
+          <div class="abbr-chip"><div class="abbr-word">D<span class="key-letter">N</span>S</div>盯 <b>N</b> = Name(名字) → <strong>域名 → IP</strong> 映射，属于<strong>应用层</strong></div>
+          <div class="abbr-chip"><div class="abbr-word"><span class="key-letter">H</span>TTP</div>盯 <b>H</b> = Hypertext(网页) → 浏览器和 WWW 传网页</div>
+          <div class="abbr-chip"><div class="abbr-word">I<span class="key-letter">M</span>AP / <span class="key-letter">S</span>MTP</div><b>S</b>MTP(Send)发邮件；I<b>M</b>AP 收邮件</div>
+          <div class="abbr-chip"><div class="abbr-word"><span class="key-letter">T</span>elnet / <span class="key-letter">F</span>TP</div><b>T</b>elnet 远程登录命令；<b>F</b>TP 文件传输</div>
+          <div class="abbr-chip"><div class="abbr-word"><span class="key-letter">M</span>AC</div>盯 <b>M</b> = Media(介质) → <strong>介质访问控制</strong>子层</div>
+        </div>
+      </div>
+    `,
+    questions: [
+      {
+        id: 's1_q1',
+        source: '计网作业 #3 / #54 / #90（考了3次！）',
+        stem: '提供传输层及其以上各层之间协议转换的网间连接器是（  ）',
+        options: ['A. 转发器', 'B. 网桥', 'C. 路由器', 'D. 网关'],
+        answer: 3,
+        explain: '网关 = 跨体系海关翻译官，专门管传输层及以上（高层）协议转换；转发器是物理层，网桥是链路层，路由器是网络层。'
+      },
+      {
+        id: 's1_q2',
+        source: '计网作业 #15',
+        stem: '在 OSI 七层协议参考模型中，可以完成加密功能的是（  ）',
+        options: ['A. 物理层', 'B. 传输层', 'C. 会话层', 'D. 表示层'],
+        answer: 3,
+        explain: '“表示”= 数据的表现形式（加密解密、压缩解压、编码转换），所以加密在表示层！'
+      },
+      {
+        id: 's1_q3',
+        source: '计网作业 #19 / #26 / #32 / #96（考了4次！）',
+        stem: '以下属于物理层的设备是（  ）',
+        options: ['A. 中继器', 'B. 以太网交换机', 'C. 桥', 'D. 网关'],
+        answer: 0,
+        explain: '中继 = 中途接力，只负责物理层把衰减的电信号放大整形；交换机和桥是链路层，网关是高层。'
+      },
+      {
+        id: 's1_q4',
+        source: '计网作业 #52 / #51（考了2次！）',
+        stem: '提供网络层的协议转换，并在不同网络之间存储和转发分组的网间连接器是（  ）',
+        options: ['A. 转发器', 'B. 网桥', 'C. 路由器', 'D. 网关'],
+        answer: 2,
+        explain: '路由 = 选路！看到“网络层 + 存储转发分组”直接锁定路由器。'
+      },
+      {
+        id: 's1_q5',
+        source: '计网作业 #97 / #157（考了2次！）',
+        stem: '下列协议中，属于 TCP/IP 参考模型应用层的是（  ）',
+        options: ['A. DNS', 'B. ICMP', 'C. ARP', 'D. RARP'],
+        answer: 0,
+        explain: 'DNS 盯 N(Name 域名解析) 属于应用层；ICMP、ARP、RARP 都是底层网际层/网络层协议。'
+      }
+    ]
+  },
+  {
+    id: 2,
+    course: 'cn',
+    courseName: '计算机网络',
+    shortTitle: '2. 交换·ATM·安全',
+    title: '第 2 关：三大数据交换 + 帧中继/ATM + 双工与网络安全',
+    subtitle: '把最爱混淆的电路/报文/分组交换、帧中继、ATM 和安全攻击用物流画面一锅端',
+    roi: '预计覆盖计网卷面 20 分',
+    lessonHTML: `
+      <div class="card">
+        <h2>🚄 生活画面：寄货到外地的 3 种物流方式（数据交换）</h2>
+        <div class="scene-box">
+          <strong class="scene-title">一句话因果画面</strong>
+          发数据不像瞬移，中间站点怎么转手有 3 种套路：①直接包下一条专用铁轨，说完再拆（<strong>电路交换</strong>）；②整箱大货物不拆封，每到一站全卸进仓库再装车（<strong>报文交换</strong>）；③把大货拆成标准小纸箱贴编号各自飞跑，到了再拼（<strong>分组交换</strong>）。
+        </div>
+        <div class="term-list">
+          <div class="term-item">
+            <div class="term-head">① 电路/线路交换 <span class="literal">（拆字：先铺电路独占，打电话模式）</span></div>
+            <div>实时性好、传输迅速、数据<strong>不易丢失</strong>（作业坑：说“电路交换数据较易丢失”是错的！），但信道利用率低。</div>
+          </div>
+          <div class="term-item">
+            <div class="term-head">② 报文交换 <span class="literal">（拆字：整封报文“存储-转发”，长度不限）</span></div>
+            <div>可一封信发给多个目的地、可做速率/代码转换；但整包排队时延大 → <strong>绝不适用于语音或实时交互连接</strong>！</div>
+          </div>
+          <div class="term-item">
+            <div class="term-head">③ 分组交换 <span class="literal">（拆字：切分成固定上限的小组包）</span></div>
+            <div><strong>公用数据网（考3次！）</strong>和<strong>以太网</strong>都采用分组交换！分为<strong>虚电路</strong>（先订路线）和<strong>数据报</strong>（每包独立找路）两种。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚡ 帧中继、ATM、双工与网络安全 4 句快打</h2>
+        <div class="term-list">
+          <div class="term-item">
+            <div class="term-head">1. 帧中继 vs ATM <span class="literal">（拆字：帧中继 = 链路层直接转发帧，省掉网络层！）</span></div>
+            <div>• <strong>帧中继</strong>中间节点只有<strong>物理层 + 数据链路层</strong>（考了3次！）。<br>
+                 • <strong>ATM</strong>（异步传输模式）采用<strong>异步时分多路复用</strong>；“异步”是指<strong>信元不需周期性地出现在信道上</strong>；虚路径/虚通道（VP/VC）用于<strong>路由选择</strong>。</div>
+          </div>
+          <div class="term-item">
+            <div class="term-head">2. 单工 / 半双工 / 全双工 <span class="literal">（画面：单行道 / 独木桥 / 双向公路）</span></div>
+            <div>两边都能发，但<strong>同一时刻只能朝一个方向发</strong>（像对讲机过独木桥）= <strong>半双工</strong>！</div>
+          </div>
+          <div class="term-item">
+            <div class="term-head">3. 拓扑 & IP 地址秒判</div>
+            <div>• <strong>Internet = 网状结构</strong>（考了4次！）；局域网不含<strong>全连接网型</strong>；广域网拓扑选<strong>集中式结构</strong>；总线型缺点是<strong>不能保证及时传送、无实时功能</strong>。<br>
+                 • IP 分类只看首段：A 类 <code>1~126</code>，<strong>B 类 <code>128~191</code></strong>（如 <code>159.226.181.1</code> → B类！），C 类 <code>192~223</code>（前3段网络号+后1段主机号）；<strong>IPv6 = 128 位</strong>。</div>
+          </div>
+          <div class="term-item">
+            <div class="term-head">4. 网络安全 4 大高频题</div>
+            <div>• 攻击<strong>保密性</strong>（偷看）= <strong>截获</strong>（考2次！）；避免拒绝服务 = <strong>可用性</strong>；<strong>拒绝服务</strong>不属于信息泄露。<br>
+                 • <strong>VPN</strong>（盯 <span class="hl-red">P</span>=Private 私有通道）基本技术 = <strong>隧道技术</strong>（考2次！）。<br>
+                 • <strong>DES</strong> 是对称加密（双方钥匙一样，说不清谁签的）→ <strong>不能用于数字签名</strong>！（RSA/DSS/Hash可以）</div>
+          </div>
+        </div>
+      </div>
+    `,
+    questions: [
+      {
+        id: 's2_q1',
+        source: '计网作业 #8',
+        stem: '关于报文交换技术说法不正确的是（  ）',
+        options: [
+          'A. 报文交换采用的传送方式是“存储—转发”方式',
+          'B. 报文交换方式中数据传输的数据块长度不限且可变',
+          'C. 报文交换可以把一个报文发送到多个目的地',
+          'D. 报文交换方式适用于语音连接或交互式终端到计算机的连接'
+        ],
+        answer: 3,
+        explain: '报文交换要整包存完再转发，时延太大，根本没法打实时语音电话或实时交互！'
+      },
+      {
+        id: 's2_q2',
+        source: '计网作业 #2 / #49 / #89（考了3次！）',
+        stem: '由于帧中继可以使用链路层来实现复用和转接，所以帧中继网中间节点中只有（  ）',
+        options: ['A. 物理层和链路层', 'B. 链路层和网络层', 'C. 物理层和网络层', 'D. 网络层和运输层'],
+        answer: 0,
+        explain: '拆字“帧中继”：帧就在第2层链路层，下面托着第1层物理层，直接砍掉网络层提速！'
+      },
+      {
+        id: 's2_q3',
+        source: '计网作业 #50',
+        stem: 'ATM 采用的线路复用方式为（  ）',
+        options: ['A. 频分多路复用', 'B. 同步时分多路复用', 'C. 异步时分多路复用', 'D. 独占信道'],
+        answer: 2,
+        explain: 'ATM 全称就是 Asynchronous（异步）Transfer Mode，紧盯首字母 A = 异步时分多路复用！'
+      },
+      {
+        id: 's2_q4',
+        source: '计网作业 #17',
+        stem: '数据信道的每一端既可以是发送端也可以是接收端，但是在同一时刻信息只能向一个方向传输，该通信方式为（  ）',
+        options: ['A. 单工通信', 'B. 半双工', 'C. 全双工', 'D. 模拟'],
+        answer: 1,
+        explain: '双向都能走但同一时刻只能走一边 = 独木桥/对讲机 = 半双工！'
+      },
+      {
+        id: 's2_q5',
+        source: '计网作业 #62 / #100（考了2次！）',
+        stem: '以保密性作为攻击目标的网络安全攻击是（  ）',
+        options: ['A. 中断', 'B. 截获', 'C. 修改', 'D. 伪造'],
+        answer: 1,
+        explain: '保密性怕被“偷看”→ 截获；中断攻可用性，修改攻完整性，伪造攻真实性。'
+      }
+    ]
+  },
+  {
+    id: 3,
+    course: 'cn',
+    courseName: '计算机网络',
+    shortTitle: '3. 计网计算 20 分',
+    title: '第 3 关：计网 20 分综合计算题——先认词 + 一行不跳手算',
+    subtitle: '计网大题全是套公式算术！不跳单位换算、不跳约分，拿满这 20 分离及格就差一步',
+    roi: '直接对应计网卷面 20 分大题！',
+    lessonHTML: `
+      <div class="card">
+        <h2>📖 先扫清 6 个陌生词（1 分钟看懂再动笔）</h2>
+        <div class="vocab-pill">
+          • <strong>帧 (Frame)</strong>：链路层打包好的 1 个数据包裹。<br>
+          • <strong>字节 (Byte) 变 比特 (bit)</strong>：凡是速率单位带 <code>bps</code>（每秒比特），看到<strong>字节必须立刻 × 8</strong>！<br>
+          • <strong>毫秒 (ms) 变 秒 (s)</strong>：除以 1000（如 <code>80ms = 0.08s</code>）。<br>
+          • <strong>log<sub>2</sub>(V)</strong>：别怕对数！它就是问“<strong>几个 2 相乘等于 V</strong>”——例如 2×2×2×2 = 16，所以 log<sub>2</sub>16 = 4！<br>
+          • <strong>发送时延 vs 传播时延</strong>：发送时延 = 把快递塞进管道口的时间（<code>数据长 ÷ 速率</code>）；传播时延 = 信号在路上飞的时间（<code>距离 ÷ 速度</code>）。<br>
+          • <strong>发送窗口尺寸 W</strong>：不用等回执，一口气能连发的包裹个数（停等协议就是 W=1）。
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧮 4 大必考原题：一行不跳手算示范</h2>
+
+        <div class="math-block">
+          <h3>① 奈奎斯特定理（计网综合题 #5：4000Hz，16电平）</h3>
+          <div class="step-line"><span class="step-num">1</span><div>记住两句话：<strong>最大信号传输速率（波特率）= 2 × 带宽</strong>；<strong>最大数据传输速率（比特率）= 波特率 × log₂(电平数)</strong>。</div></div>
+          <div class="step-line"><span class="step-num">2</span><div>最大信号传输速率 = <span class="mono">2 × 4000 = 8000 Baud（波特）</span></div></div>
+          <div class="step-line"><span class="step-num">3</span><div>算 log<sub>2</sub>16：2×2=4，4×2=8，8×2=16（共 4 个 2）→ 等于 <span class="mono">4</span>。</div></div>
+          <div class="step-line"><span class="step-num">4</span><div>最大数据传输速率 = <span class="mono">8000 × 4 = 32000 bps（即 32 kbps）</span> ✅</div></div>
+        </div>
+
+        <div class="math-block">
+          <h3>② 停等协议求速率（计网综合题 #6：40字节，总120ms，单程20ms）</h3>
+          <div class="step-line"><span class="step-num">1</span><div><strong>统一单位（字节×8变bit）</strong>：帧长 = <span class="mono">40 × 8 = 320 bit</span>。</div></div>
+          <div class="step-line"><span class="step-num">2</span><div><strong>算来回跑路时间</strong>：单程 20ms，一去（数据）一回（确认）= <span class="mono">2 × 20 = 40 ms</span>。</div></div>
+          <div class="step-line"><span class="step-num">3</span><div><strong>抠出真正塞包裹的发送时间</strong>：<span class="mono">120ms - 40ms = 80 ms</span>，除以 1000 变秒 = <span class="mono">0.08 s</span>。</div></div>
+          <div class="step-line"><span class="step-num">4</span><div><strong>去小数点约分求速率</strong>：速率 = <code>320 ÷ 0.08</code> → 分子分母同乘 100 去小数点 = <span class="mono">32000 ÷ 8 = 4000 bps（4 kbps）</span> ✅</div></div>
+        </div>
+
+        <div class="math-block">
+          <h3>③ 卫星窗口利用率（综合题 #2） & CSMA/CD 最小帧长（综合题 #7）</h3>
+          <div class="step-line"><span class="step-num">A</span><div><strong>卫星利用率（1Mbps，5625bit，单程270ms，窗口W=4）</strong>：<br>
+            • 发 1 帧时间 = <code>5625 ÷ 1,000,000 = 0.005625s = 5.625ms</code>；连发 4 帧 = <span class="mono">4 × 5.625 = 22.5 ms</span>。<br>
+            • 来回传播时延 = <span class="mono">2 × 270 = 540 ms</span>。<br>
+            • 利用率 = <code>22.5 ÷ (22.5 + 540) = 22.5 ÷ 562.5</code> → 同乘 10 去小数点 = <code>225 ÷ 5625</code> → 同除以 225 = <span class="mono">1/25 = 0.04 = 4%</span> ✅</div></div>
+          <div class="step-line"><span class="step-num">B</span><div><strong>CSMA/CD（距离2km，速度200000km/s，最小帧长2500字节）</strong>：<br>
+            • 帧长变 bit = <span class="mono">2500 × 8 = 20000 bit</span>。<br>
+            • 争用期（来回传播时延 2τ）= <code>2 × (2 ÷ 200000) = 4 ÷ 200000 = 2 ÷ 100000 = 2×10⁻⁵ s</code>。<br>
+            • 速率 = <code>最小帧长 ÷ 争用期</code> = <code>20000 ÷ (2 × 10⁻⁵)</code> = <code>10000 × 10⁵</code> = <span class="mono">10⁹ bps = 1 Gbps</span> ✅</div></div>
+        </div>
+
+        <div class="math-block">
+          <h3>④ CRC 模 2 除法铁律（综合题 #1 & #3 必考！）</h3>
+          <div class="step-line"><span class="step-num">1</span><div><strong>多项式变二进制</strong>：从最高次幂一路倒数到 0 次幂（常数1），<strong>有这项写 1，缺这项补 0</strong>！如 X<sup>4</sup>+X<sup>2</sup>+X+1（缺 X<sup>3</sup>）→ <span class="mono">10111</span>。</div></div>
+          <div class="step-line"><span class="step-num">2</span><div><strong>编码要补 0，检错不补 0</strong>：求 CRC 编码时，除数最高次是几（如 X<sup>4</sup> 是 4），就在数据尾巴补 <strong>4 个 0</strong>；检错题直接除！</div></div>
+          <div class="step-line"><span class="step-num">3</span><div><strong>模 2 除法 = 同 0 异 1，绝不借位</strong>：对齐写下除数，上下相同写 <code>0</code>、不同写 <code>1</code>；划掉左边所有前导 0，从右边拉下对应位数凑够 5 位继续除！</div></div>
+          <a class="cta-link" href="demo.html">▶ 打开 CRC 模 2 除法一步步动画演草纸，亲手点一遍彻底看懂！</a>
+        </div>
+      </div>
+    `,
+    questions: [
+      {
+        id: 's3_q1',
+        source: '计网作业 #47',
+        stem: '在 CRC 编码中，与二进制串 101101 对应的多项式为（  ）',
+        options: ['A. x⁵ + x⁴ + x³ + 1', 'B. x⁶ + x⁵ + x⁴ + 1', 'C. x⁵ + x³ + x² + x', 'D. x⁵ + x³ + x² + 1'],
+        answer: 3,
+        explain: '从右往左标幂次 0,1,2,3,4,5：1(x⁵) 0(x⁴) 1(x³) 1(x²) 0(x¹) 1(x⁰=1) → x⁵+x³+x²+1！'
+      },
+      {
+        id: 's3_q2',
+        source: '计网综合题 #5 实战',
+        stem: '带宽为 4000Hz 的无噪声信道，调制电平数为 16，其最大数据传输速率为（  ）',
+        options: ['A. 8000 bps', 'B. 16000 bps', 'C. 32000 bps', 'D. 64000 bps'],
+        answer: 2,
+        explain: '2 × 4000 × log₂(16) = 8000 × 4 = 32000 bps！记住 log₂16 就是 4 个 2 相乘。'
+      },
+      {
+        id: 's3_q3',
+        source: '计网综合题 #6 实战',
+        stem: '停等协议发送 40 字节帧，发到收确认共 120ms，单向传播时延 20ms，数据传输速率是（  ）',
+        options: ['A. 500 bps', 'B. 3200 bps', 'C. 4000 bps', 'D. 8000 bps'],
+        answer: 2,
+        explain: '40字节×8=320bit；发送时延=120-2×20=80ms=0.08s；320÷0.08=4000 bps！'
+      },
+      {
+        id: 's3_q4',
+        source: '计网综合题 #1 实战',
+        stem: '接收方收到 1010111001100111，生成多项式 X⁴+X²+X+1（10111），模 2 除法的余数与结论是（  ）',
+        options: ['A. 余数为 0，传输没有出错', 'B. 余数为 1100，传输没有出错', 'C. 余数为 1010，传输出错', 'D. 余数为 0，传输出错'],
+        answer: 0,
+        explain: '本题 4 步异或刚好除尽余 0000，CRC 检错规则：余数为 0 即表示传输没有出错！'
+      }
+    ]
+  },
+  {
+    id: 4,
+    course: 'oo',
+    courseName: '面向对象分析与设计',
+    shortTitle: '4. UML 类图 6 关系',
+    title: '第 4 关：OO 核心思想 + UML 类图 6 种关系（SVG 接头判别法）',
+    subtitle: '光靠“只盯接头形状”4 句口诀，直接通杀单选、填空和画图简答！',
+    roi: '预计覆盖面向对象卷面 35 分',
+    lessonHTML: `
+      <div class="card">
+        <h2>🏭 生活画面：汽车厂的图纸模具 vs 下线的真车</h2>
+        <div class="scene-box">
+          <strong class="scene-title">一句话因果画面</strong>
+          <strong>类 = 铸造模具（抽象模板）</strong>，<strong>对象 = 浇出来的具体铸件（类的实例）</strong>。每辆车把自己的“外观参数（<strong>数据/属性</strong>）”和“能踩油门刹车（<strong>操作/服务</strong>）”锁在车壳里不让外人乱捅（<strong>封装</strong>）；别人想让它干活，唯一合法的通道就是按喇叭发指令（<strong>消息传递</strong>）！
+        </div>
+        <div class="term-list">
+          <div class="term-item"><strong>🔥 必考高频词：</strong>好系统的铁律 = <span class="hl-red">高内聚、低耦合</span>（考3次！）；面向对象的四大特点 = 抽象、封装、继承、多态；继承的作用 = <strong>派生新类</strong>（注意：面向对象<strong>允许</strong>多重继承，说“仅仅允许单重继承”是错的！）。</div>
+          <div class="term-item"><strong>🔥 英文缩写盯 1 字母：</strong>
+            OO<span class="key-letter">A</span>（Analysis 分析问题域与系统责任，3层：对象层/特征层/关系层）；
+            OO<span class="key-letter">D</span>（Design 设计架构）；
+            <span class="key-letter">U</span>ML（<b>U</b>nified Modeling Language <strong>统一建模语言</strong>，注意是建模语言，<strong>不是编程语言</strong>！）。
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📐 UML 类图 6 种关系：内嵌 SVG +「只盯接头形状」终极口诀</h2>
+        <div class="svg-box">
+          <svg viewBox="0 0 820 390" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+            <rect width="820" height="390" fill="#ffffff" rx="8"/>
+            <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#1e293b">UML 类图 6 种关系全景图（考场只盯右边“接头形状”+“实线/虚线”）</text>
+
+            <!-- Row 1 Left: Association -->
+            <rect x="18" y="48" width="380" height="96" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+            <text x="32" y="70" font-size="14" font-weight="800" fill="#2563eb">1. 关联 (Association) — 实线光杆</text>
+            <rect x="34" y="84" width="84" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+            <text x="76" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">学生</text>
+            <line x1="118" y1="101" x2="262" y2="101" stroke="#2563eb" stroke-width="2.2"/>
+            <text x="132" y="95" font-size="11" fill="#475569">0..n</text>
+            <text x="190" y="95" text-anchor="middle" font-size="11" fill="#2563eb">选修</text>
+            <text x="242" y="95" font-size="11" fill="#475569">1..n</text>
+            <rect x="262" y="84" width="84" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+            <text x="304" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">课程</text>
+            <text x="34" y="135" font-size="11.5" fill="#64748b">长期认识的关系，常带多重度（如 0..1 / 1..n）</text>
+
+            <!-- Row 1 Right: Dependency -->
+            <rect x="422" y="48" width="380" height="96" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+            <text x="436" y="70" font-size="14" font-weight="800" fill="#d97706">2. 依赖 (Dependency) — 虚线小箭头</text>
+            <rect x="438" y="84" width="84" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+            <text x="480" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">司机</text>
+            <line x1="522" y1="101" x2="660" y2="101" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4"/>
+            <polyline points="648,93 662,101 648,109" fill="none" stroke="#d97706" stroke-width="2.2"/>
+            <rect x="666" y="84" width="84" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+            <text x="708" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">汽车</text>
+            <text x="438" y="135" font-size="11.5" fill="#64748b">临时借用！改被依赖类会影响依赖类的属性/操作</text>
+
+            <!-- Row 2 Left: Generalization -->
+            <rect x="18" y="160" width="380" height="96" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+            <text x="32" y="182" font-size="14" font-weight="800" fill="#7c3aed">3. 泛化/继承 (Generalization) — 实线空心三角</text>
+            <rect x="34" y="196" width="84" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+            <text x="76" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">子类(猫)</text>
+            <line x1="118" y1="213" x2="242" y2="213" stroke="#7c3aed" stroke-width="2.2"/>
+            <polygon points="242,203 262,213 242,223" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2"/>
+            <rect x="262" y="196" width="94" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+            <text x="309" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">父类(动物)</text>
+            <text x="34" y="247" font-size="11.5" fill="#64748b">实打实的亲爹血缘（is-a），箭头指向父类</text>
+
+            <!-- Row 2 Right: Realization -->
+            <rect x="422" y="160" width="380" height="96" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+            <text x="436" y="182" font-size="14" font-weight="800" fill="#9333ea">4. 实现 (Realization) — 虚线空心三角</text>
+            <rect x="438" y="196" width="84" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+            <text x="480" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">实现类</text>
+            <line x1="522" y1="213" x2="646" y2="213" stroke="#9333ea" stroke-width="2.2" stroke-dasharray="6,4"/>
+            <polygon points="646,203 666,213 646,223" fill="#ffffff" stroke="#9333ea" stroke-width="2.2"/>
+            <rect x="666" y="192" width="110" height="42" rx="4" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+            <text x="721" y="208" text-anchor="middle" font-size="10" fill="#64748b">&lt;&lt;interface&gt;&gt;</text>
+            <text x="721" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">接口</text>
+            <text x="438" y="247" font-size="11.5" fill="#64748b">签合同干活！虚线 + 空心三角指向接口</text>
+
+            <!-- Row 3 Left: Aggregation -->
+            <rect x="18" y="272" width="380" height="100" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+            <text x="32" y="294" font-size="14" font-weight="800" fill="#059669">5. 聚合/聚集 (Aggregation) — 空心菱形</text>
+            <rect x="34" y="308" width="84" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+            <text x="76" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">配件/学生</text>
+            <line x1="118" y1="325" x2="238" y2="325" stroke="#059669" stroke-width="2.2"/>
+            <polygon points="238,325 250,317 262,325 250,333" fill="#ffffff" stroke="#059669" stroke-width="2.2"/>
+            <rect x="262" y="308" width="96" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+            <text x="310" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">电脑 / 学院</text>
+            <text x="34" y="360" font-size="11.5" fill="#64748b">松散整体-部分：拆了还能单活（空心菱形贴“整体”）</text>
+
+            <!-- Row 3 Right: Composition -->
+            <rect x="422" y="272" width="380" height="100" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+            <text x="436" y="294" font-size="14" font-weight="800" fill="#dc2626">6. 组合/组成 (Composition) — 实心菱形</text>
+            <rect x="438" y="308" width="84" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+            <text x="480" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">院系/引擎</text>
+            <line x1="522" y1="325" x2="642" y2="325" stroke="#dc2626" stroke-width="2.2"/>
+            <polygon points="642,325 654,317 666,325 654,333" fill="#dc2626" stroke="#dc2626" stroke-width="2.2"/>
+            <rect x="666" y="308" width="96" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+            <text x="714" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">学校 / 汽车</text>
+            <text x="438" y="360" font-size="11.5" fill="#64748b">生死绑定！整体没了部分就没命（实心菱形贴“整体”）</text>
+          </svg>
+        </div>
+        <div class="callout-tip">
+          <strong>🎯 只盯接头 4 句口诀：</strong><br>
+          ① <strong>空心三角</strong>看实虚：<strong>实线 = 继承(泛化)</strong>，<strong>虚线 = 实现(接口)</strong>；<br>
+          ② <strong>菱形</strong>看空实：<strong>空心◇ = 聚合(能单活)</strong>，<strong>实心◆ = 组合(生死同命)</strong>；<br>
+          ③ <strong>虚线小箭头 ---></strong> = 依赖（临时借用）；<strong>实线光杆 ———</strong> = 关联；<br>
+          ④ <strong>作业原题特例提醒：</strong>作业 #54 <code>Computer</code> 与 <code>CPU/内存/键盘</code> 选<strong>聚合</strong>；作业 #73 <code>Car</code> 与 <code>轮子/发动机</code> 选<strong>组合</strong>（两道题选项里各自只有其中一个，不会撞车！）。
+        </div>
+      </div>
+    `,
+    questions: [
+      {
+        id: 's4_q1',
+        source: '面向对象作业 #14（原图 SVG 还原）',
+        stem: '下列哪个符号表示 UML 中的实现关系（Realization）？（  ）',
+        optionsHTML: [
+          '<span>实线带多重度：<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="13" x2="104" y2="13" stroke="#334155" stroke-width="2"/><text x="10" y="10" font-size="10" fill="#334155">0..1</text><text x="90" y="10" font-size="10" fill="#334155">n</text></svg></span>',
+          '<span>虚线开放箭头：<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="96" y2="11" stroke="#334155" stroke-width="2" stroke-dasharray="5,3"/><polyline points="88,5 100,11 88,17" fill="none" stroke="#334155" stroke-width="2"/></svg></span>',
+          '<span>虚线空心三角：<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="84" y2="11" stroke="#334155" stroke-width="2" stroke-dasharray="5,3"/><polygon points="84,4 102,11 84,18" fill="#fff" stroke="#334155" stroke-width="2"/></svg></span>',
+          '<span>实线空心三角：<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="84" y2="11" stroke="#334155" stroke-width="2"/><polygon points="84,4 102,11 84,18" fill="#fff" stroke="#334155" stroke-width="2"/></svg></span>'
+        ],
+        answer: 2,
+        explain: '口诀：空心三角看实虚——虚线空心三角 = 实现（类实现接口），实线空心三角 = 继承！'
+      },
+      {
+        id: 's4_q2',
+        source: '面向对象作业 #36 / #68（考了2次！）',
+        stem: '下面哪个图符表示 UML 中的继承关系（Generalization）？（  ）',
+        optionsHTML: [
+          '<span>实线带多重度：<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="13" x2="104" y2="13" stroke="#334155" stroke-width="2"/><text x="10" y="10" font-size="10" fill="#334155">0..1</text><text x="90" y="10" font-size="10" fill="#334155">n</text></svg></span>',
+          '<span>虚线开放箭头：<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="96" y2="11" stroke="#334155" stroke-width="2" stroke-dasharray="5,3"/><polyline points="88,5 100,11 88,17" fill="none" stroke="#334155" stroke-width="2"/></svg></span>',
+          '<span>虚线空心三角：<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="84" y2="11" stroke="#334155" stroke-width="2" stroke-dasharray="5,3"/><polygon points="84,4 102,11 84,18" fill="#fff" stroke="#334155" stroke-width="2"/></svg></span>',
+          '<span>实线空心三角：<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="84" y2="11" stroke="#334155" stroke-width="2"/><polygon points="84,4 102,11 84,18" fill="#fff" stroke="#334155" stroke-width="2"/></svg></span>'
+        ],
+        answer: 3,
+        explain: '实打实的亲爹血缘 = 实线 + 空心三角，直接秒选 D！'
+      },
+      {
+        id: 's4_q3',
+        source: '面向对象作业 #58',
+        stem: '下面哪个图符表示 UML 中的聚集（聚合）关系？（  ）',
+        optionsHTML: [
+          '<span>实线：<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="100" y2="11" stroke="#334155" stroke-width="2"/></svg></span>',
+          '<span>实线箭头：<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="96" y2="11" stroke="#334155" stroke-width="2"/><polyline points="86,5 100,11 86,17" fill="none" stroke="#334155" stroke-width="2"/></svg></span>',
+          '<span>空心菱形：<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="78" y2="11" stroke="#334155" stroke-width="2"/><polygon points="78,11 90,4 102,11 90,18" fill="#fff" stroke="#334155" stroke-width="2"/></svg></span>',
+          '<span>实心菱形：<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="78" y2="11" stroke="#334155" stroke-width="2"/><polygon points="78,11 90,4 102,11 90,18" fill="#2563eb" stroke="#2563eb" stroke-width="2"/></svg></span>'
+        ],
+        answer: 2,
+        explain: '菱形看空实：空心菱形◇ = 聚集/聚合（能单活），实心菱形◆ = 组合！'
+      },
+      {
+        id: 's4_q4',
+        source: '面向对象作业 #52 / #72（考了2次！）',
+        stem: '以下哪一项表示两个类之间的语义关系是“当更改一个类的属性和操作时会影响另一个类的属性和操作”？（  ）',
+        options: ['A. 组合', 'B. 依赖', 'C. 聚合', 'D. 泛化'],
+        answer: 1,
+        explain: '你一改我就受牵连 = 我“依赖”你！看到“更改一个影响另一个”直接秒选依赖。'
+      },
+      {
+        id: 's4_q5',
+        source: '面向对象作业 #16 / #34 / #57（考了3次！）',
+        stem: '一个设计得好的面向对象系统具有（  ）特征',
+        options: ['A. 低内聚、低耦合', 'B. 高内聚、低耦合', 'C. 高内聚、高耦合', 'D. 低内聚、高耦合'],
+        answer: 1,
+        explain: '内部团结(高内聚)、外部少缠绕(低耦合)——软工和面向对象共同的黄金铁律！'
+      }
+    ]
+  },
+  {
+    id: 5,
+    course: 'oo',
+    courseName: '面向对象分析与设计',
+    shortTitle: '5. UML 图与活动图',
+    title: '第 5 关：UML 9 大图速配 + 活动图 20 分万能画法模板',
+    subtitle: '把用例图、顺序图、状态图、活动图、包图的考场陷阱一网打尽，再白捡 20 分画图大题',
+    roi: '预计覆盖面向对象卷面 40 分！',
+    lessonHTML: `
+      <div class="card">
+        <h2>🎬 生活画面：拍电影要画 5 种不同的图纸</h2>
+        <div class="scene-box">
+          <strong class="scene-title">一句话因果画面</strong>
+          ① <strong>用例图</strong> = 写给观众看的<strong>功能菜单</strong>（观众=参与者，在电影院外面，绝不是系统内部代码！）；
+          ② <strong>顺序图（时序图）</strong> = 剧本<strong>按时间先后谁给谁发消息</strong>（每人一条竖虚线=生命线）；
+          ③ <strong>状态图</strong> = 盯住<strong>1 个主角一辈子</strong>的喜怒哀乐（生命周期）；
+          ④ <strong>活动图</strong> = 企业剧组的<strong>工作流水线</strong>（支持分支和并行）；
+          ⑤ <strong>包图</strong> = 把杂乱文件分门别类装进<strong>文件夹（包）</strong>，能包套包，描述软件体系结构！
+        </div>
+        <div class="term-list">
+          <div class="term-item"><strong>⚠️ 坑 1（用例图，考5次！）：</strong><strong>参与者（Actor）在系统外部</strong>，绝不是目标系统的组成部分！用例图三要素 = 参与者 + 用例 + 关系。用例之间只有 3 种关系：<strong>包含（必做，如建订单必查账号）、扩展（可选）、泛化（继承）</strong>——<span class="hl-red">没有“关联”</span>！</div>
+          <div class="term-item"><strong>⚠️ 坑 2（状态图，考5次！）：</strong>描述<strong>一个对象</strong>的生命周期；状态转换三要素 = <strong>事件 + 监护条件 + 动作</strong>（不含“活动”）；状态图里<strong>不能表示“类（class）”</strong>！</div>
+          <div class="term-item"><strong>⚠️ 坑 3（顺序图）：</strong>强调消息传输的<strong>时间顺序</strong>；<strong>生命线</strong>只属于顺序图；<strong>返回消息</strong>是虚线有向边；协作图和顺序图同属<strong>交互图</strong>。</div>
+          <div class="term-item"><strong>⚠️ 坑 4（活动图）：</strong>最适合<strong>企业工作流程建模</strong>（考2次！）；<strong>活动终止结点</strong>（圆圈套黑点）一到就全停，<strong>流终止结点</strong>（圆圈打叉）只停当前分支；“队列”不属于对象结点。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎨 面向对象 20 分综合大题：活动图万能得分骨架（内嵌 SVG）</h2>
+        <div class="vocab-pill">
+          <strong>考场秘密：</strong>作业里 4 道综合题（图书 miniLib、酒店 miniHM、人事 miniHRS、超市 miniSM）<strong>100% 全是画活动图</strong>！只要画出下面这 5 个标准符号，把题目里的①②③模块填进分支里，稳拿 16~20 分！
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 780 265" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+            <rect width="780" height="265" fill="#ffffff" rx="8"/>
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+            </defs>
+            <!-- Initial -->
+            <circle cx="48" cy="132" r="11" fill="#1e293b"/>
+            <text x="48" y="162" text-anchor="middle" font-size="11" fill="#64748b">实心起点</text>
+            <line x1="59" y1="132" x2="96" y2="132" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+            <!-- Login -->
+            <rect x="98" y="110" width="112" height="44" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="154" y="137" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">登录 / 主菜单</text>
+            <line x1="210" y1="132" x2="250" y2="132" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+            <!-- Branch Diamond -->
+            <polygon points="274,108 298,132 274,156 250,132" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="274" y="136" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">选择</text>
+            <text x="274" y="174" text-anchor="middle" font-size="11" fill="#d97706">菱形分支</text>
+
+            <!-- 3 branches -->
+            <path d="M274,108 L274,48 L340,48" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+            <text x="307" y="42" text-anchor="middle" font-size="11" fill="#475569">[模块①]</text>
+            <rect x="342" y="26" width="236" height="44" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+            <text x="460" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">① 图书管理 / 餐桌 / 员工 / 进货</text>
+            <text x="460" y="61" text-anchor="middle" font-size="11" fill="#64748b">（把题干里的子功能抄进圆角框）</text>
+
+            <line x1="298" y1="132" x2="340" y2="132" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+            <text x="319" y="125" text-anchor="middle" font-size="11" fill="#475569">[②]</text>
+            <rect x="342" y="110" width="236" height="44" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="460" y="129" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">② 借阅管理 / 会员 / 考勤 / 销售</text>
+            <text x="460" y="145" text-anchor="middle" font-size="11" fill="#64748b">（可再画一个分支分出借书/还书等）</text>
+
+            <path d="M274,156 L274,216 L340,216" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+            <text x="307" y="232" text-anchor="middle" font-size="11" fill="#475569">[模块③]</text>
+            <rect x="342" y="194" width="236" height="44" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="460" y="213" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">③ 读者管理 / 订单 / 工资 / 报表</text>
+            <text x="460" y="229" text-anchor="middle" font-size="11" fill="#64748b">（增删改查 / 打印报表）</text>
+
+            <!-- Merge Diamond -->
+            <path d="M578,48 L642,48 L642,106" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+            <line x1="578" y1="132" x2="616" y2="132" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+            <path d="M578,216 L642,216 L642,158" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+            <polygon points="642,108 666,132 642,156 618,132" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="642" y="136" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">合并</text>
+            <line x1="666" y1="132" x2="714" y2="132" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+            <!-- Activity Final -->
+            <circle cx="732" cy="132" r="14" fill="#fff" stroke="#1e293b" stroke-width="2.5"/>
+            <circle cx="732" cy="132" r="8" fill="#1e293b"/>
+            <text x="732" y="164" text-anchor="middle" font-size="11" fill="#64748b">活动终点</text>
+          </svg>
+        </div>
+      </div>
+    `,
+    questions: [
+      {
+        id: 's5_q1',
+        source: '面向对象作业 #5 / #92（考了2次！）',
+        stem: '用例图关于角色（参与者）的说法错误的是（  ）',
+        options: [
+          'A. 参与者是与目标系统交互的人或物',
+          'B. 参与者可以是实际的人，也可以是外部设备、外部系统等',
+          'C. 参与者之间可以存在一定的关系',
+          'D. 参与者是用例图的重要组成部分，因此它是目标系统的组成部分'
+        ],
+        answer: 3,
+        explain: '观众坐在影院里看电影，但观众绝不是电影软件的内部代码！参与者永远在系统“外部”！'
+      },
+      {
+        id: 's5_q2',
+        source: '面向对象作业 #4 / #70（考了2次！）',
+        stem: '对某企业的工作流程进行建模，（  ）是最有效的',
+        options: ['A. 交互图', 'B. 活动图', 'C. 状态图', 'D. 类图'],
+        answer: 1,
+        explain: '看到“工作流程 / 业务流程”→ 闭眼秒选活动图！'
+      },
+      {
+        id: 's5_q3',
+        source: '面向对象作业 #6 / #71（考了2次！）',
+        stem: '下面哪个 UML 视图是描述一个对象的生命周期的（  ）',
+        options: ['A. 状态图', 'B. 类图', 'C. 协作图', 'D. 顺序图'],
+        answer: 0,
+        explain: '紧盯“一个对象 + 生命周期”→ 像看主角一辈子经历哪些状态 → 状态图！'
+      },
+      {
+        id: 's5_q4',
+        source: '面向对象作业 #26',
+        stem: '下面不属于用例之间关系的是（  ）',
+        options: ['A. 关联', 'B. 继承', 'C. 包含', 'D. 扩展'],
+        answer: 0,
+        explain: '关联是“参与者与用例”之间连的线；用例与用例之间只有包含、扩展、泛化（继承）3种！'
+      },
+      {
+        id: 's5_q5',
+        source: '面向对象作业 #65',
+        stem: '创建新订单和更新订单都需要核查用户账号是否正确。它们与“核查客户账号”之间是（  ）关系',
+        options: ['A. 包含', 'B. 扩展', 'C. 分类', 'D. 聚集'],
+        answer: 0,
+        explain: '每次都“必须做”的公共步骤 = 包含（include）；可选/异常才触发 = 扩展（extend）。'
+      }
+    ]
+  },
+  {
+    id: 6,
+    course: 'se',
+    courseName: '软件工程 🔥 核心章3&4',
+    shortTitle: '6. DFD·H图·判定表',
+    title: '第 6 关：模型选型 + 🔥 第3章 DFD 守恒平衡 + 🔥 第4章 H 图与判定表',
+    subtitle: '软工卷面无选择题（填空10% + 简答60% + 问答30%），第 3/4 章各可占高达 40%！',
+    roi: '🔥 软工超级高分章！保底抓 40 分',
+    lessonHTML: `
+      <div class="card">
+        <h2>🏗️ 1. 生命周期模型选型（3 道原题 1 秒定生死）</h2>
+        <div class="scene-box">
+          <strong class="scene-title">一句话因果判别</strong>
+          需求清清楚楚 + 成熟不返工 → <strong>瀑布模型</strong>；老产品出新版 + 死守截止日期 → <strong>增量模型（并行提速）/ 瀑布模型</strong>；需求含糊 + 要边聊边做试验 → <strong>原型 / 螺旋 / 喷泉（<span class="hl-red">绝不能用瀑布！</span>）</strong>。
+        </div>
+        <div class="term-item"><strong>软件生命周期阶段（简答/填空）：</strong>问题定义 → 可行性研究 → 需求分析 → 概要设计 → 详细设计 → 编码和单元测试 → 综合测试 → 使用、维护、退役。越晚改错代价越<strong>大</strong>，每阶段必须严格<strong>评审</strong>。</div>
+      </div>
+
+      <div class="card">
+        <h2>🚰 2. 🔥 第 3 章结构化分析：把 DFD 当成“工厂水管”（占 ≤40%）</h2>
+        <div class="scene-box">
+          <strong class="scene-title">核心结构 + 两大必考简答</strong>
+          结构化分析模型的核心是<strong>数据字典</strong>，外围三大模型 = <strong>数据模型(E-R图) + 功能模型(数据流图 DFD) + 行为模型(状态变迁图)</strong>。
+        </div>
+        <div class="term-list">
+          <div class="term-item"><strong>① 父图与子图平衡（必考简答）：</strong>就像大楼总进水/出水管必须和楼内分水管对得上！父图某加工的 I/O 数据流，必须与子图 I/O 数据流在<strong>数量和名字上相同</strong>（或者子图几个流合起来正好等于父图那一个流）。</div>
+          <div class="term-item"><strong>② 数据守恒（必考找错！）：</strong>加工车间不能“无中生有”！输入数据流必须足够算出输出数据流。
+            <br><span class="hl-red">例题原坑（库存图）：</span>输入的“库存状态”只有<code>(零件编号, 状态)</code>，<strong>根本没有数量</strong>，输出却冒出<code>高出上限的数量</code>和<code>采购数量</code> → <strong>数据不守恒</strong>！</div>
+          <div class="term-item"><strong>③ 画图防扣分铁律：</strong>箭头上写<strong>名词（流动的数据）</strong>，圆圈里写<strong>动词（数据处理）</strong>；千万别画成业务员的操作步骤，别用“事务/系统信息”这种模糊词！</div>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+            <rect width="740" height="165" fill="#fff" rx="8"/>
+            <text x="16" y="22" font-size="13" font-weight="800" fill="#059669">原题示范：复印机状态变迁图（反复工作可无起点终点，斜杠后写动作）</text>
+            <defs><marker id="ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#334155"/></marker></defs>
+            <rect x="40" y="55" width="96" height="40" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="88" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">闲置</text>
+            <line x1="136" y1="68" x2="250" y2="68" stroke="#334155" stroke-width="1.8" marker-end="url(#ar6)"/>
+            <text x="193" y="60" text-anchor="middle" font-size="11.5" fill="#334155">收到复印命令</text>
+            <line x1="252" y1="86" x2="138" y2="86" stroke="#334155" stroke-width="1.8" marker-end="url(#ar6)"/>
+            <text x="193" y="102" text-anchor="middle" font-size="11.5" fill="#334155">完成任务</text>
+            <rect x="252" y="55" width="96" height="40" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="300" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">复印</text>
+            <path d="M348,66 L444,44" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar6)"/>
+            <text x="394" y="47" font-size="11.5" fill="#dc2626">缺纸</text>
+            <rect x="446" y="26" width="128" height="36" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="510" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">缺纸 / 警告</text>
+            <path d="M348,86 L444,122" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar6)"/>
+            <text x="390" y="118" font-size="11.5" fill="#dc2626">卡纸</text>
+            <rect x="446" y="108" width="128" height="36" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="510" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">卡纸 / 警告</text>
+            <path d="M574,44 L684,44 L684,154 L88,154 L88,97" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#ar6)"/>
+            <text x="630" y="38" text-anchor="middle" font-size="11.5" fill="#059669">装入纸张</text>
+            <path d="M574,126 L684,126" fill="none" stroke="#334155" stroke-width="1.6"/>
+            <text x="630" y="120" text-anchor="middle" font-size="11.5" fill="#059669">排除故障</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🏛️ 3. 🔥 第 4 章结构化设计：变换流 H 图 + 四指标 + 判定表（占 ≤40%）</h2>
+        <div class="term-list">
+          <div class="term-item"><strong>① 变换流变 H 图（可能出 30 分大题！）：</strong>像工厂“进料 → 加工 → 出货”，画成标准<strong>三叉结构</strong>！
+            <br>顶层：<strong>主控模块</strong>（如工资支付控制） → 下挂三大金刚：<strong>输入控制</strong>（映射输入通路各加工） / <strong>变换(处理)控制</strong>（映射变换中心各加工） / <strong>输出控制</strong>（映射输出通路各加工）。考试会帮你划好虚线边界，直接抄进对应分支的方框就行！
+          </div>
+          <div class="term-item"><strong>② 深度/宽度/扇入/扇出（一句话记住）：</strong>
+            <strong>深度</strong>=楼有几层（控制层数）；<strong>宽度</strong>=最胖那层有几个模块；<strong>扇入</strong>=有几个上级调用我；<strong>扇出</strong>=我直接管几个下属。
+          </div>
+          <div class="term-item"><strong>③ 判定表 4 象限得分格式（旅游折扣原题）：</strong>记住<strong>判定表比判定树简洁（条件不重复），判定树比判定表更清晰</strong>！
+            <div class="exam-table-wrap">
+              <table class="exam-table">
+                <tr><th>条件 / 动作（左上放条件，左下放动作）</th><th>规则1</th><th>规则2</th><th>规则3</th><th>规则4</th></tr>
+                <tr><td>旅游时间在 7~9、12 月</td><td>Y</td><td>Y</td><td>N</td><td>N</td></tr>
+                <tr><td>订票量 &gt; 20</td><td>Y</td><td>N</td><td>Y</td><td>N</td></tr>
+                <tr><td>5% 折扣</td><td></td><td>✔</td><td></td><td></td></tr>
+                <tr><td>15% 折扣</td><td>✔</td><td></td><td></td><td></td></tr>
+                <tr><td>20% 折扣</td><td></td><td></td><td></td><td>✔</td></tr>
+                <tr><td>30% 折扣</td><td></td><td></td><td>✔</td><td></td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    `,
+    questions: [
+      {
+        id: 's6_q1',
+        source: '软工例题 #3（第2章模型选型）',
+        stem: '开发客户交流系统，具体需求需跟业务人员、客户多方沟通并做各种试验才能确定。绝对不能选用哪种模型？（  ）',
+        options: ['A. 原型模型', 'B. 螺旋模型', 'C. 喷泉模型', 'D. 瀑布模型'],
+        answer: 3,
+        explain: '需求都不确定还线性往下走必翻车！必须用原型/螺旋/喷泉，老师特别强调“不能用瀑布模型”！'
+      },
+      {
+        id: 's6_q2',
+        source: '软工提纲 第3章填空样题',
+        stem: '结构化分析模型的核心是（  ），围绕它有数据模型(E-R图)、功能模型(DFD)和行为模型(状态图)。',
+        options: ['A. 程序流程图', 'B. 数据字典', 'C. 判定表', 'D. HIPO图'],
+        answer: 1,
+        explain: '记住“数据字典”居中坐镇，外面三大护法：E-R 图(数据)、DFD(功能)、状态图(行为)！'
+      },
+      {
+        id: 's6_q3',
+        source: '软工例题 Slide 25（库存 DFD 找错）',
+        stem: '某加工只输入“库存状态(零件编号, 状态)”，却输出“警告信息(零件编号, 高出上限的数量)”，这违反了 DFD 的什么原则？（  ）',
+        options: ['A. 父子图平衡', 'B. 数据守恒', 'C. 高内聚原则', 'D. 单入口单出口'],
+        answer: 1,
+        explain: '输入里压根没给“数量”，输出却凭空变出数量 = 无中生有 = 违反数据守恒！'
+      },
+      {
+        id: 's6_q4',
+        source: '软工提纲 第4章简答样题',
+        stem: '在软件结构（H图）中，“一个模块直接控制（调用）的下级模块数”称为该模块的（  ）',
+        options: ['A. 深度', 'B. 宽度', 'C. 扇入', 'D. 扇出'],
+        answer: 3,
+        explain: '拆字：扇“出”= 往外伸手管几个下属；扇“入”= 有几个上级伸手叫我！'
+      }
+    ]
+  },
+  {
+    id: 7,
+    course: 'se',
+    courseName: '软件工程 🔥 核心章5',
+    shortTitle: '7. 白盒黑盒与MTTF',
+    title: '第 7 关：🔥 第 5 章白盒/黑盒测试得分表 + 分别测试 & MTTF',
+    subtitle: '第 5 章同样可占 40%！直接给考场满分表格模板 + 0/1/2 避负数坑大法',
+    roi: '🔥 软工必拿 30 分测试大题！',
+    lessonHTML: `
+      <div class="card">
+        <h2>🔧 1. 白盒分支覆盖：直接背这张考场满分表（0/1/2 避负数坑！）</h2>
+        <div class="scene-box">
+          <strong class="scene-title">生活画面：修车厂验收</strong>
+          <strong>白盒测试</strong> = 掀开引擎盖看内部电路（逻辑覆盖：语句 / 判定(分支) / 条件 / 路径）；<strong>黑盒测试</strong> = 不开盖子只测踩油门极限（等价类划分 + 边界值分析：<code>等于、刚好大于、刚好小于</code>）。
+        </div>
+        <div class="math-block">
+          <h3>原题伪码：<code>IF (A&gt;0) AND (B&gt;0) THEN X=A+B ELSE X=A-B;  IF (C&gt;A) OR (D&lt;B) THEN Y=C-D ELSE Y=C+D</code></h3>
+          <div class="vocab-pill"><strong>避坑秘籍：</strong>分支覆盖只要让每个 <code>IF</code> 走 <strong>1 次真 + 1 次假</strong>（2 组用例即可！）。尽量只填 <strong>0、1、2</strong> 凑数，彻底告别负数减负数算错号的惨案！</div>
+          <div class="exam-table-wrap">
+            <table class="exam-table">
+              <tr><th>用例</th><th>覆盖分支</th><th>输入 (A, B, C, D)</th><th>口算核对</th><th>预期输出 (X, Y)</th></tr>
+              <tr><td><strong>用例1</strong></td><td>两判定全为假 (F, F)</td><td><span class="mono">A=0, B=0, C=0, D=1</span></td><td>0&gt;0假→X=0-0；0&gt;0假且1&lt;0假→Y=0+1</td><td><strong>X=0, Y=1</strong></td></tr>
+              <tr><td><strong>用例2</strong></td><td>两判定全为真 (T, T)</td><td><span class="mono">A=1, B=2, C=2, D=1</span></td><td>1&gt;0且2&gt;0真→X=1+2；2&gt;1真→Y=2-1</td><td><strong>X=3, Y=1</strong></td></tr>
+            </table>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted)">（注：PPT 原答给了 (-1,-2,-3,1)→(1,-2) 和 (1,2,3,1)→(3,2)，用 0/1/2 同样完全满分且绝不算错正负号！）</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎯 2. 黑盒等价类+边界值模板 & 辅助模块 & 可靠性 vs 可用性</h2>
+        <div class="term-list">
+          <div class="term-item"><strong>① 等价类 + 边界值 3 步万能模板（银行转账 100~50000 / 1~5 整数）：</strong>
+            <br>见到“范围 [a, b]”立刻拆 3 类：<strong>有效 [a, b]</strong>、<strong>无效 &lt; a</strong>、<strong>无效 &gt; b</strong>（如果中间有分段如 20000，再把有效拆两段）；每个边界点打三连击 <strong>(边界-1, 边界, 边界+1)</strong>，如 <code>99, 100, 101</code>、<code>19999, 20000, 20001</code>、<code>49999, 50000, 50001</code>！</div>
+          <div class="term-item"><strong>② 驱动模块 vs 桩模块 + 单入口单出口：</strong>
+            单元测试时，假装上级老板调用你 = <strong>驱动模块</strong>；假装下级小弟被你调用 = <strong>桩模块</strong>。
+            测试顺序：<strong>单元测试（详细设计/编码） → 集成测试（概要设计） → 确认测试（需求分析）</strong>。
+            保证“单入口单出口”的详细设计工具 = <strong>盒图（N-S图）</strong>和 <strong>PAD 图</strong>（程序流程图不行！）。</div>
+          <div class="term-item"><strong>③ 可靠性 vs 可用性（必考简答！）：</strong>
+            <strong>可靠性</strong> = 给定<strong>时间间隔 [0, t]</strong> 内全程不出故障的概率（一直稳）；<strong>可用性</strong> = 给定<strong>时间点 t</strong> 这一瞬间能正常跑的概率（此刻能用就行，中间重启过也没事）。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧮 3. 分别测试法 + MTTF 一行不跳手算（例题 Slide 46-47）</h2>
+        <div class="math-block">
+          <h3>条件：程序长 I<sub>T</sub>=24000；甲找并改 E<sub>1</sub>=20（此时 MTTF=10h）；乙找 E<sub>2</sub>=24，重合 E<sub>0</sub>=6。</h3>
+          <div class="step-line"><span class="step-num">1</span><div><strong>估算原有总错误数 E<sub>T</sub></strong>（像池塘抓鱼标记法）：<code>E_T = (E₁ × E₂) ÷ E₀ = (20 × 24) ÷ 6 = 480 ÷ 6 =</code> <span class="mono">80 个</span>。</div></div>
+          <div class="step-line"><span class="step-num">2</span><div><strong>代公式求常数 K</strong>：公式 <code>MTTF = 1 / [K × (E_T/I_T - E_C/I_T)]</code>。把已知 <code>MTTF=10, E_C=20</code> 代入：<br>
+            <code>10 = 1 ÷ [K × (80-20) ÷ 24000] = 24000 ÷ (60K) = 400 ÷ K</code> → <span class="mono">K = 40</span>！</div></div>
+          <div class="step-line"><span class="step-num">3</span><div><strong>求 MTTF=60 时的总改错数 E<sub>C</sub></strong>：<br>
+            <code>60 = 24000 ÷ [40 × (80 - E_C)] = 600 ÷ (80 - E_C)</code> → <code>80 - E_C = 10</code> → <span class="mono">E_C = 70</span>。</div></div>
+          <div class="step-line"><span class="step-num">4</span><div><strong class="hl-red">防致命坑！</strong>题目问“必需<strong>再</strong>纠正多少个错”——甲已经改了 20 个，所以还需再改：<span class="mono">70 - 20 = 50 个</span> ✅</div></div>
+        </div>
+      </div>
+    `,
+    questions: [
+      {
+        id: 's7_q1',
+        source: '软工提纲 第5章填空样题',
+        stem: '使用详细设计工具（  ）图或（  ）图可以保证设计出的程序是单入口单出口的，而程序流程图不行。',
+        options: ['A. E-R 图、DFD 图', 'B. 盒图、PAD 图', 'C. 甘特图、PERT 图', 'D. 用例图、类图'],
+        answer: 1,
+        explain: '盒图（N-S图）和 PAD 图天生不能乱画 GOTO 箭头，保证单入口单出口！'
+      },
+      {
+        id: 's7_q2',
+        source: '软工提纲 第5章简答样题',
+        stem: '关于软件可靠性与软件可用性的核心区别，表述正确的是（  ）',
+        options: [
+          'A. 可靠性看时间点 t，可用性看时间间隔 0~t',
+          'B. 可靠性意味着 0~t 都没失效，可用性只意味着时刻 t 正常运行',
+          'C. 可靠性只测白盒，可用性只测黑盒',
+          'D. 两者含义完全相同'
+        ],
+        answer: 1,
+        explain: '“靠”得住 = 整个时间段 [0,t] 一直不出事；“用”得了 = 时刻 t 当下能用就行！'
+      },
+      {
+        id: 's7_q3',
+        source: '软工提纲 第5章填空样题',
+        stem: '软件测试顺序为单元测试、集成测试、确认测试，其中“集成测试”主要发现哪个阶段的错误？（  ）',
+        options: ['A. 编码阶段', 'B. 概要设计阶段', 'C. 需求分析阶段', 'D. 维护阶段'],
+        answer: 1,
+        explain: '一一倒推对应：单元→详细设计/编码，集成(拼模块)→概要设计，确认(验需求)→需求分析！'
+      },
+      {
+        id: 's7_q4',
+        source: '软工例题 Slide 46-47（陷阱实测）',
+        stem: '上题算出 MTTF 达到 60h 需要累计改正 EC = 70 个错，因为甲第 1 天已改正 20 个，所以“必需再纠正”几个错？（  ）',
+        options: ['A. 80 个', 'B. 70 个', 'C. 50 个', 'D. 40 个'],
+        answer: 2,
+        explain: '70 - 20 = 50 个！考场千万别算出 EC=70 就收笔，一定要减去已经改完的 20 个！'
+      }
+    ]
+  },
+  {
+    id: 8,
+    course: 'se',
+    courseName: '软件工程（计划·控制·OO）',
+    shortTitle: '8. PERT与收尾送分',
+    title: '第 8 关：PERT 关键路径口诀 + 软工后半本书送分简答全收割',
+    subtitle: '掌握“正推取大、倒推取小”+ 人月/功能点/风险/基线，三门课稳稳冲破 60+！',
+    roi: '预计覆盖软工卷面 25~35 分',
+    lessonHTML: `
+      <div class="card">
+        <h2>🚀 1. 生活画面：造火箭排期——PERT 图 vs 甘特图</h2>
+        <div class="scene-box">
+          <strong class="scene-title">一句话因果画面</strong>
+          <strong>PERT 图（工程网络图）</strong> = 带依赖箭头的路线网（箭头=干活耗时，圆圈=事件时间点不耗时，虚线=同步依赖不耗时）；<strong>甘特图（Gantt）</strong> = 横条日历表。
+          <br>• <strong>PERT 优缺点：</strong>能明确任务依赖、找出关键路径、识别各部分潜力（机动时间）；缺点是不够直观、画图复杂。
+          <br>• <strong>甘特图优缺点：</strong><strong>正好与 PERT 相反！</strong>（直观简单，但看不出依赖关系和关键路径）。
+        </div>
+        <div class="math-block">
+          <h3>🎯 关键路径 3 句万能口诀（Slide 50-51 9结点原题）</h3>
+          <div class="step-line"><span class="step-num">1</span><div><strong>正推算最早时间 E（从 0 → 8）取最大 MAX：</strong>就像等 3 个队友聚餐，必须等<strong>最慢那个</strong>到了才能开席！</div></div>
+          <div class="step-line"><span class="step-num">2</span><div><strong>倒推算最迟时间 L（从 8 → 0）取最小 MIN：</strong>总死线 38 不能延误，往前倒扣必须迁就<strong>最紧迫的</strong>下游！</div></div>
+          <div class="step-line"><span class="step-num">3</span><div><strong>E = L 的连线就是关键路径（机动时间为 0）</strong>：原题答案 <span class="mono">0 → 2 → 4 → 7 → 8</span>（总长 38）。
+            <br>必背公式：<span class="hl-red">作业机动时间 = LET(结束事件) - EET(开始事件) - 作业持续时间</span>。</div></div>
+          <a class="cta-link" href="demo.html#pert">▶ 打开 9 结点 PERT 图 SVG 一步步动画演草纸，亲手推一遍 E 和 L！</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>💎 2. 软工第 6~13 章“白送简答+填空”打包带走</h2>
+        <div class="term-list">
+          <div class="term-item"><strong>① 规模度量（第 11 章）：</strong>通常用<strong>人月</strong>作为<strong>工作量</strong>的单位。
+            <br>• <strong>功能点（FP）</strong>：优点 = <strong>与编程语言无关</strong>、初期就能确定；缺点 = <strong>主观因素太多</strong>、无直观物理意义。
+            <br>• <strong>代码行（LOC）</strong>：优点 = <strong>简单直观</strong>；缺点 = 依赖语言、不适用于非过程语言、不利于精巧软件、初期难估计。</div>
+          <div class="term-item"><strong>② 风险与基线（第 13 章）：</strong>
+            <br>• 风险 2 特点 = <strong>不确定性 + 损失</strong>；3 类型 = 项目风险、<strong>技术风险</strong>、商业风险。
+            <br>• 主动应对风险 4 步 = <strong>风险识别、风险估算、风险评价、风险管理</strong>（策略3面：避免/缓解、监控、管理与意外计划）。
+            <br>• <strong>基线</strong> = 已经通过<strong>正式复审</strong>的规格说明或中间产品（软件配置项），是开发里程碑，只有通过<strong>正式变化控制过程</strong>才能修改！</div>
+          <div class="term-item"><strong>③ 软工里的 OO 与组织（第 6~9、12 章）：</strong>
+            <br>• OOA 找词法：<strong>名词</strong>→类与对象，<strong>形容词</strong>→属性，<strong>动词</strong>→服务(操作)；建立<strong>动态模型和功能模型</strong>后才能最终确定服务；对象模型 5 层次 = <strong>主题层、类与对象层、结构层、属性层、服务层</strong>。
+            <br>• OOD 4 子系统 = 问题域、人-机交互、任务管理、数据管理；OO 单元测试要把操作作为<strong>对象</strong>的一部分测；现代程序员组角色 = 行政组长、<strong>技术组长</strong>、程序员。</div>
+        </div>
+      </div>
+    `,
+    questions: [
+      {
+        id: 's8_q1',
+        source: '软工提纲 第11章简答样题',
+        stem: '在 PERT 图中，某项作业的机动时间计算公式是（  ）',
+        options: [
+          'A. EET结束事件 - LET开始事件 - 作业持续时间',
+          'B. LET结束事件 - EET开始事件 - 作业持续时间',
+          'C. LET开始事件 - EET结束事件 + 作业持续时间',
+          'D. EET结束事件 + LET开始事件 - 作业持续时间'
+        ],
+        answer: 1,
+        explain: '最晚能结束的时刻(LET终) 减去 最早能开工的时刻(EET始)，再扣掉干活花的时间 = 剩下的摸鱼余地(机动时间)！'
+      },
+      {
+        id: 's8_q2',
+        source: '软工提纲 第11章填空样题（注：记住！）',
+        stem: '软件项目管理中，通常用“人月”作为（  ）的单位；功能点方法的核心优点之一是（  ）。',
+        options: [
+          'A. 进度；简单直观',
+          'B. 工作量；与具体编程语言无关',
+          'C. 成本；有直观物理意义',
+          'D. 代码行数；客观无主观因素'
+        ],
+        answer: 1,
+        explain: '人月 = 工作量！功能点按需求功能算，所以“与具体编程语言无关”且项目初期就能估。'
+      },
+      {
+        id: 's8_q3',
+        source: '软工提纲 第13章填空/简答样题',
+        stem: '风险的两个显著特点是（  ）和损失；已经通过正式复审的软件配置项（里程碑）称为（  ）。',
+        options: [
+          'A. 确定性；模型',
+          'B. 不确定性；基线',
+          'C. 隐蔽性；原型',
+          'D. 可预测性；桩模块'
+        ],
+        answer: 1,
+        explain: '风险 = 不确定性(可能发生) + 损失(发生会痛)；通过正式复审不能随便改的里程碑 = 基线！'
+      },
+      {
+        id: 's8_q4',
+        source: '软工提纲 第7章填空样题',
+        stem: '面向对象分析从需求陈述入手，一般把其中的（  ）作为类与对象的候选者，把（  ）作为服务（操作）的候选者。',
+        options: [
+          'A. 动词；名词',
+          'B. 形容词；名词',
+          'C. 名词；动词',
+          'D. 副词；形容词'
+        ],
+        answer: 2,
+        explain: '名词是东西（类与对象），动词是干活（操作/服务），形容词是特征（属性）！'
+      }
+    ]
+  }
+];
+
+let state = {
+  currentStage: 1,
+  answers: {}, // { qId: chosenIndex }
+  dark: false
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        state.currentStage = parsed.currentStage || 1;
+        state.answers = parsed.answers || {};
+        state.dark = !!parsed.dark;
+      }
+    }
+  } catch (e) {}
+  if (state.dark) document.body.classList.add('dark');
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function isStageCleared(stage) {
+  return stage.questions.every(q => state.answers[q.id] === q.answer);
+}
+
+function renderHUD() {
+  const clearedCount = STAGES.filter(isStageCleared).length;
+  document.getElementById('progressText').textContent = `已通关 ${clearedCount} / ${STAGES.length} 关`;
+  document.getElementById('progressFill').style.width = `${(clearedCount / STAGES.length) * 100}%`;
+
+  const pillsEl = document.getElementById('stagePills');
+  pillsEl.innerHTML = '';
+  STAGES.forEach(s => {
+    const cleared = isStageCleared(s);
+    const btn = document.createElement('button');
+    btn.className = `pill ${s.id === state.currentStage ? 'active' : ''} ${cleared ? 'cleared' : ''}`;
+    btn.dataset.course = s.course;
+    btn.innerHTML = `<span class="dot"></span>${cleared ? '✅ ' : ''}${s.shortTitle}`;
+    btn.onclick = () => {
+      state.currentStage = s.id;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    pillsEl.appendChild(btn);
+  });
+}
+
+function renderStage() {
+  const stage = STAGES.find(s => s.id === state.currentStage) || STAGES[0];
+  const cleared = isStageCleared(stage);
+  const correctInStage = stage.questions.filter(q => state.answers[q.id] === q.answer).length;
+  const mount = document.getElementById('stageMount');
+
+  let quizHTML = `
+    <section class="quiz-section ${cleared ? 'cleared-box' : ''}" id="quizSection">
+      <div class="quiz-header">
+        <h2>📝 本关原题实战（答对 ${correctInStage} / ${stage.questions.length} 题即可通关）</h2>
+        <span class="tag ${cleared ? 'cleared-badge' : stage.course}">${cleared ? '🎉 已标绿通关' : '全部答对自动通关'}</span>
+      </div>
+  `;
+
+  stage.questions.forEach((q, idx) => {
+    const chosen = state.answers[q.id];
+    const hasAnswered = chosen !== undefined;
+    const isRight = chosen === q.answer;
+    const letters = ['A', 'B', 'C', 'D'];
+
+    quizHTML += `
+      <div class="q-card" data-qid="${q.id}">
+        <div class="q-stem">${idx + 1}. ${q.stem}<span class="q-source">[${q.source}]</span></div>
+        <div class="q-options">
+    `;
+    const opts = q.optionsHTML || q.options;
+    opts.forEach((optText, oIdx) => {
+      let cls = '';
+      if (hasAnswered) {
+        if (oIdx === q.answer) cls = 'correct';
+        else if (oIdx === chosen && chosen !== q.answer) cls = 'wrong';
+      }
+      const cleanLabel = q.optionsHTML ? optText : optText.replace(/^[A-D][\.、．]\s*/, '');
+      quizHTML += `
+        <button class="q-opt ${cls}" data-qid="${q.id}" data-idx="${oIdx}">
+          <span class="opt-key">${letters[oIdx]}</span>
+          <span>${cleanLabel}</span>
+        </button>
+      `;
+    });
+    quizHTML += `
+        </div>
+        <div class="q-feedback ${hasAnswered ? 'show ' + (isRight ? 'ok' : 'bad') : ''}">
+          <strong>${isRight ? '✅ 回答正确！' : '❌ 再看一眼因果：'}</strong>${q.explain}
+        </div>
+      </div>
+    `;
+  });
+
+  quizHTML += `
+      <div class="clear-banner ${cleared ? 'show' : ''}">
+        🎉 恭喜通关「${stage.shortTitle}」！本关进度已自动保存，点击下方进入下一关，或去【全量秒杀刷题站】巩固！
+      </div>
+      <div class="stage-footer">
+        <button class="nav-btn" id="prevStageBtn" ${stage.id === 1 ? 'disabled' : ''}>← 上一关</button>
+        ${stage.id < STAGES.length
+          ? `<button class="nav-btn primary" id="nextStageBtn">下一关：${STAGES[stage.id].shortTitle} →</button>`
+          : `<a class="nav-btn primary" href="quiz.html">🚀 通关完成！进全量刷题站刷题 →</a>`
+        }
+      </div>
+    </section>
+  `;
+
+  mount.innerHTML = `
+    <section class="stage-hero ${stage.course}">
+      <div class="hero-meta">
+        <span class="tag ${stage.course}">${stage.courseName}</span>
+        <span class="tag fire">${stage.roi}</span>
+        ${cleared ? '<span class="tag cleared-badge">✅ 本关已通关</span>' : ''}
+      </div>
+      <h1>${stage.title}</h1>
+      <p class="subtitle">${stage.subtitle}</p>
+    </section>
+    ${stage.lessonHTML}
+    ${quizHTML}
+  `;
+
+  mount.querySelectorAll('.q-opt').forEach(btn => {
+    btn.onclick = () => {
+      const qid = btn.dataset.qid;
+      const oIdx = Number(btn.dataset.idx);
+      state.answers[qid] = oIdx;
+      saveState();
+      renderHUD();
+      renderStage();
+    };
+  });
+
+  const prevBtn = document.getElementById('prevStageBtn');
+  if (prevBtn) prevBtn.onclick = () => {
+    if (state.currentStage > 1) {
+      state.currentStage--;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+  const nextBtn = document.getElementById('nextStageBtn');
+  if (nextBtn) nextBtn.onclick = () => {
+    if (state.currentStage < STAGES.length) {
+      state.currentStage++;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+}
+
+function renderAll() {
+  renderHUD();
+  renderStage();
+}
+
+document.getElementById('darkToggle').onclick = () => {
+  state.dark = !state.dark;
+  document.body.classList.toggle('dark', state.dark);
+  saveState();
+};
+
+document.getElementById('resetStageBtn').onclick = () => {
+  const stage = STAGES.find(s => s.id === state.currentStage);
+  if (!stage) return;
+  stage.questions.forEach(q => delete state.answers[q.id]);
+  saveState();
+  renderAll();
+};
+
+document.getElementById('resetAllBtn').onclick = () => {
+  if (!confirm('确定清空 8 关的全部答题与通关进度吗？')) return;
+  state.answers = {};
+  saveState();
+  renderAll();
+};
+
+loadState();
+renderAll();
+</script>
+</body>
+</html>
