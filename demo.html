@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRC 模 2 除法 + PERT 关键路径一步步动画演草纸</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --blue: #2563eb;
+  --blue-bg: #eff6ff;
+  --purple: #7c3aed;
+  --purple-bg: #f5f3ff;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --shadow: 0 4px 18px rgba(15,23,42,0.06);
+  --radius: 16px;
+}
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --blue-bg: rgba(37,99,235,0.2);
+  --purple-bg: rgba(124,58,237,0.2);
+  --green-bg: rgba(5,150,105,0.2);
+  --amber-bg: rgba(217,119,6,0.2);
+  --red-bg: rgba(220,38,38,0.22);
+  --shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  padding-bottom: 64px;
+}
+a { color: inherit; text-decoration: none; }
+
+.site-bar {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #fff;
+  padding: 10px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.site-brand { font-weight: 800; font-size: 15px; }
+.site-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.site-link {
+  padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  background: rgba(255,255,255,0.12); color: #e2e8f0; border: 0; cursor: pointer;
+}
+.site-link.active { background: #38bdf8; color: #0f172a; }
+
+.top-tabs {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 10px 16px; box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+}
+.top-tabs-inner {
+  max-width: 1020px; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto;
+}
+.tab-btn {
+  flex: 0 0 auto; padding: 8px 16px; border-radius: 12px;
+  border: 2px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-weight: 800; font-size: 14px; cursor: pointer; transition: .2s;
+}
+.tab-btn.active[data-tab="crc"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.tab-btn.active[data-tab="pert"] { background: var(--green); border-color: var(--green); color: #fff; }
+.tab-btn.active[data-tab="cards"] { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+.container { max-width: 1020px; margin: 20px auto 0; padding: 0 16px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+}
+.card h1 { font-size: 20px; margin-bottom: 6px; }
+.card h2 { font-size: 17px; margin-bottom: 10px; }
+.sub { color: var(--muted); font-size: 13.5px; margin-bottom: 14px; }
+
+/* Preset & Input Bar */
+.preset-row {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+}
+.preset-btn {
+  padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer;
+}
+.preset-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+.custom-bar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;
+  background: var(--surface-2); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.field input, .field select {
+  padding: 7px 10px; border-radius: 8px; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--text); font-family: ui-monospace, Consolas, monospace;
+  font-size: 14px; font-weight: 700;
+}
+
+/* Playback Controls */
+.ctrl-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; background: var(--surface-2); border-radius: 12px; border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.ctrl-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  padding: 8px 16px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--text); font-weight: 800; font-size: 14px; cursor: pointer;
+  transition: .15s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.green { background: var(--green); border-color: var(--green); color: #fff; }
+.btn.amber { background: var(--amber); border-color: var(--amber); color: #fff; }
+.step-counter { font-weight: 800; font-size: 14px; color: var(--muted); }
+
+/* Plain-language Narration Box */
+.narration {
+  background: var(--amber-bg); border-left: 5px solid var(--amber);
+  border-radius: 12px; padding: 13px 16px; margin-bottom: 14px;
+  font-size: 15px; font-weight: 600;
+}
+.narration .step-badge {
+  display: inline-block; background: var(--amber); color: #fff;
+  font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; margin-right: 8px;
+}
+
+/* CRC Graph-Paper Scratchpad */
+.crc-paper {
+  background: #fffdf7;
+  background-image: linear-gradient(rgba(148,163,184,0.16) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(148,163,184,0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  color: #1e293b;
+}
+body.dark .crc-paper {
+  background: #131c31;
+  background-image: linear-gradient(rgba(148,163,184,0.08) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(148,163,184,0.08) 1px, transparent 1px);
+  border-color: #334155;
+  color: #f1f5f9;
+}
+.crc-grid {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+  min-width: 100%;
+}
+.bit-row {
+  display: flex; align-items: center; gap: 3px; margin-bottom: 4px;
+  white-space: nowrap;
+}
+.row-tag {
+  width: 108px; flex: 0 0 108px; font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 12px; font-weight: 700; color: var(--muted); text-align: right; padding-right: 10px;
+}
+.cell {
+  width: 30px; height: 34px; flex: 0 0 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 800; border-radius: 7px;
+  position: relative;
+}
+.cell.empty { opacity: 0; }
+.cell.orig { background: rgba(148,163,184,0.14); }
+.cell.pad { background: #fee2e2; color: #dc2626; border: 1.5px dashed #ef4444; }
+.cell.win { background: #fef08a; color: #854d0e; border: 2px solid #eab308; }
+.cell.div { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+.cell.xor0 { background: #e2e8f0; color: #475569; }
+.cell.xor1 { background: #ffedd5; color: #c2410c; border: 1.5px solid #f97316; }
+.cell.lead0 {
+  background: transparent; color: #94a3b8;
+  text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2.5px;
+}
+.cell.lead0::after {
+  content: ""; position: absolute; left: 5px; right: 5px; top: 50%; height: 2.5px;
+  background: #ef4444; transform: rotate(-35deg);
+}
+.cell.pulled {
+  background: #dcfce7; color: #15803d; border: 2px solid #22c55e;
+  animation: dropIn .35s ease;
+}
+.cell.rem {
+  background: #dcfce7; color: #15803d; border: 2.5px solid #16a34a;
+}
+.cell.rem-err {
+  background: #fee2e2; color: #dc2626; border: 2.5px solid #dc2626;
+}
+.cell.quot { background: #ede9fe; color: #6d28d9; font-size: 15px; }
+@keyframes dropIn {
+  from { transform: translateY(-10px); opacity: 0.3; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.xor-divider {
+  display: flex; align-items: center; gap: 3px; margin: 2px 0 4px;
+}
+.xor-line {
+  height: 2.5px; background: #475569; border-radius: 2px;
+}
+.crc-verdict {
+  margin-top: 14px; padding: 14px 16px; border-radius: 12px; font-size: 15px; font-weight: 800;
+}
+.crc-verdict.ok { background: var(--green-bg); border: 2px solid var(--green); color: var(--green); }
+.crc-verdict.err { background: var(--red-bg); border: 2px solid var(--red); color: var(--red); }
+
+/* PERT SVG Area */
+.pert-svg-box {
+  background: #ffffff; border: 2px solid var(--border); border-radius: 14px;
+  padding: 12px; overflow-x: auto; color: #1e293b;
+}
+.pert-svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.pert-edge { cursor: pointer; transition: stroke .2s, stroke-width .2s; }
+.pert-edge:hover { filter: drop-shadow(0 0 4px rgba(37,99,235,0.6)); }
+.edge-inspect {
+  margin-top: 12px; padding: 11px 14px; border-radius: 10px;
+  background: var(--blue-bg); border: 1.5px solid var(--blue); font-size: 14px;
+}
+.el-table-wrap { overflow-x: auto; margin-top: 14px; }
+table.el-table {
+  width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface);
+}
+table.el-table th, table.el-table td {
+  border: 1px solid var(--border); padding: 8px 6px; text-align: center; font-weight: 700;
+}
+table.el-table th { background: var(--surface-2); }
+table.el-table td.crit { background: var(--red-bg); color: var(--red); font-weight: 900; }
+table.el-table td.now { outline: 2.5px solid var(--amber); background: var(--amber-bg); }
+.formula-box {
+  margin-top: 14px; padding: 12px 15px; border-radius: 12px;
+  background: var(--green-bg); border-left: 4px solid var(--green); font-size: 14px;
+}
+
+/* Step-by-step Arithmetic Cards (Tab 3) */
+.arith-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.arith-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.arith-tag {
+  font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  background: var(--blue-bg); color: var(--blue);
+}
+.arith-tag.se { background: var(--green-bg); color: var(--green); }
+.arith-stem {
+  background: var(--surface-2); padding: 10px 13px; border-radius: 10px;
+  font-size: 14px; margin-bottom: 10px; border: 1px solid var(--border);
+}
+.arith-vocab {
+  background: var(--amber-bg); border-left: 4px solid var(--amber);
+  padding: 9px 12px; border-radius: 8px; font-size: 13.5px; margin-bottom: 12px;
+}
+.arith-steps { display: grid; gap: 8px; margin-bottom: 12px; }
+.arith-line {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 13px; border-radius: 10px;
+  background: var(--surface-2); border-left: 4px solid var(--blue);
+  font-size: 14.5px; animation: fadeSlide .25s ease;
+}
+.arith-line.final {
+  background: var(--green-bg); border-left-color: var(--green); font-weight: 800;
+}
+.arith-line.trap {
+  background: var(--red-bg); border-left-color: var(--red); font-weight: 800;
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.line-idx {
+  flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff;
+  font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+}
+.arith-line.final .line-idx { background: var(--green); }
+.arith-line.trap .line-idx { background: var(--red); }
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+  background: rgba(100,116,139,0.14); padding: 1px 6px; border-radius: 5px; font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .card, .arith-card { padding: 14px; }
+  .cell { width: 25px; height: 30px; flex: 0 0 25px; font-size: 15px; }
+  .row-tag { width: 78px; flex: 0 0 78px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="site-bar">
+  <div class="site-brand">🧮 CRC + PERT 交互演草纸 & 不跳步算术卡片</div>
+  <div class="site-links">
+    <a class="site-link" href="index.html">① 8 关理解导学</a>
+    <a class="site-link" href="quiz.html">② 全量秒杀刷题站</a>
+    <a class="site-link active" href="demo.html">③ CRC/PERT 交互演草纸</a>
+    <button class="site-link" id="darkBtn">🌙 护眼</button>
+  </div>
+</nav>
+
+<div class="top-tabs">
+  <div class="top-tabs-inner">
+    <button class="tab-btn active" data-tab="crc">🔢 1. CRC 模 2 除法演草纸</button>
+    <button class="tab-btn" data-tab="pert">🕸️ 2. PERT 9结点关键路径演草纸</button>
+    <button class="tab-btn" data-tab="cards">🧮 3. 其余 6 道必考计算逐行卡片</button>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- ==================== TAB 1: CRC ==================== -->
+  <section class="panel active" id="panel-crc">
+    <div class="card">
+      <h1>🔢 CRC 模 2 除法交互演草纸（点击【▶ 下一步】看懂每一步）</h1>
+      <p class="sub">核心铁律只有 12 个字：<strong>同 0 异 1、绝不借位、划前导 0、右边拉位补齐！</strong> 预置作业里的 2 道原题，也支持自己随便输数验算。</p>
+
+      <div class="preset-row">
+        <button class="preset-btn active" id="preset1Btn">📘 原题 1：检错题（1010111001100111 ÷ 10111）</button>
+        <button class="preset-btn" id="preset2Btn">📗 原题 2：编码补0题（X¹¹+…+1 ÷ X⁴+X²+X+1）</button>
+      </div>
+
+      <div class="custom-bar">
+        <div class="field" style="flex:1;min-width:170px">
+          <label>二进制数据串（0/1）</label>
+          <input id="crcDataInput" value="1010111001100111" maxlength="24">
+        </div>
+        <div class="field" style="width:140px">
+          <label>除数 G(x) 二进制</label>
+          <input id="crcDivInput" value="10111" maxlength="10">
+        </div>
+        <div class="field" style="width:215px">
+          <label>模式</label>
+          <select id="crcModeSelect">
+            <option value="check">检错模式（不补 0）</option>
+            <option value="encode">编码模式（末尾补 r 个 0）</option>
+          </select>
+        </div>
+        <button class="btn primary" id="crcBuildBtn">🔄 生成演草步骤</button>
+      </div>
+
+      <div class="ctrl-bar">
+        <div class="ctrl-btns">
+          <button class="btn" id="crcPrevBtn">◀ 上一步</button>
+          <button class="btn primary" id="crcNextBtn">▶ 下一步</button>
+          <button class="btn amber" id="crcPlayBtn">⏩ 自动播放</button>
+          <button class="btn" id="crcResetBtn">↺ 重置</button>
+        </div>
+        <span class="step-counter" id="crcStepCounter">第 0 / 0 步</span>
+      </div>
+
+      <div class="narration" id="crcNarration"></div>
+      <div class="crc-paper" id="crcPaper"></div>
+      <div id="crcVerdictMount"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: PERT ==================== -->
+  <section class="panel" id="panel-pert">
+    <div class="card">
+      <h1>🕸️ PERT 图关键路径 SVG 交互演草纸（软件工程例题 9 结点原图）</h1>
+      <p class="sub">先正推算最早时间 <strong>E（多条入边取最大 MAX）</strong>，再倒推算最迟时间 <strong>L（多条出边取最小 MIN）</strong>，最后所有 <strong>E = L</strong> 标红连成关键路径！<strong>（点击图中任意一条箭头，可随时查看该任务的机动时间计算！）</strong></p>
+
+      <div class="ctrl-bar">
+        <div class="ctrl-btns">
+          <button class="btn" id="pertPrevBtn">◀ 上一步</button>
+          <button class="btn green" id="pertNextBtn">▶ 下一步</button>
+          <button class="btn amber" id="pertPlayBtn">⏩ 自动播放</button>
+          <button class="btn" id="pertEndBtn">⏭ 直达最终答案</button>
+          <button class="btn" id="pertResetBtn">↺ 重置</button>
+        </div>
+        <span class="step-counter" id="pertStepCounter">第 0 / 19 步</span>
+      </div>
+
+      <div class="narration" id="pertNarration"></div>
+
+      <div class="pert-svg-box">
+        <svg id="pertSvg" viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif"></svg>
+      </div>
+
+      <div class="edge-inspect" id="edgeInspectBox">
+        💡 <strong>交互小工具：</strong>直接点击上方 PERT 图中的<strong>任意一条任务箭头</strong>（如 <code>0→1</code>、<code>2→4</code>、<code>6→8</code>），立刻显示它的机动时间公式和是否为关键作业！
+      </div>
+
+      <div class="el-table-wrap">
+        <table class="el-table" id="elTable"></table>
+      </div>
+
+      <div class="formula-box">
+        <strong>📌 考场必背核心公式（软工提纲原话）：</strong><br>
+        • <strong>作业机动时间 = LET(结束事件) − EET(开始事件) − 作业持续时间</strong><br>
+        • <strong>关键路径</strong> = 机动时间为 <code>0</code>（且 <code>E = L</code>）的任务流 → 本题关键路径：<strong><code>0 → 2 → 4 → 7 → 8</code></strong>，总工期 = <strong><code>38</code></strong>！
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: ARITHMETIC CARDS ==================== -->
+  <section class="panel" id="panel-cards">
+    <div class="card">
+      <h1>🧮 其余 6 道必考计算题「点一下展开一行」不跳步算术卡片</h1>
+      <p class="sub">每张卡先用 1 句话扫清陌生词，然后每次点击<strong>【▶ 展开下一行】</strong>只露 1 步（单位换算、去小数点、约分、防坑提醒全不跳步），跟着自己算一遍绝不卡壳！</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" id="revealAllCardsBtn">📖 全部卡片展开</button>
+        <button class="btn" id="resetAllCardsBtn">↺ 全部收起重练</button>
+      </div>
+    </div>
+    <div id="arithCardsMount"></div>
+  </section>
+
+</main>
+
+<script>
+// ==================== DARK MODE & TABS ====================
+const DARK_KEY = 'fudan_demo_dark_v1';
+let isDark = localStorage.getItem(DARK_KEY) === '1';
+if (isDark) document.body.classList.add('dark');
+document.getElementById('darkBtn').onclick = () => {
+  isDark = !isDark;
+  document.body.classList.toggle('dark', isDark);
+  localStorage.setItem(DARK_KEY, isDark ? '1' : '0');
+};
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+}
+document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+if (location.hash === '#pert') switchTab('pert');
+else if (location.hash === '#cards') switchTab('cards');
+
+// ==================== PART 1: CRC STEP-BY-STEP ENGINE ====================
+let crcSteps = [];
+let crcCur = 0;
+let crcTimer = null;
+let crcMeta = {};
+
+function buildCrcSimulation(rawData, divisor, mode, polyHint) {
+  stopCrcPlay();
+  rawData = rawData.replace(/[^01]/g, '');
+  divisor = divisor.replace(/[^01]/g, '').replace(/^0+/, '');
+  if (!rawData || divisor.length < 2) {
+    alert('请输入有效的二进制数据（0/1）和至少 2 位以 1 开头的除数！');
+    return;
+  }
+  const r = divisor.length - 1;
+  const padStr = mode === 'encode' ? '0'.repeat(r) : '';
+  const dividend = rawData + padStr;
+  const totalCols = dividend.length;
+  const divLen = divisor.length;
+
+  crcMeta = { rawData, divisor, mode, r, dividend, totalCols, polyHint: polyHint || '' };
+  crcSteps = [];
+
+  // Step 0: Setup
+  crcSteps.push({
+    type: 'init',
+    rounds: [],
+    quotCols: Array(totalCols).fill(''),
+    text: mode === 'encode'
+      ? `准备开始（编码题）：原数据 ${rawData}（${rawData.length}位），除数 ${divisor}（最高次 ${r}）→ 先在数据尾巴补上 ${r} 个红框 0，变成 ${dividend}！${polyHint ? ' ' + polyHint : ''}`
+      : `准备开始（检错题）：收到序列 ${rawData}（${rawData.length}位），除数 ${divisor}（${divLen}位）。检错题不需要补 0，直接从最左边的 1 开始除！${polyHint ? ' ' + polyHint : ''}`
+  });
+
+  // Simulate long division rounds
+  let rounds = [];
+  let quotCols = Array(totalCols).fill('');
+  let curStart = dividend.indexOf('1');
+
+  if (curStart === -1 || curStart + divLen > totalCols) {
+    const rem = dividend.slice(-r).padStart(r, '0');
+    crcSteps.push({
+      type: 'done', rounds: [], quotCols: [...quotCols], remainder: rem,
+      text: `被除数不够除，直接得余数 ${rem}！`
+    });
+  } else {
+    let curVal = dividend.slice(curStart, curStart + divLen);
+    let nextPullIdx = curStart + divLen;
+    let roundNo = 1;
+
+    while (curVal.length === divLen) {
+      const colStart = nextPullIdx - divLen;
+      quotCols[colStart] = '1';
+
+      // Sub-step A: Align divisor
+      const rA = {
+        roundNo, colStart,
+        topBits: curVal,
+        divBits: divisor,
+        stage: 'align'
+      };
+      crcSteps.push({
+        type: 'step',
+        rounds: [...rounds, rA],
+        quotCols: [...quotCols],
+        text: `第 ${roundNo} 轮 · 对齐除数：当前窗口是 ${curVal}（${divLen}位），首位是 1，在正下方对齐写上除数 ${divisor}（商记 1）。`
+      });
+
+      // Compute XOR
+      let xorBits = '';
+      for (let i = 0; i < divLen; i++) {
+        xorBits += (curVal[i] === divisor[i] ? '0' : '1');
+      }
+      const rB = { ...rA, xorBits, stage: 'xor' };
+      crcSteps.push({
+        type: 'step',
+        rounds: [...rounds, rB],
+        quotCols: [...quotCols],
+        text: `第 ${roundNo} 轮 · 模 2 异或（绝不借位！）：${curVal} ⊕ ${divisor} = ${xorBits}（口诀：上下相同写 0，上下不同写 1）。`
+      });
+
+      // Drop leading zeros & pull down
+      const firstOneInXor = xorBits.indexOf('1');
+      let leadZeroCount = firstOneInXor === -1 ? divLen : firstOneInXor;
+      let keepBits = firstOneInXor === -1 ? '' : xorBits.slice(firstOneInXor);
+
+      // If all zeros, skip leading zeros in remaining dividend too!
+      let skippedZeros = 0;
+      if (keepBits === '') {
+        while (nextPullIdx < totalCols && dividend[nextPullIdx] === '0') {
+          quotCols[nextPullIdx] = '0';
+          nextPullIdx++;
+          skippedZeros++;
+        }
+      }
+      const need = divLen - keepBits.length;
+      const avail = totalCols - nextPullIdx;
+      const take = Math.min(need, avail);
+      const pulledBits = dividend.slice(nextPullIdx, nextPullIdx + take);
+      const newNextPull = nextPullIdx + take;
+      const newWindow = keepBits + pulledBits;
+      const nextColStart = newNextPull - newWindow.length;
+
+      const rC = {
+        ...rB,
+        leadZeroCount,
+        keepBits,
+        pulledBits,
+        pulledStartCol: nextPullIdx,
+        nextWindow: newWindow,
+        nextColStart,
+        stage: 'pull'
+      };
+      rounds = [...rounds, rC];
+
+      const pullDesc = take > 0
+        ? `划掉前面 ${leadZeroCount} 个 0${keepBits ? `（剩 ${keepBits}）` : '（全划掉）'}${skippedZeros > 0 ? `，跳过右边 ${skippedZeros} 个 0` : ''}，再从右边拉下 ${take} 位（${pulledBits}）补齐 → 得到新数 ${newWindow}！`
+        : `划掉前面 ${leadZeroCount} 个 0，右边已经没有数字可拉了！`;
+
+      crcSteps.push({
+        type: 'step',
+        rounds: [...rounds],
+        quotCols: [...quotCols],
+        text: `第 ${roundNo} 轮 · 划前导 0 并拉位：${pullDesc}`
+      });
+
+      nextPullIdx = newNextPull;
+      curVal = newWindow;
+      roundNo++;
+    }
+
+    const remainder = curVal.padStart(r, '0').slice(-r);
+    const isZero = /^0+$/.test(remainder);
+    crcSteps.push({
+      type: 'done',
+      rounds: [...rounds],
+      quotCols: [...quotCols],
+      remainder,
+      text: mode === 'check'
+        ? (isZero
+            ? `🎉 除法结束！剩下位数不足 ${divLen} 位，余数 = ${remainder}（全为 0）→ 结论：数据传输过程中没有出错！`
+            : `❌ 除法结束！余数 = ${remainder}（不为 0）→ 结论：数据传输过程中出错了！`)
+        : `🎉 除法结束！得到 ${r} 位余数（CRC 校验码）= ${remainder} → 把它拼到原数据尾巴，最终 CRC 编码 = ${rawData}${remainder}！`
+    });
+  }
+
+  crcCur = 0;
+  renderCrc();
+}
+
+function renderCrc() {
+  const st = crcSteps[crcCur];
+  if (!st) return;
+  document.getElementById('crcStepCounter').textContent = `第 ${crcCur} / ${crcSteps.length - 1} 步`;
+  document.getElementById('crcPrevBtn').disabled = crcCur === 0;
+  document.getElementById('crcNextBtn').disabled = crcCur === crcSteps.length - 1;
+
+  document.getElementById('crcNarration').innerHTML =
+    `<span class="step-badge">第 ${crcCur} 步</span>${st.text}`;
+
+  const { rawData, dividend, totalCols, divisor, mode, r } = crcMeta;
+  let html = '<div class="crc-grid">';
+
+  // Quotient Row
+  html += '<div class="bit-row"><div class="row-tag">商（辅助参考）</div>';
+  for (let c = 0; c < totalCols; c++) {
+    const qv = st.quotCols[c];
+    html += `<div class="cell ${qv ? 'quot' : 'empty'}">${qv || ''}</div>`;
+  }
+  html += '</div>';
+
+  // Dividend Row
+  const activeRound = st.rounds.length ? st.rounds[st.rounds.length - 1] : null;
+  html += '<div class="bit-row"><div class="row-tag">被除数</div>';
+  for (let c = 0; c < totalCols; c++) {
+    const isPad = c >= rawData.length;
+    let cls = isPad ? 'pad' : 'orig';
+    if (st.rounds.length === 1 && activeRound && activeRound.stage === 'align' && c >= activeRound.colStart && c < activeRound.colStart + divisor.length) {
+      cls = 'win';
+    }
+    html += `<div class="cell ${cls}">${dividend[c]}</div>`;
+  }
+  html += '</div>';
+
+  // Render each round
+  st.rounds.forEach((rd, rIdx) => {
+    const isLast = rIdx === st.rounds.length - 1;
+    // Top window row (for round >= 2, show the aligned current working number)
+    if (rIdx > 0) {
+      html += `<div class="bit-row"><div class="row-tag">第${rd.roundNo}轮当前</div>`;
+      for (let c = 0; c < totalCols; c++) {
+        if (c >= rd.colStart && c < rd.colStart + rd.topBits.length) {
+          const ch = rd.topBits[c - rd.colStart];
+          const cls = isLast && rd.stage === 'align' ? 'win' : 'orig';
+          html += `<div class="cell ${cls}">${ch}</div>`;
+        } else {
+          html += '<div class="cell empty"></div>';
+        }
+      }
+      html += '</div>';
+    }
+
+    // Divisor row
+    html += `<div class="bit-row"><div class="row-tag">⊕ 除数</div>`;
+    for (let c = 0; c < totalCols; c++) {
+      if (c >= rd.colStart && c < rd.colStart + rd.divBits.length) {
+        html += `<div class="cell ${isLast && (rd.stage==='align'||rd.stage==='xor') ? 'div' : 'orig'}">${rd.divBits[c - rd.colStart]}</div>`;
+      } else {
+        html += '<div class="cell empty"></div>';
+      }
+    }
+    html += '</div>';
+
+    // Horizontal line
+    if (rd.stage === 'xor' || rd.stage === 'pull') {
+      html += `<div class="xor-divider"><div class="row-tag"></div>`;
+      for (let c = 0; c < totalCols; c++) {
+        if (c >= rd.colStart && c < rd.colStart + rd.divBits.length) {
+          html += `<div style="width:30px;flex:0 0 30px"><div class="xor-line"></div></div>`;
+        } else {
+          html += `<div style="width:30px;flex:0 0 30px"></div>`;
+        }
+      }
+      html += '</div>';
+
+      // XOR result + pulled bits row
+      html += `<div class="bit-row"><div class="row-tag">${rd.stage === 'pull' ? '划0+拉位' : '同0异1结果'}</div>`;
+      for (let c = 0; c < totalCols; c++) {
+        const inXor = c >= rd.colStart && c < rd.colStart + rd.xorBits.length;
+        const inPull = rd.stage === 'pull' && rd.pulledBits.length > 0 && c >= rd.pulledStartCol && c < rd.pulledStartCol + rd.pulledBits.length;
+        if (inXor) {
+          const i = c - rd.colStart;
+          const bit = rd.xorBits[i];
+          let cls = bit === '1' ? 'xor1' : 'xor0';
+          if (rd.stage === 'pull' && i < rd.leadZeroCount) cls = 'lead0';
+          html += `<div class="cell ${cls}">${bit}</div>`;
+        } else if (inPull) {
+          const ch = rd.pulledBits[c - rd.pulledStartCol];
+          html += `<div class="cell pulled" title="从右边拉下来的位">${ch}</div>`;
+        } else {
+          html += '<div class="cell empty"></div>';
+        }
+      }
+      html += '</div>';
+    }
+  });
+
+  // Final Remainder Row
+  if (st.type === 'done') {
+    const isZero = /^0+$/.test(st.remainder);
+    const remCls = mode === 'check' ? (isZero ? 'rem' : 'rem-err') : 'rem';
+    html += `<div class="bit-row" style="margin-top:8px"><div class="row-tag" style="color:var(--green)">最终余数</div>`;
+    for (let c = 0; c < totalCols; c++) {
+      if (c >= totalCols - r) {
+        html += `<div class="cell ${remCls}">${st.remainder[c - (totalCols - r)]}</div>`;
+      } else {
+        html += '<div class="cell empty"></div>';
+      }
+    }
+    html += '</div>';
+  }
+
+  html += '</div>';
+  document.getElementById('crcPaper').innerHTML = html;
+
+  const vMount = document.getElementById('crcVerdictMount');
+  if (st.type === 'done') {
+    const isZero = /^0+$/.test(st.remainder);
+    if (mode === 'check') {
+      vMount.innerHTML = `<div class="crc-verdict ${isZero ? 'ok' : 'err'}">
+        ${isZero ? `✅ 检错结论：余数 = ${st.remainder}（为 0），数据传输过程中没有出错！` : `❌ 检错结论：余数 = ${st.remainder}（不为 0），数据传输过程中发生了差错！`}
+      </div>`;
+    } else {
+      vMount.innerHTML = `<div class="crc-verdict ok">
+        ✅ 编码结论：${r} 位 CRC 校验码 = <code>${st.remainder}</code> → 最终发送的 CRC 编码 = <code>${rawData}</code> + <code style="text-decoration:underline">${st.remainder}</code> = <code>${rawData}${st.remainder}</code>
+      </div>`;
+    }
+  } else {
+    vMount.innerHTML = '';
+  }
+}
+
+function stopCrcPlay() {
+  if (crcTimer) { clearInterval(crcTimer); crcTimer = null; }
+  document.getElementById('crcPlayBtn').textContent = '⏩ 自动播放';
+}
+
+document.getElementById('crcPrevBtn').onclick = () => { stopCrcPlay(); if (crcCur > 0) { crcCur--; renderCrc(); } };
+document.getElementById('crcNextBtn').onclick = () => { stopCrcPlay(); if (crcCur < crcSteps.length - 1) { crcCur++; renderCrc(); } };
+document.getElementById('crcResetBtn').onclick = () => { stopCrcPlay(); crcCur = 0; renderCrc(); };
+document.getElementById('crcPlayBtn').onclick = () => {
+  if (crcTimer) { stopCrcPlay(); return; }
+  if (crcCur >= crcSteps.length - 1) crcCur = 0;
+  document.getElementById('crcPlayBtn').textContent = '⏸ 暂停播放';
+  crcTimer = setInterval(() => {
+    if (crcCur < crcSteps.length - 1) { crcCur++; renderCrc(); }
+    else stopCrcPlay();
+  }, 1150);
+};
+
+document.getElementById('preset1Btn').onclick = () => {
+  document.getElementById('preset1Btn').classList.add('active');
+  document.getElementById('preset2Btn').classList.remove('active');
+  document.getElementById('crcDataInput').value = '1010111001100111';
+  document.getElementById('crcDivInput').value = '10111';
+  document.getElementById('crcModeSelect').value = 'check';
+  buildCrcSimulation('1010111001100111', '10111', 'check', '（G(x)=X⁴+X²+X+1 缺 X³ 项，所以写 10111）');
+};
+document.getElementById('preset2Btn').onclick = () => {
+  document.getElementById('preset2Btn').classList.add('active');
+  document.getElementById('preset1Btn').classList.remove('active');
+  document.getElementById('crcDataInput').value = '100111011101';
+  document.getElementById('crcDivInput').value = '10111';
+  document.getElementById('crcModeSelect').value = 'encode';
+  buildCrcSimulation('100111011101', '10111', 'encode', '（M(x)=X¹¹+X⁸+X⁷+X⁶+X⁴+X³+X²+1 → 100111011101）');
+};
+document.getElementById('crcBuildBtn').onclick = () => {
+  document.getElementById('preset1Btn').classList.remove('active');
+  document.getElementById('preset2Btn').classList.remove('active');
+  buildCrcSimulation(
+    document.getElementById('crcDataInput').value,
+    document.getElementById('crcDivInput').value,
+    document.getElementById('crcModeSelect').value,
+    ''
+  );
+};
+
+// ==================== PART 2: 9-NODE PERT SVG INTERACTIVE ====================
+const PERT_NODES = [
+  { id:0, x:70,  y:175, E:0,  L:0  },
+  { id:1, x:235, y:68,  E:10, L:12 },
+  { id:2, x:235, y:175, E:10, L:10 },
+  { id:3, x:235, y:282, E:8,  L:15 },
+  { id:4, x:420, y:175, E:19, L:19 },
+  { id:5, x:420, y:68,  E:20, L:22 },
+  { id:6, x:420, y:282, E:19, L:24 },
+  { id:7, x:590, y:175, E:29, L:29 },
+  { id:8, x:750, y:175, E:38, L:38 }
+];
+const PERT_EDGES = [
+  { id:'0-1', u:0, v:1, w:10, crit:false },
+  { id:'0-2', u:0, v:2, w:10, crit:true  },
+  { id:'0-3', u:0, v:3, w:8,  crit:false },
+  { id:'1-5', u:1, v:5, w:10, crit:false },
+  { id:'2-4', u:2, v:4, w:9,  crit:true  },
+  { id:'2-6', u:2, v:6, w:9,  crit:false },
+  { id:'3-6', u:3, v:6, w:9,  crit:false },
+  { id:'4-7', u:4, v:7, w:10, crit:true  },
+  { id:'5-7', u:5, v:7, w:7,  crit:false },
+  { id:'6-8', u:6, v:8, w:14, crit:false },
+  { id:'7-8', u:7, v:8, w:9,  crit:true  }
+];
+
+const PERT_STEPS = [
+  { phase:'intro', focusNode:null, hlEdges:[], winEdges:[], eDone:[], lDone:[], showCrit:false,
+    text:'欢迎来到 9 结点 PERT 原图演草纸！口诀：先从左往右算最早时间 E（多条入边取最大 MAX），再从右往左算最迟时间 L（多条出边取最小 MIN）。点【▶ 下一步】开工！' },
+  { phase:'E', focusNode:0, hlEdges:[], winEdges:[], eDone:[0], lDone:[], showCrit:false,
+    text:'【正推算 E】起点 0：项目刚开工还没花时间 → E(0) = 0。' },
+  { phase:'E', focusNode:1, hlEdges:['0-1'], winEdges:['0-1'], eDone:[0,1], lDone:[], showCrit:false,
+    text:'【正推算 E】结点 1（只有 1 条入边 0→1）：E(1) = E(0) + 10 = 0 + 10 = 10。' },
+  { phase:'E', focusNode:2, hlEdges:['0-2'], winEdges:['0-2'], eDone:[0,1,2], lDone:[], showCrit:false,
+    text:'【正推算 E】结点 2（只有 1 条入边 0→2）：E(2) = E(0) + 10 = 0 + 10 = 10。' },
+  { phase:'E', focusNode:3, hlEdges:['0-3'], winEdges:['0-3'], eDone:[0,1,2,3], lDone:[], showCrit:false,
+    text:'【正推算 E】结点 3（只有 1 条入边 0→3）：E(3) = E(0) + 8 = 0 + 8 = 8。' },
+  { phase:'E', focusNode:4, hlEdges:['2-4'], winEdges:['2-4'], eDone:[0,1,2,3,4], lDone:[], showCrit:false,
+    text:'【正推算 E】结点 4（只有 1 条入边 2→4）：E(4) = E(2) + 9 = 10 + 9 = 19。' },
+  { phase:'E', focusNode:5, hlEdges:['1-5'], winEdges:['1-5'], eDone:[0,1,2,3,4,5], lDone:[], showCrit:false,
+    text:'【正推算 E】结点 5（只有 1 条入边 1→5）：E(5) = E(1) + 10 = 10 + 10 = 20。' },
+  { phase:'E', focusNode:6, hlEdges:['2-6','3-6'], winEdges:['2-6'], eDone:[0,1,2,3,4,5,6], lDone:[], showCrit:false,
+    text:'【正推算 E · 多入边取最大 MAX！】结点 6 有两条路汇入：① 2→6 得 10+9=19；② 3→6 得 8+9=17。必须等最慢的队友干完，取最大 MAX(19, 17) = 19！' },
+  { phase:'E', focusNode:7, hlEdges:['5-7','4-7'], winEdges:['4-7'], eDone:[0,1,2,3,4,5,6,7], lDone:[], showCrit:false,
+    text:'【正推算 E · 多入边取最大 MAX！】结点 7 有两条路汇入：① 5→7 得 20+7=27；② 4→7 得 19+10=29。取最大 MAX(27, 29) = 29！' },
+  { phase:'E', focusNode:8, hlEdges:['7-8','6-8'], winEdges:['7-8'], eDone:[0,1,2,3,4,5,6,7,8], lDone:[], showCrit:false,
+    text:'【正推算 E · 终点总工期！】结点 8 有两条路汇入：① 7→8 得 29+9=38；② 6→8 得 19+14=33。取最大 MAX(38, 33) = 38！整个工程最短总工期就是 38！' },
+  { phase:'L', focusNode:8, hlEdges:[], winEdges:[], eDone:[0,1,2,3,4,5,6,7,8], lDone:[8], showCrit:false,
+    text:'【倒推算 L】现在从终点 8 往回倒推最迟时间 L！终点不能拖延总工期，所以 L(8) = E(8) = 38。' },
+  { phase:'L', focusNode:7, hlEdges:['7-8'], winEdges:['7-8'], eDone:[0,1,2,3,4,5,6,7,8], lDone:[8,7], showCrit:false,
+    text:'【倒推算 L】结点 7（只有 1 条出边 7→8）：L(7) = L(8) - 9 = 38 - 9 = 29。' },
+  { phase:'L', focusNode:6, hlEdges:['6-8'], winEdges:['6-8'], eDone:[0,1,2,3,4,5,6,7,8], lDone:[8,7,6], showCrit:false,
+    text:'【倒推算 L】结点 6（只有 1 条出边 6→8）：L(6) = L(8) - 14 = 38 - 14 = 24。（注意：E=19 但 L=24，说明这支路有 5 天缓冲余地！）' },
+  { phase:'L', focusNode:5, hlEdges:['5-7'], winEdges:['5-7'], eDone:[0,1,2,3,4,5,6,7,8], lDone:[8,7,6,5], showCrit:false,
+    text:'【倒推算 L】结点 5（只有 1 条出边 5→7）：L(5) = L(7) - 7 = 29 - 7 = 22。' },
+  { phase:'L', focusNode:4, hlEdges:['4-7'], winEdges:['4-7'], eDone:[0,1,2,3,4,5,6,7,8], lDone:[8,7,6,5,4], showCrit:false,
+    text:'【倒推算 L】结点 4（只有 1 条出边 4→7）：L(4) = L(7) - 10 = 29 - 10 = 19。' },
+  { phase:'L', focusNode:3, hlEdges:['3-6'], winEdges:['3-6'], eDone:[0,1,2,3,4,5,6,7,8], lDone:[8,7,6,5,4,3], showCrit:false,
+    text:'【倒推算 L】结点 3（只有 1 条出边 3→6）：L(3) = L(6) - 9 = 24 - 9 = 15。' },
+  { phase:'L', focusNode:2, hlEdges:['2-4','2-6'], winEdges:['2-4'], eDone:[0,1,2,3,4,5,6,7,8], lDone:[8,7,6,5,4,3,2], showCrit:false,
+    text:'【倒推算 L · 多出边取最小 MIN！】结点 2 有两条出边：① 2→4 要求 L(4)-9 = 19-9 = 10；② 2→6 要求 L(6)-9 = 24-9 = 15。不能拖累最赶的下游，取最小 MIN(10, 15) = 10！' },
+  { phase:'L', focusNode:1, hlEdges:['1-5'], winEdges:['1-5'], eDone:[0,1,2,3,4,5,6,7,8], lDone:[8,7,6,5,4,3,2,1], showCrit:false,
+    text:'【倒推算 L】结点 1（只有 1 条出边 1→5）：L(1) = L(5) - 10 = 22 - 10 = 12。' },
+  { phase:'L', focusNode:0, hlEdges:['0-1','0-2','0-3'], winEdges:['0-2'], eDone:[0,1,2,3,4,5,6,7,8], lDone:[8,7,6,5,4,3,2,1,0], showCrit:false,
+    text:'【倒推算 L · 自检！】结点 0 三条出边：① 12-10=2；② 10-10=0；③ 15-8=7 → 取最小 MIN(2, 0, 7) = 0！倒推回起点正好等于 0，证明全程零算错！' },
+  { phase:'crit', focusNode:null, hlEdges:[], winEdges:[], eDone:[0,1,2,3,4,5,6,7,8], lDone:[8,7,6,5,4,3,2,1,0], showCrit:true,
+    text:'🎉 大功告成！找出所有 E = L（一点不能拖）的结点：0、2、4、7、8，标红连成唯一关键路径 0 → 2 → 4 → 7 → 8（总工期 38）！现在可以点击任意箭头查它的机动时间~' }
+];
+
+let pertCur = 0;
+let pertTimer = null;
+
+function stopPertPlay() {
+  if (pertTimer) { clearInterval(pertTimer); pertTimer = null; }
+  document.getElementById('pertPlayBtn').textContent = '⏩ 自动播放';
+}
+
+function renderPert() {
+  const st = PERT_STEPS[pertCur];
+  document.getElementById('pertStepCounter').textContent = `第 ${pertCur} / ${PERT_STEPS.length - 1} 步`;
+  document.getElementById('pertPrevBtn').disabled = pertCur === 0;
+  document.getElementById('pertNextBtn').disabled = pertCur === PERT_STEPS.length - 1;
+  document.getElementById('pertNarration').innerHTML = `<span class="step-badge">${st.phase==='E'?'正推 E':st.phase==='L'?'倒推 L':st.phase==='crit'?'关键路径':'开始'}</span>${st.text}`;
+
+  const svg = document.getElementById('pertSvg');
+  const R = 26;
+  let out = `
+    <defs>
+      <marker id="pa-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#94a3b8"/></marker>
+      <marker id="pa-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#f59e0b"/></marker>
+      <marker id="pa-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#2563eb"/></marker>
+      <marker id="pa-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#7c3aed"/></marker>
+      <marker id="pa-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#dc2626"/></marker>
+    </defs>
+    <rect width="820" height="350" fill="#ffffff" rx="10"/>
+  `;
+
+  // Draw Edges
+  PERT_EDGES.forEach(e => {
+    const n1 = PERT_NODES[e.u], n2 = PERT_NODES[e.v];
+    const dx = n2.x - n1.x, dy = n2.y - n1.y;
+    const dist = Math.hypot(dx, dy);
+    const x1 = n1.x + (dx / dist) * (R + 2);
+    const y1 = n1.y + (dy / dist) * (R + 2);
+    const x2 = n2.x - (dx / dist) * (R + 5);
+    const y2 = n2.y - (dy / dist) * (R + 5);
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    const nx = -dy / dist, ny = dx / dist;
+    const lx = mx + nx * 16, ly = my + ny * 16;
+
+    let stroke = '#94a3b8', sw = 2.2, marker = 'url(#pa-gray)', lblColor = '#334155';
+    if (st.showCrit && e.crit) {
+      stroke = '#dc2626'; sw = 4.2; marker = 'url(#pa-red)'; lblColor = '#dc2626';
+    } else if (st.winEdges.includes(e.id)) {
+      stroke = st.phase === 'E' ? '#2563eb' : '#7c3aed';
+      sw = 4; marker = st.phase === 'E' ? 'url(#pa-blue)' : 'url(#pa-purple)';
+      lblColor = stroke;
+    } else if (st.hlEdges.includes(e.id)) {
+      stroke = '#f59e0b'; sw = 3.2; marker = 'url(#pa-amber)'; lblColor = '#d97706';
+    }
+
+    out += `<g class="pert-edge" data-eid="${e.id}">
+      <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="transparent" stroke-width="18"/>
+      <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${sw}" marker-end="${marker}"/>
+      <rect x="${(lx - 13).toFixed(1)}" y="${(ly - 11).toFixed(1)}" width="26" height="20" rx="6" fill="#fff" stroke="${stroke}" stroke-width="1.2"/>
+      <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="${lblColor}">${e.w}</text>
+    </g>`;
+  });
+
+  // Draw Nodes
+  PERT_NODES.forEach(n => {
+    const hasE = st.eDone.includes(n.id);
+    const hasL = st.lDone.includes(n.id);
+    const isFocus = st.focusNode === n.id;
+    const isCrit = st.showCrit && n.E === n.L;
+
+    let fill = '#ffffff', stroke = '#475569', sw = 2.2;
+    if (isCrit) { fill = '#fef2f2'; stroke = '#dc2626'; sw = 3.5; }
+    else if (isFocus) { fill = '#fffbeb'; stroke = '#d97706'; sw = 3.5; }
+    else if (hasL) { fill = '#f5f3ff'; stroke = '#7c3aed'; sw = 2.4; }
+    else if (hasE) { fill = '#eff6ff'; stroke = '#2563eb'; sw = 2.4; }
+
+    out += `<g>
+      <circle cx="${n.x}" cy="${n.y}" r="${R}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+      <text x="${n.x}" y="${n.y + 6}" text-anchor="middle" font-size="17" font-weight="900" fill="${isCrit ? '#dc2626' : '#0f172a'}">${n.id}</text>
+      <rect x="${n.x - 32}" y="${n.y - R - 23}" width="64" height="19" rx="6" fill="${hasE ? '#dbeafe' : '#f1f5f9'}" stroke="${hasE ? '#2563eb' : '#cbd5e1'}"/>
+      <text x="${n.x}" y="${n.y - R - 9}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${hasE ? '#1d4ed8' : '#94a3b8'}">E = ${hasE ? n.E : '?'}</text>
+      <rect x="${n.x - 32}" y="${n.y + R + 4}" width="64" height="19" rx="6" fill="${hasL ? (isCrit ? '#fee2e2' : '#ede9fe') : '#f1f5f9'}" stroke="${hasL ? (isCrit ? '#dc2626' : '#7c3aed') : '#cbd5e1'}"/>
+      <text x="${n.x}" y="${n.y + R + 18}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${hasL ? (isCrit ? '#dc2626' : '#6d28d9') : '#94a3b8'}">L = ${hasL ? n.L : '?'}</text>
+    </g>`;
+  });
+
+  svg.innerHTML = out;
+
+  // Bind interactive edge click
+  svg.querySelectorAll('.pert-edge').forEach(g => {
+    g.onclick = () => {
+      const e = PERT_EDGES.find(x => x.id === g.dataset.eid);
+      if (!e) return;
+      const u = PERT_NODES[e.u], v = PERT_NODES[e.v];
+      const slack = v.L - u.E - e.w;
+      document.getElementById('edgeInspectBox').innerHTML = `
+        🔍 <strong>任务 <code>${e.u} → ${e.v}</code>（持续时间 = ${e.w}）：</strong><br>
+        机动时间 = <code>LET(${e.v}) − EET(${e.u}) − 持续时间</code> = <code>${v.L} − ${u.E} − ${e.w}</code> = <strong style="color:${slack===0?'var(--red)':'var(--green)'}">${slack}</strong>
+        → ${slack === 0 ? '<strong style="color:var(--red)">🔥 机动时间为 0！这是关键路径上的必争任务，一天都不能延误！</strong>' : `<span style="color:var(--green)">非关键任务，最多可推迟或延长 <b>${slack}</b> 单位而不影响总工期 38。</span>`}
+      `;
+    };
+  });
+
+  // Render live E / L table
+  const tbl = document.getElementById('elTable');
+  let th = '<tr><th>事件结点</th>' + PERT_NODES.map(n => `<th>${n.id}</th>`).join('') + '</tr>';
+  let trE = '<tr><th>最早 E</th>' + PERT_NODES.map(n => {
+    const done = st.eDone.includes(n.id);
+    const cls = st.showCrit && n.E === n.L ? 'crit' : (st.phase==='E' && st.focusNode===n.id ? 'now' : '');
+    return `<td class="${cls}">${done ? n.E : '—'}</td>`;
+  }).join('') + '</tr>';
+  let trL = '<tr><th>最迟 L</th>' + PERT_NODES.map(n => {
+    const done = st.lDone.includes(n.id);
+    const cls = st.showCrit && n.E === n.L ? 'crit' : (st.phase==='L' && st.focusNode===n.id ? 'now' : '');
+    return `<td class="${cls}">${done ? n.L : '—'}</td>`;
+  }).join('') + '</tr>';
+  let trDiff = '<tr><th>差值 L−E</th>' + PERT_NODES.map(n => {
+    const both = st.eDone.includes(n.id) && st.lDone.includes(n.id);
+    const isC = n.E === n.L;
+    return `<td class="${st.showCrit && isC ? 'crit' : ''}">${both ? (n.L - n.E) + (st.showCrit && isC ? ' ★' : '') : '—'}</td>`;
+  }).join('') + '</tr>';
+  tbl.innerHTML = th + trE + trL + trDiff;
+}
+
+document.getElementById('pertPrevBtn').onclick = () => { stopPertPlay(); if (pertCur > 0) { pertCur--; renderPert(); } };
+document.getElementById('pertNextBtn').onclick = () => { stopPertPlay(); if (pertCur < PERT_STEPS.length - 1) { pertCur++; renderPert(); } };
+document.getElementById('pertEndBtn').onclick = () => { stopPertPlay(); pertCur = PERT_STEPS.length - 1; renderPert(); };
+document.getElementById('pertResetBtn').onclick = () => { stopPertPlay(); pertCur = 0; renderPert(); };
+document.getElementById('pertPlayBtn').onclick = () => {
+  if (pertTimer) { stopPertPlay(); return; }
+  if (pertCur >= PERT_STEPS.length - 1) pertCur = 0;
+  document.getElementById('pertPlayBtn').textContent = '⏸ 暂停播放';
+  pertTimer = setInterval(() => {
+    if (pertCur < PERT_STEPS.length - 1) { pertCur++; renderPert(); }
+    else stopPertPlay();
+  }, 1350);
+};
+
+// ==================== PART 3: LINE-BY-LINE ARITHMETIC CARDS ====================
+const ARITH_CARDS = [
+  {
+    id: 'ac1', course: 'cn', tag: '计网 · 综合题 #5',
+    title: '1. 奈奎斯特定理（无噪声信道最大波特率 & 比特率）',
+    stem: '设传输带宽为 4000Hz 无噪声信道的调制电平数为 16，试求出最大信号传输速率和最大数据传输速率。',
+    vocab: '先认词：带宽 H = 信道多宽(Hz)；调制电平数 V = 1个信号脉冲能表达几种状态；log₂(V) = 问“几个 2 相乘等于 V”。',
+    lines: [
+      { text: '写出公式 1（最大信号传输速率 / 波特率）：<code>B = 2 × H</code>' },
+      { text: '代入带宽 4000Hz：<code>B = 2 × 4000 = </code><span class="mono">8000 Baud（波特）</span>' },
+      { text: '写出公式 2（最大数据传输速率 / 比特率）：<code>C = 2 × H × log₂(V)</code>' },
+      { text: '手算 <code>log₂(16)</code>：2×2=4，×2=8，×2=16，数一下正好 <strong>4 个 2 相乘</strong> → <code>log₂(16) = 4</code>' },
+      { text: '最终结果：<code>C = 8000 × 4 = </code><span class="mono">32000 bps（即 32 kbps）</span> ✅', type: 'final' }
+    ]
+  },
+  {
+    id: 'ac2', course: 'cn', tag: '计网 · 综合题 #6',
+    title: '2. 停等协议求数据传输速率（字节换算 + 去小数点）',
+    stem: '若发送 40 字节的数据帧，从开始发送到收到确认帧的时间为 120ms。设信道传播时延为 20ms，采用停等协议，控制信息/确认帧长/处理时间忽略不计。求数据传输速率。',
+    vocab: '先认词：停等协议 = 发完 1 个包裹必须等对方回执到了才能发下一个，所以总时间 = 发送时延 + 去程传播 + 回程传播(2倍单程)。',
+    lines: [
+      { text: '单位换算（字节 × 8 变 bit）：帧长 <code>L = 40 × 8 = </code><span class="mono">320 bit</span>' },
+      { text: '算来回跑路时间（往返传播时延）：单程 20ms，一来一回 = <code>2 × 20 = </code><span class="mono">40 ms</span>' },
+      { text: '扣除路上的时间，抠出真正往线里塞包裹的“发送时延”：<code>t_f = 120ms - 40ms = </code><span class="mono">80 ms</span>' },
+      { text: '毫秒变秒（除以 1000）：<code>80 ms = 80 ÷ 1000 = </code><span class="mono">0.08 s</span>' },
+      { text: '去小数点约分求速率：<code>R = L ÷ t_f = 320 ÷ 0.08</code> → 分子分母同乘 100 = <code>32000 ÷ 8 = </code><span class="mono">4000 bps（4 kbps）</span> ✅', type: 'final' }
+    ]
+  },
+  {
+    id: 'ac3', course: 'cn', tag: '计网 · 综合题 #4',
+    title: '3. 地月点到点链路传照片求字节数（总时延反推）',
+    stem: 'A 地到 B 地距离约 3.8×10⁵ km，架设 200Kbps 点到点链路，信号传播速度为光速，传回一幅照片需 501.3s。求这幅照片占用的字节数。',
+    vocab: '先认词：光速 v = 3×10⁵ km/s；总时间 501.3s = 发送时延(往管道塞照片) + 单程传播时延(光跑38万公里)；最后求“字节”一定要 ÷ 8！',
+    lines: [
+      { text: '算单程传播时延：<code>t_p = 距离 ÷ 光速 = (3.8×10⁵) ÷ (3×10⁵) = 3.8 ÷ 3 ≈ 1.267 s ≈ </code><span class="mono">1.3 s</span>' },
+      { text: '抠出真正发送照片的时间（看，正好凑成整百！）：<code>t_f = 501.3 - 1.3 = </code><span class="mono">500 s</span>' },
+      { text: '统一速率单位（1 Kbps = 1000 bps）：<code>R = 200 Kbps = 200 × 1000 = 2×10⁵ bps</code>' },
+      { text: '算照片总比特数：<code>L = R × t_f = (2×10⁵) × 500 = 1000 × 10⁵ = </code><span class="mono">10⁸ bit</span>' },
+      { text: '⚠️ 别忘换算成字节（bit ÷ 8 变 Byte）：<code>10⁸ ÷ 8 = 100,000,000 ÷ 8 = </code><span class="mono">1.25 × 10⁷ 字节（12.5 MB）</span> ✅', type: 'final' }
+    ]
+  },
+  {
+    id: 'ac4', course: 'cn', tag: '计网 · 综合题 #2',
+    title: '4. 卫星信道窗口利用率（去小数点 + 约分整除 4%）',
+    stem: '卫星信道速率 1Mbps，帧长 5625bit，传播时延 270ms，采用顺序接收管道协议，发送窗口尺寸为 4。求信道利用率（提示：信号传输时间与信号传输时间和信道时延之和的比值）。',
+    vocab: '先认词：窗口尺寸 W = 4 表示一口气连发 4 帧后停下来等确认；1 Mbps = 10⁶ bps = 1,000,000 bps。',
+    lines: [
+      { text: '算发 1 帧的时间：<code>t_f = 5625 ÷ 1,000,000 = 0.005625 s</code> → 乘 1000 变毫秒 = <span class="mono">5.625 ms</span>' },
+      { text: '算连发 4 帧的总发送时间：<code>4 × 5.625 = </code><span class="mono">22.5 ms</span>' },
+      { text: '算卫星来回传播时延（数据上天+确认回地）：<code>2 × 270 = </code><span class="mono">540 ms</span>' },
+      { text: '套题干定义的利用率公式：<code>U = 22.5 ÷ (22.5 + 540) = 22.5 ÷ 562.5</code>' },
+      { text: '去小数点 + 逐步约分：分子分母同乘 10 → <code>225 ÷ 5625</code> → 同除以 25 得 <code>9 ÷ 225</code> → 同除以 9 得 <code>1 ÷ 25 = 0.04 = </code><span class="mono">4%</span> ✅', type: 'final' }
+    ]
+  },
+  {
+    id: 'ac5', course: 'cn', tag: '计网 · 综合题 #7',
+    title: '5. CSMA/CD 最小帧长反推局域网速率（科学计数法不晕版）',
+    stem: '设长度为 2km 的 CSMA/CD 局域网的最小帧长度为 2500 字节，信号传播速度为 200000 km/s。试求出该局域网的数据传输速率。',
+    vocab: '先认词：CSMA/CD 要求“撞车信号跑一个来回的时间(争用期 2τ)内，发送方不能把帧发完”，所以核心公式只有一条：最小帧长 = 速率 × 2τ！',
+    lines: [
+      { text: '统一单位（字节 × 8 变 bit）：<code>L_min = 2500 × 8 = </code><span class="mono">20000 bit</span>' },
+      { text: '算单程传播时延 τ：<code>τ = 2 km ÷ 200000 km/s = 1 ÷ 100000 s = </code><span class="mono">10⁻⁵ s</span>' },
+      { text: '算争用期（来回 2 倍）：<code>2τ = 2 × 10⁻⁵ s</code>（也就是 <code>2 ÷ 100000 s</code>）' },
+      { text: '由 <code>L_min = R × 2τ</code> 变形：<code>R = 20000 ÷ (2 ÷ 100000) = 20000 × 100000 ÷ 2</code>' },
+      { text: '约分出答案：<code>10000 × 100000 = 1,000,000,000 bps = 10⁹ bps = </code><span class="mono">1 Gbps（1000 Mbps）</span> ✅', type: 'final' }
+    ]
+  },
+  {
+    id: 'ac6', course: 'se', tag: '软件工程 · 第5章例题',
+    title: '6. 分别测试法 + MTTF 可靠性（🔥 超级经典防坑题！）',
+    stem: '程序长 IT=24000 条指令。第1天甲发现并改正 20 个错使 MTTF=10h；乙发现 24 个错，其中 6 个重合。已知 MTTF = 1 / (K(ET/IT − EC/IT))，求：(1)原有错误总数 ET；(2)使 MTTF 达 60h 必需再纠正多少个错？',
+    vocab: '先认词：ET = 原本总错数；EC = 累计已经改掉的错数；IT = 总指令数 24000；MTTF = 平均无故障工作时间（越大越稳）。',
+    lines: [
+      { text: '第(1)问 · 分别测试法（池塘抓鱼比例）：<code>ET / 20 = 24 / 6</code> → <code>ET = 20 × 24 ÷ 6 = 20 × 4 = </code><span class="mono">80 个</span>' },
+      { text: '第(2)问先求常数 K：已知改了 EC=20 个时 MTTF=10，代入 <code>10 = 1 / [K × (80 - 20) / 24000]</code>' },
+      { text: '一步步约分：<code>(80-20)/24000 = 60/24000 = 1/400</code> → 倒数变成 <code>10 = 400 ÷ K</code> → <span class="mono">K = 40</span>！' },
+      { text: '再求 MTTF=60 时的累计改错数 EC：<code>60 = 1 / [40 × (80 - EC) / 24000]</code> → 先约掉 <code>24000 ÷ 40 = 600</code> → <code>60 = 600 ÷ (80 - EC)</code>' },
+      { text: '解出累计需改错数：<code>80 - EC = 600 ÷ 60 = 10</code> → <span class="mono">EC = 70 个</span>' },
+      { text: '🚨 考场防致命坑！题目问“必需【再】纠正多少个错”——甲之前已经改掉 20 个了，所以最后必须减掉：<code>70 - 20 = </code><span class="mono">50 个错</span> ✅', type: 'trap' }
+    ]
+  }
+];
+
+let cardProgress = {}; // { ac1: visibleCount }
+ARITH_CARDS.forEach(c => cardProgress[c.id] = 0);
+
+function renderArithCards() {
+  const mount = document.getElementById('arithCardsMount');
+  mount.innerHTML = ARITH_CARDS.map(c => {
+    const shown = cardProgress[c.id] || 0;
+    const done = shown >= c.lines.length;
+    return `
+      <div class="arith-card">
+        <div class="arith-head">
+          <h2 style="margin:0;font-size:16.5px">${c.title}</h2>
+          <span class="arith-tag ${c.course==='se'?'se':''}">${c.tag}</span>
+        </div>
+        <div class="arith-stem"><strong>原题：</strong>${c.stem}</div>
+        <div class="arith-vocab"><strong>💡 ${c.vocab}</strong></div>
+        <div class="arith-steps">
+          ${c.lines.slice(0, shown).map((ln, idx) => `
+            <div class="arith-line ${ln.type || ''}">
+              <span class="line-idx">${idx + 1}</span>
+              <div>${ln.text}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn primary" data-nextline="${c.id}" ${done ? 'disabled' : ''}>
+            ${done ? '✅ 本题步骤已全部展开' : `▶ 展开第 ${shown + 1} / ${c.lines.length} 行`}
+          </button>
+          ${!done ? `<button class="btn" data-allline="${c.id}">展开全部</button>` : ''}
+          ${shown > 0 ? `<button class="btn" data-resetline="${c.id}">↺ 收起</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  mount.querySelectorAll('[data-nextline]').forEach(b => {
+    b.onclick = () => {
+      const id = b.dataset.nextline;
+      const c = ARITH_CARDS.find(x => x.id === id);
+      if (cardProgress[id] < c.lines.length) { cardProgress[id]++; renderArithCards(); }
+    };
+  });
+  mount.querySelectorAll('[data-allline]').forEach(b => {
+    b.onclick = () => {
+      const id = b.dataset.allline;
+      const c = ARITH_CARDS.find(x => x.id === id);
+      cardProgress[id] = c.lines.length; renderArithCards();
+    };
+  });
+  mount.querySelectorAll('[data-resetline]').forEach(b => {
+    b.onclick = () => { cardProgress[b.dataset.resetline] = 0; renderArithCards(); };
+  });
+}
+
+document.getElementById('revealAllCardsBtn').onclick = () => {
+  ARITH_CARDS.forEach(c => cardProgress[c.id] = c.lines.length);
+  renderArithCards();
+};
+document.getElementById('resetAllCardsBtn').onclick = () => {
+  ARITH_CARDS.forEach(c => cardProgress[c.id] = 0);
+  renderArithCards();
+};
+
+// Keyboard Left/Right support for CRC & PERT
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (document.getElementById('panel-crc').classList.contains('active')) {
+    if (e.key === 'ArrowRight') document.getElementById('crcNextBtn').click();
+    if (e.key === 'ArrowLeft') document.getElementById('crcPrevBtn').click();
+  } else if (document.getElementById('panel-pert').classList.contains('active')) {
+    if (e.key === 'ArrowRight') document.getElementById('pertNextBtn').click();
+    if (e.key === 'ArrowLeft') document.getElementById('pertPrevBtn').click();
+  }
+});
+
+// Initialize all 3 modules
+buildCrcSimulation('1010111001100111', '10111', 'check', '（G(x)=X⁴+X²+X+1 缺 X³ 项，所以写 10111）');
+renderPert();
+renderArithCards();
+</script>
+</body>
+</html>
