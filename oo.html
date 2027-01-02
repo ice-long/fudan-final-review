@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面向对象系统分析与设计：0 基础速刷 75+ 全攻略</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --brand: #7c3aed;
+  --brand-dark: #4c1d95;
+  --brand-bg: #f5f3ff;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --shadow: 0 4px 18px rgba(15,23,42,0.06);
+  --radius: 16px;
+}
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --brand-bg: rgba(99,102,241,0.2);
+  --green-bg: rgba(5,150,105,0.2);
+  --amber-bg: rgba(217,119,6,0.2);
+  --red-bg: rgba(220,38,38,0.22);
+  --shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.74; padding-bottom: 76px;
+}
+a { color: inherit; text-decoration: none; }
+
+.site-bar {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #fff; padding: 10px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.site-brand { font-weight: 800; font-size: 14.5px; }
+.site-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.site-link {
+  padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  background: rgba(255,255,255,0.12); color: #e2e8f0; border: 0; cursor: pointer;
+}
+.site-link.active { background: var(--brand); color: #fff; font-weight: 800; }
+
+.hud {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(15,23,42,0.06); padding: 10px 16px;
+}
+.hud-inner { max-width: 1000px; margin: 0 auto; }
+.hud-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 8px;
+}
+.prog-wrap { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 240px; }
+.prog-text { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+.prog-bar {
+  position: relative; flex: 1; max-width: 340px; height: 12px;
+  background: var(--surface-2); border-radius: 999px; border: 1px solid var(--border);
+}
+.prog-fill {
+  height: 100%; border-radius: 999px; width: 0%;
+  background: linear-gradient(90deg, #f59e0b, #10b981); transition: width .3s ease;
+}
+.line-75 { position: absolute; left: 75%; top: -3px; bottom: -3px; width: 2.5px; background: var(--red); }
+.tag-75 {
+  position: absolute; left: 75%; top: -18px; transform: translateX(-50%);
+  font-size: 10.5px; font-weight: 900; color: var(--red); white-space: nowrap;
+}
+.toc-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.toc-pill {
+  flex: 0 0 auto; padding: 5px 12px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+}
+.toc-pill:hover { border-color: var(--brand); color: var(--brand); }
+
+.container { max-width: 1000px; margin: 20px auto 0; padding: 0 16px; }
+.sec-anchor { scroll-margin-top: 112px; }
+
+.hero {
+  background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%);
+  color: #fff; border-radius: var(--radius); padding: 24px 26px;
+  box-shadow: var(--shadow); margin-bottom: 18px;
+}
+.hero h1 { font-size: 22px; line-height: 1.35; margin-bottom: 8px; }
+.hero p { font-size: 14px; opacity: 0.95; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.h-badge { background: rgba(255,255,255,0.18); padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+
+.sec-title { font-size: 19px; font-weight: 900; margin: 28px 0 12px; display: flex; align-items: center; gap: 8px; }
+.group-banner {
+  background: var(--brand-bg); border-left: 5px solid var(--brand);
+  border-radius: 12px; padding: 12px 16px; margin: 18px 0 12px;
+}
+.group-banner h3 { font-size: 15.5px; color: var(--brand); margin-bottom: 4px; }
+body.dark .group-banner h3 { color: #93c5fd; }
+.group-banner p { font-size: 13.5px; color: var(--text); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px 20px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.card.done-card { border-left: 5px solid var(--green); }
+.card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.card-head h3 { font-size: 16px; line-height: 1.42; flex: 1; }
+.head-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+.badge { font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.badge.hot { background: var(--red-bg); color: var(--red); border: 1px solid rgba(220,38,38,0.28); }
+.badge.brand { background: var(--brand-bg); color: var(--brand); }
+.badge.green { background: var(--green-bg); color: var(--green); }
+.badge.amber { background: var(--amber-bg); color: var(--amber); }
+
+.done-btn {
+  padding: 5px 12px; border-radius: 9px; border: 1.5px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.done-btn.checked { background: var(--green); border-color: var(--green); color: #fff; }
+
+.box-dev { background: var(--brand-bg); border-left: 4px solid var(--brand); padding: 11px 14px; border-radius: 10px; margin: 10px 0; font-size: 14.5px; }
+.box-dev strong { color: var(--brand); }
+body.dark .box-dev strong { color: #93c5fd; }
+.box-tip { background: var(--amber-bg); border-left: 4px solid var(--amber); padding: 10px 14px; border-radius: 10px; margin: 9px 0; font-size: 14px; }
+.box-tip strong { color: var(--amber); }
+.box-trap { background: var(--red-bg); border-left: 4px solid var(--red); padding: 10px 14px; border-radius: 10px; margin: 9px 0; font-size: 14px; }
+.box-trap strong { color: var(--red); }
+.box-ok { background: var(--green-bg); border-left: 4px solid var(--green); padding: 10px 14px; border-radius: 10px; margin: 9px 0; font-size: 14px; }
+
+.step-card { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 15px; margin: 10px 0; }
+.step-card p { margin-bottom: 6px; font-size: 14px; }
+.step-card p:last-child { margin-bottom: 0; }
+.step-h { font-size: 14.5px; font-weight: 900; color: var(--brand); margin-bottom: 7px; }
+body.dark .step-h { color: #93c5fd; }
+
+.code-box {
+  background: #0f172a; color: #e2e8f0; padding: 11px 13px; border-radius: 10px;
+  font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.62; overflow-x: auto; margin: 7px 0;
+}
+code, .mono {
+  font-family: ui-monospace, Consolas, monospace;
+  background: rgba(100,116,139,0.14); padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 13.5px;
+}
+ul.clean { padding-left: 20px; margin: 6px 0; }
+ul.clean li { margin-bottom: 5px; font-size: 14px; }
+
+.tbl-wrap { overflow-x: auto; margin: 10px 0; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); border: 1px solid var(--border); }
+table.tbl th, table.tbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+table.tbl th { background: var(--surface-2); font-weight: 800; }
+table.tbl tr.hl-row td { background: var(--green-bg); }
+
+.svg-box, .svg-wrap {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px; margin: 10px 0; overflow-x: auto; color: #1e293b;
+}
+.svg-box svg, .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+/* Toolbar */
+.toolbar {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.btn {
+  padding: 7px 13px; border-radius: 9px; border: 1.5px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.btn.active, .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.search-in {
+  flex: 1; min-width: 180px; max-width: 280px; padding: 7px 12px; border-radius: 9px;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 13.5px;
+}
+
+/* Fast-Memory MCQ Cards */
+.mcq-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 15px 17px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.mcq-card.ok-card { border-left: 5px solid var(--green); }
+.mcq-stem { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.mem-hook {
+  background: var(--amber-bg); border-left: 4px solid var(--amber);
+  border-radius: 8px; padding: 8px 12px; margin-bottom: 9px; font-size: 13.5px;
+}
+.mem-hook strong { color: var(--amber); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 7px; }
+.opt {
+  text-align: left; padding: 8px 11px; border-radius: 9px;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+.opt:hover { border-color: var(--brand); }
+.opt-k {
+  flex: 0 0 22px; height: 22px; border-radius: 50%; background: var(--surface);
+  border: 1px solid var(--border); font-weight: 800; font-size: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.opt.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); font-weight: 800; }
+.opt.correct .opt-k { background: var(--green); color: #fff; border-color: var(--green); }
+.opt.wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); font-weight: 700; }
+.opt.wrong .opt-k { background: var(--red); color: #fff; border-color: var(--red); }
+.mcq-exp { margin-top: 8px; font-size: 13px; padding: 7px 10px; border-radius: 8px; background: var(--surface-2); }
+
+/* Fill & Short */
+.fill-item {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 14px; border-radius: 12px; background: var(--surface);
+  border: 1px solid var(--border); margin-bottom: 10px;
+}
+.fill-item.done-card { border-left: 5px solid var(--green); }
+.fill-body { flex: 1; min-width: 240px; font-size: 14.5px; line-height: 2.0; }
+.fill-hook { font-size: 12.5px; color: var(--amber); font-weight: 700; line-height: 1.5; margin-top: 2px; }
+.blank-chip {
+  display: inline-block; min-width: 68px; text-align: center;
+  padding: 1px 10px; margin: 0 3px; border-radius: 999px;
+  border: 1.5px dashed var(--brand); background: var(--brand-bg); color: var(--brand);
+  font-weight: 800; font-size: 13.5px; cursor: pointer;
+}
+.blank-chip.rev { border-style: solid; background: var(--green); border-color: var(--green); color: #fff; }
+
+.kw-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0; }
+.kw {
+  padding: 3px 10px; border-radius: 8px; background: var(--red-bg); color: var(--red);
+  font-weight: 900; font-size: 13px; border: 1px solid rgba(220,38,38,0.25);
+}
+.ans-detail {
+  margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+  background: var(--surface-2); border-left: 4px solid var(--green); font-size: 14px;
+}
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+  border-radius: 9px; background: var(--brand); color: #fff; font-size: 13px; font-weight: 700; margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 18px; }
+  .hero h1 { font-size: 19px; }
+  .card { padding: 14px; }
+  .opts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="site-bar">
+  <div class="site-brand">🎯 三门课期末冲刺工作台</div>
+  <div class="site-links">
+    <a class="site-link" href="index.html">① 8 关导学</a>
+    <a class="site-link" href="quiz.html">② 全量刷题站</a>
+    <a class="site-link" href="demo.html">③ 演草纸</a>
+    <a class="site-link" href="se.html">④ 软工75+</a>
+    <a class="site-link " href="cn.html">⑤ 计网速刷</a>
+    <a class="site-link active" href="oo.html">⑥ 面向对象速刷</a>
+    <button class="site-link" id="darkBtn">🌙 护眼</button>
+  </div>
+</nav>
+
+<header class="hud">
+  <div class="hud-inner">
+    <div class="hud-top">
+      <div class="prog-wrap">
+        <span class="prog-text" id="progText">备考进度：0%（预估 0 分）</span>
+        <div class="prog-bar">
+          <div class="prog-fill" id="progFill"></div>
+          <div class="line-75"></div>
+          <span class="tag-75">75分目标线</span>
+        </div>
+      </div>
+      <button class="btn" id="resetProgBtn" style="padding:4px 10px;font-size:12px">重置本科打卡</button>
+    </div>
+    <nav class="toc-pills">
+      <a class="toc-pill" href="#sec-overview">🗺️ 全流程 & 75分路线</a>
+      <a class="toc-pill" href="#sec-themes">🔥 主题精讲 + 20分大题</a>
+      <a class="toc-pill" href="#sec-mcq">⚡ 选择题记忆点速刷 (30分)</a>
+      <a class="toc-pill" href="#sec-fill">✏️ 填空原题速扫 (20分)</a>
+      <a class="toc-pill" href="#sec-short">🃏 简答题口诀模板 (30分)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" id="heroMount"></section>
+  <h2 class="sec-title sec-anchor" id="sec-overview">🗺️ 一、整体全流程串讲 & 75+ 分速刷路线</h2>
+  <div id="overviewMount"></div>
+
+  <h2 class="sec-title sec-anchor" id="sec-themes">🔥 二、核心主题精讲 + 20 分综合大题手把手</h2>
+  <div id="themesMount"></div>
+
+  <h2 class="sec-title sec-anchor" id="sec-mcq">⚡ 三、全量作业单选题「条件反射记忆点」主题速刷（占 30 分！）</h2>
+  <div class="toolbar">
+    <div class="btn-row">
+      <button class="btn active" id="modeStudyBtn">⚡ 速背模式（亮答案+记忆点）</button>
+      <button class="btn" id="modeQuizBtn">🎯 闭卷自测（藏答案即点即判）</button>
+      <button class="btn" id="filterHotBtn">🔥 只刷作业重复高频题</button>
+    </div>
+    <input class="search-in" id="mcqSearch" type="search" placeholder="🔍 搜题干 / 关键词 / 记忆点...">
+  </div>
+  <div id="mcqMount"></div>
+
+  <h2 class="sec-title sec-anchor" id="sec-fill">✏️ 四、全量作业填空原题「口诀锚点 + 点击揭晓」（占 20 分）</h2>
+  <div class="toolbar">
+    <div class="btn-row">
+      <button class="btn primary" id="showAllFillBtn">👁️ 全部显示答案速览</button>
+      <button class="btn" id="hideAllFillBtn">🙈 全部隐藏自测</button>
+    </div>
+    <span style="font-size:13px;color:var(--muted)">每道都配了 1 句助记锚点，记关键词就行</span>
+  </div>
+  <div id="fillMount"></div>
+
+  <h2 class="sec-title sec-anchor" id="sec-short">🃏 五、全量作业简答题「分组口诀 + 红字得分卡」（占 30 分）</h2>
+  <div class="toolbar">
+    <div class="btn-row">
+      <button class="btn primary" id="expandShortBtn">📖 展开全部考场模板</button>
+      <button class="btn" id="collapseShortBtn">🙈 收起只看红字自测</button>
+    </div>
+    <span style="font-size:13px;color:var(--muted)">已按主题归类 + 标出作业重复考频</span>
+  </div>
+  <div id="shortMount"></div>
+</main>
+
+<script>
+window.BANK_OO = {
+  id: 'oo',
+  name: '面向对象系统分析与设计',
+  shortName: '面向对象',
+  color: '#7c3aed',
+  hasMcq: true,
+  weights: { comp: 20, mcq: 30, fill: 20, short: 30 },
+  sectionOrder: ['comp', 'mcq', 'fill', 'short'],
+  sectionLabels: {
+    comp: '综合设计题 (20分 · 4套活动图全模板)',
+    mcq: '单选题 (30分 · 全量去重78题含原图)',
+    fill: '填空题 (20分 · 18道去重原题)',
+    short: '简答题 (30分 · 16道高频按考频排)'
+  },
+  comp: [
+    {
+      id: 'oo_c1',
+      title: '1. 图书借阅管理系统 miniLib — 活动图设计',
+      stem: '设计一个图书借阅管理系统 miniLib：①图书管理（新书登记、图书查询、图书注销）；②借阅管理（借书、还书、查询今日到期未还书的读者）；③读者管理（增加读者、删除读者、查询读者、读者类别管理）。请用活动图描述其工作流程。',
+      tip: '看“活动图描述工作流程” → 实心起点→登录进入主菜单→菱形3分支(图书/借阅/读者)→各挂二级分支→合并→圈套黑点终点！',
+      keywords: ['实心黑点起点','登录验证','菱形主分支(3大模块)','圆角矩形活动动作','汇聚/循环退出','双圈活动终点'],
+      answerHTML: `
+        <div class="svg-wrap"><svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+          <rect width="760" height="280" fill="#fff" rx="8"/>
+          <defs><marker id="ao1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#475569"/></marker></defs>
+          <circle cx="34" cy="140" r="9" fill="#1e293b"/>
+          <line x1="43" y1="140" x2="74" y2="140" stroke="#475569" stroke-width="1.8" marker-end="url(#ao1)"/>
+          <rect x="76" y="120" width="96" height="40" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+          <text x="124" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">管理员登录</text>
+          <line x1="172" y1="140" x2="206" y2="140" stroke="#475569" stroke-width="1.8" marker-end="url(#ao1)"/>
+          <polygon points="228,118 250,140 228,162 206,140" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+          <text x="228" y="144" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">选功能</text>
+          <path d="M228,118 L228,46 L290,46" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ao1)"/>
+          <rect x="292" y="24" width="110" height="42" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="347" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">① 图书管理</text>
+          <line x1="402" y1="46" x2="438" y2="46" stroke="#475569" stroke-width="1.6" marker-end="url(#ao1)"/>
+          <rect x="440" y="20" width="206" height="50" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+          <text x="543" y="41" text-anchor="middle" font-size="11.5" fill="#1e293b">新书登记 | 图书查询</text>
+          <text x="543" y="59" text-anchor="middle" font-size="11.5" fill="#1e293b">图书注销</text>
+
+          <line x1="250" y1="140" x2="290" y2="140" stroke="#475569" stroke-width="1.6" marker-end="url(#ao1)"/>
+          <rect x="292" y="119" width="110" height="42" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+          <text x="347" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">② 借阅管理</text>
+          <line x1="402" y1="140" x2="438" y2="140" stroke="#475569" stroke-width="1.6" marker-end="url(#ao1)"/>
+          <rect x="440" y="115" width="206" height="50" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+          <text x="543" y="136" text-anchor="middle" font-size="11.5" fill="#1e293b">借书 | 还书</text>
+          <text x="543" y="154" text-anchor="middle" font-size="11.5" fill="#1e293b">查询今日到期未还书读者</text>
+
+          <path d="M228,162 L228,234 L290,234" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ao1)"/>
+          <rect x="292" y="213" width="110" height="42" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="347" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">③ 读者管理</text>
+          <line x1="402" y1="234" x2="438" y2="234" stroke="#475569" stroke-width="1.6" marker-end="url(#ao1)"/>
+          <rect x="440" y="209" width="206" height="50" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+          <text x="543" y="230" text-anchor="middle" font-size="11.5" fill="#1e293b">增加/删除/查询读者</text>
+          <text x="543" y="248" text-anchor="middle" font-size="11.5" fill="#1e293b">读者类别管理</text>
+
+          <path d="M646,46 L682,46 L682,120" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ao1)"/>
+          <line x1="646" y1="140" x2="664" y2="140" stroke="#475569" stroke-width="1.6" marker-end="url(#ao1)"/>
+          <path d="M646,234 L682,234 L682,160" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ao1)"/>
+          <polygon points="682,122 700,140 682,158 664,140" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+          <line x1="700" y1="140" x2="722" y2="140" stroke="#475569" stroke-width="1.8" marker-end="url(#ao1)"/>
+          <circle cx="736" cy="140" r="12" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="736" cy="140" r="7" fill="#1e293b"/>
+        </svg></div>
+        <p><strong>得分要点：</strong>画齐「实心起点 → 登录/进入系统 → 菱形选择分支 → 三个模块及各自子动作（圆角矩形）→ 是否继续操作循环/合并 → 双圈终点」，所有功能一个不漏抄进去即可稳拿高分！</p>
+      `
+    },
+    {
+      id: 'oo_c2',
+      title: '2. 小型酒店订餐管理系统 miniHM — 活动图设计',
+      stem: '设计小型酒店订餐管理系统 miniHM：①餐桌管理（点击餐桌编辑订单、显示餐桌订单状态）；②会员管理（添加/修改/删除会员信息）；③菜单管理（添加/修改/删除菜单信息）；④订单管理（显示所有订单信息）。用活动图描述其工作流程。',
+      tip: '看“miniHM 4大模块” → 起点→登录主界面→菱形4分支(餐桌/会员/菜单/订单)→写出各子操作→合并退出终点！',
+      keywords: ['实心起点','菱形4路分支','餐桌编辑与状态显示','会员增删改','菜单增删改','订单一览与双圈终点'],
+      answerHTML: `
+        <div class="svg-wrap"><svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+          <rect width="760" height="280" fill="#fff" rx="8"/>
+          <defs><marker id="ao2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#475569"/></marker></defs>
+          <circle cx="32" cy="140" r="9" fill="#1e293b"/>
+          <line x1="41" y1="140" x2="72" y2="140" stroke="#475569" stroke-width="1.8" marker-end="url(#ao2)"/>
+          <rect x="74" y="120" width="94" height="40" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+          <text x="121" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">进入主菜单</text>
+          <line x1="168" y1="140" x2="202" y2="140" stroke="#475569" stroke-width="1.8" marker-end="url(#ao2)"/>
+          <polygon points="222,120 242,140 222,160 202,140" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+          <text x="222" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">选择</text>
+
+          <path d="M222,120 L222,36 L282,36" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ao2)"/>
+          <rect x="284" y="18" width="356" height="36" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="462" y="41" text-anchor="middle" font-size="12" fill="#1e3a8a"><strong>① 餐桌管理</strong> → 点击餐桌编辑订单 / 显示餐桌订单状态</text>
+
+          <path d="M236,134 L262,102 L282,102" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ao2)"/>
+          <rect x="284" y="84" width="356" height="36" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="462" y="107" text-anchor="middle" font-size="12" fill="#065f46"><strong>② 会员管理</strong> → 添加会员 / 修改会员 / 删除会员</text>
+
+          <path d="M236,146 L262,174 L282,174" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ao2)"/>
+          <rect x="284" y="156" width="356" height="36" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+          <text x="462" y="179" text-anchor="middle" font-size="12" fill="#92400e"><strong>③ 菜单管理</strong> → 添加菜单 / 修改菜单 / 删除菜单</text>
+
+          <path d="M222,160 L222,240 L282,240" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ao2)"/>
+          <rect x="284" y="222" width="356" height="36" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+          <text x="462" y="245" text-anchor="middle" font-size="12" fill="#5b21b6"><strong>④ 订单管理</strong> → 查询并显示所有订单信息</text>
+
+          <path d="M640,36 L680,36 L680,122" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ao2)"/>
+          <path d="M640,102 L670,102 L670,130" fill="none" stroke="#475569" stroke-width="1.6"/>
+          <path d="M640,174 L670,174 L670,150" fill="none" stroke="#475569" stroke-width="1.6"/>
+          <path d="M640,240 L680,240 L680,158" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ao2)"/>
+          <polygon points="680,122 698,140 680,158 662,140" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+          <line x1="698" y1="140" x2="722" y2="140" stroke="#475569" stroke-width="1.8" marker-end="url(#ao2)"/>
+          <circle cx="736" cy="140" r="12" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="736" cy="140" r="7" fill="#1e293b"/>
+        </svg></div>
+        <p><strong>考场贴士：</strong>在纸上可把“会员管理/菜单管理”的“增、删、改”画成 3 个小菱形子分支，再画一条“是否退出？[否]返回主菜单 / [是]指向终点”的回路，卷面更饱满！</p>
+      `
+    },
+    {
+      id: 'oo_c3',
+      title: '3. 小型人力资源管理系统 miniHRS — 活动图设计',
+      stem: '设计小型人力资源管理系统 miniHRS：①员工信息管理（调入、调出、部门调动、离退休处理、查询员工基本信息）；②考勤管理（查询上班、请假、加班、出差并统计实际工作时间）；③工资管理（生成人事报表、员工考勤表、员工工资表）。用活动图描述其工作流程。',
+      tip: '看“miniHRS 3模块” → 起点→管理员登录→菱形3分支(员工信息/考勤/工资报表)→细化子活动→合并终点！',
+      keywords: ['管理员登录验证','员工变动与查询','考勤查询+工时统计','三类报表生成','判断退出回路'],
+      answerHTML: `
+        <p><strong>标准活动流骨架（同模板套用）：</strong></p>
+        <p><code>● 实心起点</code> → <code>[管理员登录]</code> → <code>◇ 选择功能模块</code>：</p>
+        <ul style="padding-left:20px;margin:6px 0">
+          <li><strong>[员工信息管理]</strong> → <code>◇ 选择操作</code> → 人员变动管理（调入 / 调出 / 部门调动 / 离退休处理） 或 查询员工基本信息（姓名、工号、出生日期、性别、部门、岗位）；</li>
+          <li><strong>[考勤管理]</strong> → <code>[输入查询时期]</code> → <code>[查询上班/请假/加班/出差记录]</code> → <code>[统计员工实际工作时间]</code>；</li>
+          <li><strong>[工资管理]</strong> → <code>◇ 选择报表</code> → 生成人事报表 / 生成员工考勤表 / 生成员工工资表；</li>
+        </ul>
+        <p>→ <code>◇ 合并</code> → <code>◇ 是否退出？([否]返回主菜单 / [是]→ ◉ 活动终点)</code>。</p>
+      `
+    },
+    {
+      id: 'oo_c4',
+      title: '4. 小型超市管理系统 miniSM — 活动图设计',
+      stem: '设计小型超市管理系统 miniSM：①进货管理（根据进货单进货）；②销售管理（每次销售产生销售数据）；③报表管理（进货报表、销售报表）。用活动图描述其工作流程。',
+      tip: '看“miniSM 3模块” → 最简单的一道！起点→登录→菱形3分支(进货单入库/前台销售记数据/生成进销报表)→合并终点！',
+      keywords: ['起点→系统登录','进货管理(进货单→更新库存)','销售管理(扫码结算→写销售数据)','报表管理(进货/销售报表)','合并→终点'],
+      answerHTML: `
+        <p><strong>标准活动流骨架（可加泳道“采购员/收银员/经理”更亮眼）：</strong></p>
+        <p><code>● 实心起点</code> → <code>[登录系统]</code> → <code>◇ 选择业务模块</code>：</p>
+        <ul style="padding-left:20px;margin:6px 0">
+          <li><strong>[进货管理]</strong> → <code>[录入进货单]</code> → <code>[核验商品并入库更新库存]</code>；</li>
+          <li><strong>[销售管理]</strong> → <code>[扫描商品并收银结算]</code> → <code>[生成并保存销售数据]</code> → <code>[扣减库存]</code>；</li>
+          <li><strong>[报表管理]</strong> → <code>◇ 选择报表类型</code> → <code>[生成进货报表]</code> 或 <code>[生成销售报表]</code> → <code>[展示/打印报表]</code>；</li>
+        </ul>
+        <p>→ <code>◇ 合并</code> → <code>◉ 活动终点</code>。</p>
+      `
+    }
+  ],
+  mcq: [
+    { id:'oo_m1', orig:'#1/#86', freq:2, stem:'面向对象将描述事物的数据与（  ）封装在一起，作为一个相互依存、不可分割的整体来处理', options:['信息','数据隐藏','数据操作','数据抽象'], answer:2, tip:'看“数据与___封装在一起” → 对象 = 数据(属性) + 动作(操作)，秒选【C. 数据操作】！', explain:'封装将对象的属性（数据）和行为（数据操作/方法）绑定为一个独立实体。' },
+    { id:'oo_m2', orig:'#2/#69/#87', freq:3, stem:'（  ）是从用户使用的角度描述系统功能的图形表示方法', options:['类图','对象图','序列图','用例图'], answer:3, tip:'看“用户使用的角度” → 考了3次！菜单给用户看 = 【D. 用例图】！', explain:'用例图站在外部参与者（用户）视角描述系统对外提供的功能。' },
+    { id:'oo_m3', orig:'#3/#90', freq:2, stem:'（  ）是用于把元素组织成组的通用机制', options:['包','类','接口','组件'], answer:0, tip:'看“组织成组” → 考了2次！像文件夹收纳东西 = 【A. 包】！', explain:'包（Package）是 UML 中对模型元素进行分组管理的通用机制。' },
+    { id:'oo_m4', orig:'#4/#70', freq:2, stem:'对某企业的工作流程进行建模，（  ）是最有效的', options:['交互图','活动图','状态图','类图'], answer:1, tip:'看“企业工作流程” → 考了2次！工作流水线必选【B. 活动图】！', explain:'活动图专门用于描述业务流程、工作流及并发分支操作。' },
+    { id:'oo_m5', orig:'#5/#92', freq:2, stem:'用例图关于角色的说法错误的是（  ）', options:['参与者是与目标系统交互的人或物','参与者可以是实际的人，也可以是外部设备、外部系统等','参与者之间可以存在一定的关系','参与者是用例图的重要组成部分，因此它是目标系统的组成部分'], answer:3, tip:'看“关于角色/参与者 + 错误” → 考了2次！参与者永远在系统外面，绝不是系统内部组件！秒选【D】！', explain:'参与者位于系统边界之外，不是目标系统的内部组成部分。' },
+    { id:'oo_m6', orig:'#6/#71', freq:2, stem:'下面哪个 UML 视图是描述一个对象的生命周期的（  ）', options:['状态图','类图','协作图','顺序图'], answer:0, tip:'看“一个对象的生命周期” → 考了2次！盯住一个对象从生到死的变化 = 【A. 状态图】！', explain:'状态图描述单个对象在其生命周期内响应事件所经历的状态序列。' },
+    { id:'oo_m7', orig:'#7/#53', freq:2, stem:'（  ）是对象与其他外部世界相互关联的唯一途径', options:['消息传递','状态转移','接口','函数调用'], answer:0, tip:'看“对象与外部关联的唯一途径” → 考了2次！对象靠发微信沟通 = 【A. 消息传递】！', explain:'对象封装了内部细节，对象之间只能通过消息传递进行通信协作。' },
+    { id:'oo_m8', orig:'#8/#37/#77', freq:3, stem:'在状态图（状态机图）中不能表示下面哪些概念？（  ）', options:['动作（action）','事件（event）','转移（transition）','类（class）'], answer:3, tip:'看“状态图不能表示” → 考了3次！状态图里全是事件/转移/动作，没有【D. 类（class）】！', explain:'类是类图的基本元素，状态图用于表示状态、事件、转移和动作。' },
+    { id:'oo_m9', orig:'#9(1)', freq:1, stem:'下列不属于面向对象技术的基本特征的是（  ）', options:['封装性','模块性','多态性','继承性'], answer:1, tip:'看“不属于基本特征” → 三大铁特征是封装、继承、多态，排除【B. 模块性】！', explain:'面向对象的三大核心特征是封装性、继承性、多态性（加上抽象性）。' },
+    { id:'oo_m10', orig:'#9(2)', freq:1, stem:'继承机制的作用是（  ）', options:['信息隐藏','数据封装','派生新类','数据抽象'], answer:2, tip:'看“继承机制的作用” → 父类生子类 = 【C. 派生新类】！', explain:'继承允许在已有父类基础上扩展派生出新子类，实现代码复用。' },
+    { id:'oo_m11', orig:'#10/#38', freq:2, stem:'类和接口的关系类似于下面哪种类型的关系（  ）', options:['关联和聚集','关联和组合','脚本和用例','包和子系统'], answer:3, tip:'看“类和接口的关系类似于” → 考了2次！死记住固定配对【D. 包和子系统】！', explain:'接口如同纯规范的抽象类，子系统如同带接口规范的特殊包，层次对应相似。' },
+    { id:'oo_m12', orig:'#11', freq:1, stem:'下面（  ）不是 UML 的基本构成元素', options:['控制语言','基本构造块','规则','公共机制'], answer:0, tip:'看“不是UML基本构成” → UML三大块=基本构造块+规则+公共机制，排除【A. 控制语言】！', explain:'UML 由基本构造块、语义规则和公共机制三部分组成。' },
+    { id:'oo_m13', orig:'#12', freq:1, stem:'面向对象的特点主要包括（  ）', options:['可分解性、可组合性、可分类性','继承性、封装性、多态性','抽象性、继承性、封装性、多态性','封装性、易维护性、可扩展性、可重用性'], answer:2, tip:'看“面向对象的特点” → 选最完整的四大金刚【C. 抽象性、继承性、封装性、多态性】！', explain:'面向对象四大核心特性：抽象、封装、继承、多态。' },
+    { id:'oo_m14', orig:'#13', freq:1, stem:'构成对象的两个主要因素是（  ）', options:['属性和服务','标识和内容','继承和多态','消息和封装'], answer:0, tip:'看“构成对象的两个主要因素” → 静的数据+动的行为 = 【A. 属性和服务】！', explain:'每个对象由描述状态的数据（属性）和描述行为的操作（服务）构成。' },
+    { id:'oo_m15', orig:'#14', freq:1, stem:'下列哪个符号表示 UML 中的实现关系（Realization）？（原图 SVG 还原）', optionsHTML:['<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="13" x2="104" y2="13" stroke="#334155" stroke-width="2"/><text x="10" y="10" font-size="10" fill="#334155">0..1</text><text x="90" y="10" font-size="10" fill="#334155">n</text></svg> (关联)','<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="96" y2="11" stroke="#334155" stroke-width="2" stroke-dasharray="5,3"/><polyline points="88,5 100,11 88,17" fill="none" stroke="#334155" stroke-width="2"/></svg> (依赖)','<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="84" y2="11" stroke="#334155" stroke-width="2" stroke-dasharray="5,3"/><polygon points="84,4 102,11 84,18" fill="#fff" stroke="#334155" stroke-width="2"/></svg> (虚线空心三角)','<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="84" y2="11" stroke="#334155" stroke-width="2"/><polygon points="84,4 102,11 84,18" fill="#fff" stroke="#334155" stroke-width="2"/></svg> (实线空心三角)'], answer:2, tip:'看“实现关系” → 口诀“虚线空心三角 = 实现接口”，秒选【C】！', explain:'实现关系用带空心三角形箭头的虚线表示。' },
+    { id:'oo_m16', orig:'#15', freq:1, stem:'关于用例与类的对比中，错误的是（  ）', options:['都属于模型结构元素','都存在继承关系','类描述系统的部分静态视图，用例描述系统动态的行为视图','类描述的是系统的内部构成，用例也可以描述系统的内部构成'], answer:3, tip:'看“用例与类对比 + 错误” → 用例是黑盒只看外部功能，绝不描述内部构成！秒选【D】！', explain:'用例只从外部用户视角描述系统功能，不描述系统的内部实现构成。' },
+    { id:'oo_m17', orig:'#16/#34/#57', freq:3, stem:'一个设计得好的面向对象系统具有（  ）特征', options:['低内聚、低耦合','高内聚、低耦合','高内聚、高耦合','低内聚、高耦合'], answer:1, tip:'看“设计得好的OO系统” → 考了3次送分题！内部紧外部松 = 【B. 高内聚、低耦合】！', explain:'高内聚、低耦合是衡量良好软件模块化设计的黄金标准。' },
+    { id:'oo_m18', orig:'#17', freq:1, stem:'不是面向对象的基本思想的是（  ）', options:['客观世界中的事物都是对象，对象间存在一定的关系','用对象的属性描述事物的静态特征','用对象的操作描述事物的动态特征','通过随机方式对事物进行分类'], answer:3, tip:'看“不是基本思想” → 哪有“随机”分类的？分类靠抽象！秒选【D. 随机方式分类】！', explain:'面向对象是通过“抽象”原则对事物进行分类，而不是随机分类。' },
+    { id:'oo_m19', orig:'#18', freq:1, stem:'关于类和对象的描述中，（  ）是错误的', options:['对象是具有明确语义边界并封装了状态和行为的实体','类和对象之间的关系，如同一个铸件和它的模具之间的关系','对象是类的实例','类是对具有相同属性和操作的一组对象的抽象描述'], answer:1, tip:'看“类和对象 + 错误” → 注意语序反了！类是模具、对象是铸件，说“类和对象如同铸件和模具”颠倒了！秒选【B】！', explain:'类对应“模具”，对象对应“铸件”，B 项把顺序说反了。' },
+    { id:'oo_m20', orig:'#19', freq:1, stem:'下面对包图描述错误的是（  ）', options:['包图是描绘如何对模型元素分组以及分组之间依赖的图','一个模型元素只能被一个包所拥有','包可以用于各种不同的图','包是一种模型元素，但一个包不能包含其他包'], answer:3, tip:'看“包图 + 错误” → 文件夹当然能套子文件夹！说“不能包含其他包”必错！秒选【D】！', explain:'包具有层次嵌套性，一个包完全可以包含其他子包。' },
+    { id:'oo_m21', orig:'#20', freq:1, stem:'面向对象技术的发展经历了以下三个阶段（  ）', options:['困难阶段、发展阶段和鼎盛阶段','起步阶段、徘徊阶段和鼎盛阶段','第一代阶段、第二代阶段和第三代阶段','雏形阶段、完善阶段和繁荣阶段'], answer:3, tip:'看“发展三阶段” → 从小苗长大：雏形→完善→繁荣，秒选【D】！', explain:'面向对象经历了雏形(Simula)、完善(Smalltalk/C++)、繁荣(Java/UML)三阶段。' },
+    { id:'oo_m22', orig:'#21', freq:1, stem:'下列不属于用例图的要素的是（  ）', options:['参与者','包含','用例','关系'], answer:1, tip:'看“不属于用例图要素” → 三要素是参与者、用例、关系；“包含”只是关系的一种子类！秒选【B. 包含】！', explain:'用例图三大基本要素：参与者、用例和关系（包含属于具体关系类型）。' },
+    { id:'oo_m23', orig:'#22', freq:1, stem:'UML 的全称是（  ）', options:['Unify Modeling Language','Unified Modeling Language','Unified Modem Language','Unified Making Language'], answer:1, tip:'看“UML全称” → Unified(加ed) + Modeling(建模) + Language，秒选【B. Unified Modeling Language】！', explain:'UML = Unified Modeling Language（统一建模语言）。' },
+    { id:'oo_m24', orig:'#23/#46', freq:2, stem:'类是对象的抽象，每一个对象又是某一个类的实例。下列哪个不属于这种关系（  ）', options:['面向对象语言与 C++','计算机与键盘','交通工具与自行车','水果与香蕉'], answer:1, tip:'看“类与对象不属于” → 考了2次！键盘是计算机的“配件”(整体-部分)，不是“一种计算机”！秒选【B. 计算机与键盘】！', explain:'计算机与键盘是聚合/整体-部分关系，而非抽象类与具体实例的关系。' },
+    { id:'oo_m25', orig:'#24', freq:1, stem:'面向对象的设计模型包含以协同图(注：原题笔误，应为包图)表示的软件体系结构图，以（  ）表示的用例实现图，完整精确的类图，状态图和活动图等', options:['部署图','包图','协同图','顺序图'], answer:3, tip:'看“用例实现图” → 用例实现靠交互图展示动态协作，4个选项优先选最常用的【D. 顺序图】！', explain:'面向对象设计模型用交互图（尤其是顺序图）来表达用例实现。' },
+    { id:'oo_m26', orig:'#25', freq:1, stem:'下列叙述中正确的是（  ）', options:['系统边界是一个系统所包含的所有系统成分与系统以外各种事物的分界线','参与者一定是系统中的一部分','参与者是在系统之外但可不与系统进行交互的任何事物','参与者只能是人或者设备'], answer:0, tip:'看“正确叙述” → B/C/D都在瞎扯参与者（非系统内、必须交互、还能是外部系统），秒选【A. 系统边界】！', explain:'系统边界把系统内部成分与外部参与者清晰隔开。' },
+    { id:'oo_m27', orig:'#26', freq:1, stem:'下面不属于用例之间关系的是（  ）', options:['关联','继承','包含','扩展'], answer:0, tip:'看“不属于用例之间关系” → 用例间只有包含/扩展/泛化(继承)，关联是人连用例的！秒选【A. 关联】！', explain:'用例之间存在包含、扩展、泛化（继承）关系，关联用于连接参与者与用例。' },
+    { id:'oo_m28', orig:'#27', freq:1, stem:'下面不是对象图作用的是（  ）', options:['功能逻辑建模','初期分析工具','描述业务场景','模拟运行场景'], answer:0, tip:'看“不是对象图作用” → 对象图是某一时刻的静态快照，不管“功能逻辑建模”！秒选【A】！', explain:'对象图展示某一时刻对象及其链的静态快照，不用于功能逻辑建模。' },
+    { id:'oo_m29', orig:'#28', freq:1, stem:'（  ）的缺点是缺乏灵活性，特别是无法解决软件需求不明确或不准确的问题', options:['瀑布模型','原型模型','增量模型','螺旋模型'], answer:0, tip:'看“缺乏灵活性 + 需求不明确无法解决” → 一条道走到黑的死板模型 = 【A. 瀑布模型】！', explain:'瀑布模型阶段强顺序依赖，要求前期需求明确稳定。' },
+    { id:'oo_m30', orig:'#29', freq:1, stem:'在 UML 模型中，类用（  ）表示', options:['直角矩形','圆角矩形','椭圆','圆形'], answer:0, tip:'看“类用___表示” → 椭圆=用例，圆角矩形=状态/活动，方方正正三格框=【A. 直角矩形】！', explain:'UML 中类用分三栏的直角矩形表示。' },
+    { id:'oo_m31', orig:'#30', freq:1, stem:'生命线是 UML 视图中哪个图形的组成部分（  ）', options:['类图','状态图','活动图','顺序图'], answer:3, tip:'看“生命线” → 对象底下垂一条竖虚线代表时间流逝，只属于【D. 顺序图】！', explain:'顺序图用垂直虚线（生命线）表示对象随时间的存在。' },
+    { id:'oo_m32', orig:'#31', freq:1, stem:'下面哪一个不属于对象结点（  ）', options:['活动参数结点','引脚','队列','中心缓冲结点'], answer:2, tip:'看“不属于对象结点” → UML活动图对象结点包括参数、引脚、中心缓冲，不含【C. 队列】！', explain:'UML 规范中对象结点不包含“队列”。' },
+    { id:'oo_m33', orig:'#32', freq:1, stem:'（  ）不属于状态转换的要素', options:['事件','活动','条件','动作'], answer:1, tip:'看“不属于状态转换要素” → 转换三要素是“事件 + 监护条件 + 动作”，排除【B. 活动】！', explain:'状态转换三要素为事件、监护条件和动作；活动是处于某状态内部持续做的事。' },
+    { id:'oo_m34', orig:'#33', freq:1, stem:'对生命线来说，下面说法正确的是（  ）', options:['表示一个对象','表示一个对象的生命','表示一个对象的生命活动','表示参与交互的一个对象实体或实体集合'], answer:3, tip:'看“对生命线说法正确” → 选定义最严谨最全的【D. 参与交互的一个对象实体或实体集合】！', explain:'UML 2.0 中生命线代表交互中的一个独立参与者（单个对象或实体集合）。' },
+    { id:'oo_m35', orig:'#35', freq:1, stem:'在 UML 顺序图中，如果一条消息从对象 a 传向对象 b，那么其（  ）是一条从 b 指向 a 的虚线有向边，表示原消息处理完成', options:['自消息','创建（create）消息','返回消息','销毁（destroy）消息'], answer:2, tip:'看“b指回a的虚线 + 处理完成” → 办完事给你回个信 = 【C. 返回消息】！', explain:'返回消息用虚线箭头指向调用方，表示调用结束并传回结果。' },
+    { id:'oo_m36', orig:'#36/#68', freq:2, stem:'下面哪个图符表示 UML 中的继承关系？（考了2次，原图 SVG 还原）', optionsHTML:['<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="13" x2="104" y2="13" stroke="#334155" stroke-width="2"/><text x="10" y="10" font-size="10" fill="#334155">0..1</text><text x="90" y="10" font-size="10" fill="#334155">n</text></svg> (关联)','<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="96" y2="11" stroke="#334155" stroke-width="2" stroke-dasharray="5,3"/><polyline points="88,5 100,11 88,17" fill="none" stroke="#334155" stroke-width="2"/></svg> (依赖)','<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="84" y2="11" stroke="#334155" stroke-width="2" stroke-dasharray="5,3"/><polygon points="84,4 102,11 84,18" fill="#fff" stroke="#334155" stroke-width="2"/></svg> (实现)','<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="84" y2="11" stroke="#334155" stroke-width="2"/><polygon points="84,4 102,11 84,18" fill="#fff" stroke="#334155" stroke-width="2"/></svg> (实线空心三角)'], answer:3, tip:'看“继承关系图符” → 考了2次！亲爹血缘 = 实线 + 空心三角，秒选【D】！', explain:'继承（泛化）用带空心三角形箭头的实线指向父类。' },
+    { id:'oo_m37', orig:'#39', freq:1, stem:'如下图所示（原图 SVG 还原），下面哪项叙述是不正确的？', diagramHTML:`<div class="svg-wrap"><svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif"><rect width="600" height="220" fill="#fff" rx="6"/><rect x="20" y="16" width="110" height="50" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><text x="75" y="38" text-anchor="middle" font-size="13" font-weight="700">School</text><line x1="20" y1="46" x2="130" y2="46" stroke="#2563eb"/><line x1="20" y1="56" x2="130" y2="56" stroke="#2563eb"/><rect x="220" y="16" width="120" height="50" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><text x="280" y="38" text-anchor="middle" font-size="13" font-weight="700">Department</text><line x1="220" y1="46" x2="340" y2="46" stroke="#2563eb"/><line x1="220" y1="56" x2="340" y2="56" stroke="#2563eb"/><polygon points="130,36 144,29 158,36 144,43" fill="#2563eb" stroke="#2563eb"/><line x1="158" y1="36" x2="220" y2="36" stroke="#2563eb" stroke-width="1.6"/><text x="175" y="26" font-size="11">has</text><text x="192" y="54" font-size="11">1..n</text><rect x="20" y="150" width="110" height="50" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><text x="75" y="172" text-anchor="middle" font-size="13" font-weight="700">Student</text><line x1="20" y1="180" x2="130" y2="180" stroke="#2563eb"/><line x1="20" y1="190" x2="130" y2="190" stroke="#2563eb"/><polygon points="75,66 82,79 75,92 68,79" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><line x1="75" y1="92" x2="75" y2="150" stroke="#2563eb" stroke-width="1.6"/><text x="42" y="84" font-size="11">1..n</text><text x="82" y="118" font-size="11">member</text><text x="62" y="144" font-size="11">n</text><rect x="220" y="150" width="120" height="50" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><text x="280" y="172" text-anchor="middle" font-size="13" font-weight="700">Course</text><line x1="220" y1="180" x2="340" y2="180" stroke="#2563eb"/><line x1="220" y1="190" x2="340" y2="190" stroke="#2563eb"/><line x1="130" y1="175" x2="220" y2="175" stroke="#2563eb" stroke-width="1.6"/><text x="155" y="168" font-size="11">attends</text><text x="138" y="191" font-size="11">n</text><text x="205" y="191" font-size="11">n</text><line x1="280" y1="66" x2="280" y2="150" stroke="#2563eb" stroke-width="1.6"/><text x="286" y="82" font-size="11">1..n</text><text x="286" y="142" font-size="11">1..n</text><rect x="440" y="150" width="120" height="50" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><text x="500" y="172" text-anchor="middle" font-size="13" font-weight="700">Instructor</text><line x1="440" y1="180" x2="560" y2="180" stroke="#2563eb"/><line x1="440" y1="190" x2="560" y2="190" stroke="#2563eb"/><line x1="340" y1="175" x2="440" y2="175" stroke="#2563eb" stroke-width="1.6"/><text x="366" y="168" font-size="11">teaches</text><text x="348" y="191" font-size="11">n</text><text x="410" y="191" font-size="11" fill="#dc2626" font-weight="800">1..n</text><polyline points="340,36 500,36 500,150" fill="none" stroke="#2563eb" stroke-width="1.6"/><text x="346" y="54" font-size="11">0..1</text><text x="424" y="138" font-size="11">+chairperson</text><text x="508" y="142" font-size="11">1</text></svg></div>`, options:['对于每门课程(course)，只能有一个老师(instructor)教；对于每个老师可以教多门课或不教课','对于每个学生(student)，可以学习多门课程，对于每门课程可以有多个学生选读','一个教师可以是一个系(department)的系主任(chairperson)，或不担任系主任','学院和学生之间的关系是聚集(aggregation)关系'], answer:0, tip:'看图中 Course—teaches—Instructor → Instructor 那头标着【1..n】说明一门课可由多个老师教，A说“只能一个”错！秒选【A】！', explain:'图中 Course 到 Instructor 多重度为 1..n（一门课至少1个、可以多个老师教），所以 A 不正确。' },
+    { id:'oo_m38', orig:'#40', freq:1, stem:'下面哪个视图属于 UML2 语言的交互图（  ）', options:['行为图','状态机图','实现图','顺序图'], answer:3, tip:'看“属于交互图” → 交互图家族=顺序图+协作(通信)图，秒选【D. 顺序图】！', explain:'顺序图、通信图（协作图）、时序图、交互概览图都属于交互图。' },
+    { id:'oo_m39', orig:'#41', freq:1, stem:'面向对象的设计模型包含以（  ）表示的软件体系结构的', options:['用例图','包图','协同图','顺序图'], answer:1, tip:'看“表示软件体系结构” → 宏观分层模块化骨架用【B. 包图】！', explain:'包图用于描述系统的高层分层与子系统划分，即软件体系结构。' },
+    { id:'oo_m40', orig:'#42', freq:1, stem:'下列对操作描述错误的是（  ）', options:['接口可以定义操作','类可以定义操作','对象可以定义操作','操作可以作为顺序图中的消息'], answer:2, tip:'看“对操作描述错误” → 操作是写在“类/接口”图纸里的，具体“对象”只能调用不能自己定义！秒选【C. 对象可以定义操作】！', explain:'操作由类或接口定义，对象是类的实例，执行操作而非定义操作。' },
+    { id:'oo_m41', orig:'#43', freq:1, stem:'下面哪一个对顺序图的应用描述是错误的（  ）', options:['软件体系结构建模','用例分析建模','类操作建模','用例时序建模'], answer:0, tip:'看“顺序图应用 + 错误” → 软件体系结构是包图/组件图干的，不是顺序图！秒选【A. 软件体系结构建模】！', explain:'软件体系结构建模使用包图/部署图，顺序图用于用例时序与对象交互建模。' },
+    { id:'oo_m42', orig:'#44', freq:1, stem:'下面不属于用例图作用的是（  ）', options:['展现软件的功能','展现软件使用者和软件功能的关系','展现软件的特性','展现软件功能相互之间的关系'], answer:2, tip:'看“不属于用例图作用” → 用例图只管“功能、使用者、功能间关系”，不管性能/可靠性等“特性”！秒选【C. 展现软件的特性】！', explain:'用例图聚焦功能需求（做什么），不表达非功能特性。' },
+    { id:'oo_m43', orig:'#45', freq:1, stem:'下面不属于用例特点的是（  ）', options:['用例描述用户可见的软件功能','用例反映功能的不同抽象层次','用例反映参与者与系统一次完整的交互过程','用例是软件设计和测试的依据'], answer:1, tip:'看“不属于用例特点” → 用例处于用户目标层，不负责“反映功能的不同抽象层次”，秒选【B】！', explain:'用例描述用户可见的完整交互功能，并作为设计与验收测试的依据。' },
+    { id:'oo_m44', orig:'#47', freq:1, stem:'以下关于面向对象方法中继承的叙述中，错误的是（  ）', options:['继承是父类和子类之间共享数据和方法的机制','继承定义了一种类与类之间的关系','继承关系中的子类将拥有父类的全部属性和方法','继承仅仅允许单重继承，即不允许一个子类有多个父类'], answer:3, tip:'看“继承 + 错误” → C++/Python 都有多重继承，“仅仅允许单重”太绝对！秒选【D】！', explain:'面向对象理论允许单继承和多重继承（如 C++）。' },
+    { id:'oo_m45', orig:'#48', freq:1, stem:'指出下面不合适的类名（  ）', options:['材料','事物','订单','会员'], answer:1, tip:'看“不合适的类名” → 万物皆事物，太宽泛空洞没法写属性！秒选【B. 事物】！', explain:'“事物”过于抽象空泛，缺乏具体业务语义和边界，不适合作为领域类名。' },
+    { id:'oo_m46', orig:'#49', freq:1, stem:'对控制结点，下面说法正确的是（  ）', options:['一个活动只有一个起始结点','一个活动可以有多个起始结点','一个活动只有一个活动终止结点','一个活动有活动终止结点就不能有流终止结点'], answer:1, tip:'看“控制结点 + 正确” → UML2 活动图允许多个并发入口！选【B. 一个活动可以有多个起始结点】！', explain:'UML 活动图允许有多个起始结点、多个活动终止结点，并可与流终止结点共存。' },
+    { id:'oo_m47', orig:'#50(原59)', freq:1, stem:'下面哪个不属于状态的类型（  ）', options:['子机状态','复合状态','简单状态','激活状态'], answer:3, tip:'看“不属于状态类型” → 状态三类=简单、复合、子机，排除【D. 激活状态】！', explain:'UML 状态机中状态分为简单状态、复合状态和子机状态三类。' },
+    { id:'oo_m48', orig:'#51', freq:1, stem:'（  ）描述了一组交互对象间的动态协作关系，表示完成某项行为的对象和这些对象间传递消息的时间顺序', options:['对象图','协作图','序列图','状态图'], answer:2, tip:'看“传递消息的时间顺序” → 序列图就是顺序图的别称，秒选【C. 序列图】！', explain:'序列图（顺序图）侧重强调交互消息的时间先后顺序。' },
+    { id:'oo_m49', orig:'#52/#72', freq:2, stem:'以下哪一项表示两个类之间的语义关系是当更改一个类的属性和操作时会影响另一个类的属性和操作（  ）', options:['组合','依赖','聚合','泛化'], answer:1, tip:'看“更改一个影响另一个” → 考了2次！你一改我就受牵连 = 【B. 依赖】！', explain:'依赖是“使用”关系，被依赖元素的变化会影响依赖元素。' },
+    { id:'oo_m50', orig:'#54', freq:1, stem:'计算机（Computer）由中央处理器、内存、软盘、硬盘、显示器、键盘、鼠标等组成。那么 Computer 类和其它类之间的关系是（  ）', options:['泛化关系（Generalization）','实现关系（Realization）','包含关系（Inclusion）','聚合关系（Aggregation）'], answer:3, tip:'看“Computer 由配件组成” → 配件拆下来能单卖，且选项里没组合，秒选【D. 聚合关系】！', explain:'整体与可独立存在部分之间的关系为聚合关系。' },
+    { id:'oo_m51', orig:'#55', freq:1, stem:'顺序图主要可以为设计人员提供（  ）信息', options:['消息发送的顺序','某个方法的执行流程','类之间关联关系的多重性','某个对象在不同状态之间的转移'], answer:0, tip:'看“顺序图提供什么” → 拆字“顺序”=【A. 消息发送的顺序】！', explain:'顺序图的核心信息是对象间消息发送的时间顺序。' },
+    { id:'oo_m52', orig:'#56', freq:1, stem:'原有 ERP 系统文档过时，升级前开发人员召集公司高层管理人员开讨论会了解现有业务系统，下面哪个图最有用？（  ）', options:['活动图','部署图','状态图','顺序图'], answer:3, tip:'看“ERP升级 + 高层讨论会” → 该经典原题标准答案固定考【D. 顺序图】！', explain:'本题为经典软考/UML 原题，用顺序图梳理多部门/多对象交互时序沟通业务流程。' },
+    { id:'oo_m53', orig:'#58', freq:1, stem:'下面哪个图符表示 UML 中的聚集关系？（原图 SVG 还原）', optionsHTML:['<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="100" y2="11" stroke="#334155" stroke-width="2"/></svg> (实线)','<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="96" y2="11" stroke="#334155" stroke-width="2"/><polyline points="86,5 100,11 86,17" fill="none" stroke="#334155" stroke-width="2"/></svg> (单向关联)','<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="78" y2="11" stroke="#334155" stroke-width="2"/><polygon points="78,11 90,4 102,11 90,18" fill="#fff" stroke="#334155" stroke-width="2"/></svg> (空心菱形)','<svg width="110" height="22" style="vertical-align:middle"><line x1="6" y1="11" x2="78" y2="11" stroke="#334155" stroke-width="2"/><polygon points="78,11 90,4 102,11 90,18" fill="#2563eb" stroke="#2563eb" stroke-width="2"/></svg> (实心菱形)'], answer:2, tip:'看“聚集关系图符” → 空心菱形◇=聚集/聚合，实心菱形◆=组合，秒选【C】！', explain:'聚集（聚合）用带空心菱形的实线表示。' },
+    { id:'oo_m54', orig:'#59', freq:1, stem:'“一个研究生有学生、助教、收银员 3 种角色，但在同一时刻只能有一种角色。”下面哪个设计最合理？（原图 SVG 还原）', diagramHTML:`<div class="svg-wrap"><svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif"><rect width="640" height="160" fill="#fff" rx="6"/><g transform="translate(8,8)"><rect width="144" height="142" rx="6" fill="#f8fafc" stroke="#e2e8f0"/><text x="72" y="18" text-anchor="middle" font-size="11" font-weight="800">(A) 静态继承</text><rect x="44" y="28" width="56" height="24" fill="#fff" stroke="#334155"/><text x="72" y="44" text-anchor="middle" font-size="10">Person</text><line x1="72" y1="64" x2="72" y2="80" stroke="#334155"/><polygon points="66,64 72,52 78,64" fill="#fff" stroke="#334155"/><line x1="24" y1="80" x2="120" y2="80" stroke="#334155"/><line x1="24" y1="80" x2="24" y2="96" stroke="#334155"/><line x1="72" y1="80" x2="72" y2="96" stroke="#334155"/><line x1="120" y1="80" x2="120" y2="96" stroke="#334155"/><rect x="6" y="96" width="38" height="24" fill="#fff" stroke="#334155"/><text x="25" y="112" text-anchor="middle" font-size="8.5">Student</text><rect x="48" y="96" width="48" height="24" fill="#fff" stroke="#334155"/><text x="72" y="112" text-anchor="middle" font-size="8.5">TA</text><rect x="100" y="96" width="38" height="24" fill="#fff" stroke="#334155"/><text x="119" y="112" text-anchor="middle" font-size="8.5">Cashier</text></g><g transform="translate(164,8)"><rect width="152" height="142" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/><text x="76" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">(B) 聚合0..1+角色接口</text><rect x="8" y="28" width="44" height="26" fill="#fff" stroke="#334155"/><text x="30" y="45" text-anchor="middle" font-size="9.5">Person</text><polygon points="52,41 59,36 66,41 59,46" fill="#fff" stroke="#334155"/><line x1="66" y1="41" x2="86" y2="41" stroke="#334155"/><text x="75" y="55" text-anchor="middle" font-size="9.5" fill="#dc2626" font-weight="800">0..1</text><rect x="86" y="25" width="60" height="32" fill="#fff" stroke="#334155"/><text x="116" y="37" text-anchor="middle" font-size="7.5">&lt;&lt;接口&gt;&gt;</text><text x="116" y="50" text-anchor="middle" font-size="9" font-weight="700">PersonRole</text><line x1="116" y1="68" x2="116" y2="82" stroke="#334155" stroke-dasharray="3,2"/><polygon points="110,68 116,57 122,68" fill="#fff" stroke="#334155"/><line x1="26" y1="82" x2="132" y2="82" stroke="#334155" stroke-dasharray="3,2"/><line x1="26" y1="82" x2="26" y2="96" stroke="#334155" stroke-dasharray="3,2"/><line x1="78" y1="82" x2="78" y2="96" stroke="#334155" stroke-dasharray="3,2"/><line x1="132" y1="82" x2="132" y2="96" stroke="#334155" stroke-dasharray="3,2"/><rect x="8" y="96" width="38" height="24" fill="#fff" stroke="#334155"/><text x="27" y="112" text-anchor="middle" font-size="8.5">Student</text><rect x="54" y="96" width="46" height="24" fill="#fff" stroke="#334155"/><text x="77" y="112" text-anchor="middle" font-size="8.5">TA</text><rect x="108" y="96" width="38" height="24" fill="#fff" stroke="#334155"/><text x="127" y="112" text-anchor="middle" font-size="8.5">Cashier</text></g><g transform="translate(328,8)"><rect width="144" height="142" rx="6" fill="#f8fafc" stroke="#e2e8f0"/><text x="72" y="18" text-anchor="middle" font-size="11" font-weight="800">(C) 同时实现3接口</text><rect x="6" y="28" width="40" height="26" fill="#fff" stroke="#334155"/><text x="26" y="45" text-anchor="middle" font-size="8">Cashier</text><rect x="52" y="28" width="40" height="26" fill="#fff" stroke="#334155"/><text x="72" y="45" text-anchor="middle" font-size="8">TA</text><rect x="98" y="28" width="40" height="26" fill="#fff" stroke="#334155"/><text x="118" y="45" text-anchor="middle" font-size="8">Student</text><line x1="26" y1="64" x2="118" y2="64" stroke="#334155" stroke-dasharray="3,2"/><line x1="72" y1="54" x2="72" y2="96" stroke="#334155" stroke-dasharray="3,2"/><rect x="44" y="96" width="56" height="24" fill="#fff" stroke="#334155"/><text x="72" y="112" text-anchor="middle" font-size="10">Person</text></g><g transform="translate(484,8)"><rect width="146" height="142" rx="6" fill="#f8fafc" stroke="#e2e8f0"/><text x="73" y="18" text-anchor="middle" font-size="11" font-weight="800">(D) 直接聚合3类</text><rect x="6" y="28" width="40" height="24" fill="#fff" stroke="#334155"/><text x="26" y="44" text-anchor="middle" font-size="8">Student</text><rect x="52" y="28" width="42" height="24" fill="#fff" stroke="#334155"/><text x="73" y="44" text-anchor="middle" font-size="8">TA</text><rect x="100" y="28" width="40" height="24" fill="#fff" stroke="#334155"/><text x="120" y="44" text-anchor="middle" font-size="8">Cashier</text><line x1="26" y1="52" x2="26" y2="68" stroke="#334155"/><line x1="120" y1="52" x2="120" y2="68" stroke="#334155"/><line x1="26" y1="68" x2="120" y2="68" stroke="#334155"/><line x1="73" y1="52" x2="73" y2="86" stroke="#334155"/><polygon points="73,86 79,92 73,98 67,92" fill="#fff" stroke="#334155"/><rect x="45" y="98" width="56" height="24" fill="#fff" stroke="#334155"/><text x="73" y="114" text-anchor="middle" font-size="10">Person</text></g></svg></div>`, options:['图 (A) Person 继承出 3 个子类','图 (B) Person 聚合 0..1 个 PersonRole 接口，3种角色实现该接口','图 (C) Person 同时实现 3 个角色接口','图 (D) Person 直接聚合 3 个具体角色类'], answer:1, tip:'看“同一时刻只能有一种角色” → 盯住图里的【0..1】+【PersonRole接口】，动态切换且每次最多1个！秒选【B】！', explain:'(B) 利用 0..1 聚合 + 角色接口，既保证同一时刻最多只有1个角色，又支持运行时灵活切换角色。' },
+    { id:'oo_m55', orig:'#60', freq:1, stem:'下列不属于参与者类型的是（  ）', options:['人','设备','外部系统','交互对象'], answer:3, tip:'看“不属于参与者类型” → 参与者只有3类：人、设备、外部系统（填空题#3也考了！），排除【D. 交互对象】！', explain:'参与者类型包括人、外部设备和外部系统。' },
+    { id:'oo_m56', orig:'#61', freq:1, stem:'面向对象的基本原则主要有（  ）', options:['抽象、分类、封装、消息通信、多态性、行为分析和复杂性控制等','抽象、分类、继承、聚合、关联和封装等概念和原则来构造软件系统','抽象、分类、封装、概括、关联、消息和多态性等','抽象、分类、封装、消息通信和多态性等'], answer:0, tip:'看“基本原则主要有” → 选带“行为分析和复杂性控制”的最长标准项【A】！', explain:'教材中面向对象基本原则涵盖抽象、分类、封装、消息通信、多态性、行为分析和复杂性控制。' },
+    { id:'oo_m57', orig:'#62', freq:1, stem:'下列哪个不是面向对象技术必须遵循的原则（  ）', options:['抽象','封装','概括','多态'], answer:2, tip:'看“不是必须遵循的原则” → 抽象、封装、继承、多态，没有【C. 概括】！', explain:'“概括”并非面向对象四大核心原则。' },
+    { id:'oo_m58', orig:'#63', freq:1, stem:'OOA 模型是通过面向对象的分析所建立起来的包含下列（  ）三个层次的静态系统分析模型', options:['对象层、类层和活动层','对象层、顺序层和活动层','对象层、特征层和关系层','对象层、问题域层和系统责任层'], answer:2, tip:'看“OOA三个层次” → 顺便记住填空题#4！对象层+【特征层】+【关系层】，秒选【C】！', explain:'OOA 基本模型包含对象层、特征层（属性与操作）、关系层（结构与关联）。' },
+    { id:'oo_m59', orig:'#64', freq:1, stem:'UML 中关联的多重度是指（  ）', options:['一个类有多个方法被另一个类调用','一个类的实例能够与另一个类的多个实例相关联','一个类的某个方法被另一个类调用的次数','两个类所具有的相同的方法和属性'], answer:1, tip:'看“关联的多重度” → 如 1..n 表示一个对象连几个对象，秒选【B. 一个类的实例与另一个类的多个实例相关联】！', explain:'多重度规定一个类的实例可以与多少个另一类的实例建立链。' },
+    { id:'oo_m60', orig:'#65', freq:1, stem:'创建新订单和更新订单都需要核查用户账号是否正确。用例“创建新订单”“更新订单”与“核查客户账号”之间是（  ）关系', options:['包含','扩展','分类','聚集'], answer:0, tip:'看“都需要核查账号” → 必经公共步骤 = 【A. 包含（include）】！', explain:'多个用例每次执行都必须调用的公共行为抽出来，就是包含关系。' },
+    { id:'oo_m61', orig:'#66', freq:1, stem:'采用面向对象方法开发软件的过程中，抽取和整理用户需求并建立问题域精确模型的过程叫（  ）', options:['面向对象测试','面向对象实现','面向对象设计','面向对象分析'], answer:3, tip:'看“整理需求 + 建立问题域模型” → 盯“分析”二字，秒选【D. 面向对象分析（OOA）】！', explain:'OOA 的任务就是理解需求并建立问题域与系统责任的精确模型。' },
+    { id:'oo_m62', orig:'#67', freq:1, stem:'下面哪一个不属于活动图建模的作用（  ）', options:['消息流程建模','工作流程建模','业务流程建模','操作流程建模'], answer:0, tip:'看“不属于活动图作用” → “消息”流程归顺序图/交互图管，活动图不管消息！秒选【A. 消息流程建模】！', explain:'活动图用于工作流、业务流程和操作算法流程建模，消息交互归交互图。' },
+    { id:'oo_m63', orig:'#73', freq:1, stem:'汽车（Car）由轮子、发动机、油箱、座椅、方向盘等组成。那么 Car 类和其他类之间的关系是（  ）', options:['泛化关系（Generalization）','实现关系（Realization）','包含关系（Inclusion）','组合关系（Composition）'], answer:3, tip:'看“Car 由轮子发动机组成” → 选项只有组合没有聚合，秒选【D. 组合关系】！', explain:'强整体-部分构成关系，本题对应组合关系（Composition）。' },
+    { id:'oo_m64', orig:'#74', freq:1, stem:'关于接口与抽象类的说法不正确的是（  ）', options:['接口能实现多继承抽象类不支持','抽象类不提供任何方法的定义','接口不包含任何属性','接口可以在多个包内实现'], answer:1, tip:'看“接口与抽象类 + 不正确” → 抽象类里完全可以写普通已实现的方法！说“不提供任何定义”必错！秒选【B】！', explain:'抽象类既可以有抽象方法，也可以包含具体实现的方法和属性。' },
+    { id:'oo_m65', orig:'#75', freq:1, stem:'对交互时序来说，下面说法不正确的是（  ）', options:['两个不同生命线上的两个消息的时序不定','同一生命线上的前一事件先于后一事件','同一消息的发送事件先于接收事件','定序的先发事件先于后发事件'], answer:0, tip:'看“交互时序 + 不正确” → 时序图上下位置明确代表时间先后，“时序不定”说错了！秒选【A】！', explain:'顺序图垂直方向即时间轴，无并行标记时不同生命线上的消息仍具有全局先后关系。' },
+    { id:'oo_m66', orig:'#76', freq:1, stem:'下列关于面向对象方法中描述错误的是（  ）', options:['使用设计模式有助于在软件开发中应用面向对象技术','选择面向对象程序设计语言时需要考虑开发人员对其的熟悉程度','UML 作为一种可视化建模语言需要与 RUP 开发过程同时使用','目前在软件生命周期的分析、设计、实现和测试中均可以应用面向对象方法'], answer:2, tip:'看“描述错误” → UML 是独立于开发过程的通用建模语言，绝不强绑 RUP！秒选【C】！', explain:'UML 独立于具体开发过程，可与瀑布、敏捷、RUP 等任意过程配合使用。' },
+    { id:'oo_m67', orig:'#78', freq:1, stem:'关于度量类关系图的复杂度的因素，以下哪种说法不正确（  ）', options:['类的大小','类间的关系数','类属性和操作的可见性','以上说法都不正确'], answer:2, tip:'看“度量类图复杂度 + 不正确” → public/private 可见性只是封装权限，不影响图有多复杂！秒选【C】！', explain:'类图复杂度主要受类规模、类数量、类间关系数影响，与可见性无关。' },
+    { id:'oo_m68', orig:'#79', freq:1, stem:'下列关于 UML 的说法正确的是（  ）', options:['UML 是一种建模方法，而不是建模语言','UML 是一种建模语言，而不是编程语言','UML 适合于特定的开发过程，而不适合于大部分开发过程','UML 是面向开发过程的，而不是面向数据流的'], answer:1, tip:'看“关于UML正确” → 盯 L = Language，它是画图的【B. 建模语言，而不是编程语言】！', explain:'UML 是标准可视化建模语言，不直接编译运行，也不是编程语言。' },
+    { id:'oo_m69', orig:'#80', freq:1, stem:'UML 语言包含几大类图形（  ）', options:['2','3','4','5'], answer:3, tip:'看“UML包含几大类图形” → 经典教材5大类（用例/静态/行为/交互/实现），选【D. 5】！', explain:'经典 UML（1.x 教材体系）将图形分为用例图、静态图、行为图、交互图、实现图 5 大类。' },
+    { id:'oo_m70', orig:'#81', freq:1, stem:'下面对参与者说法不正确的是（  ）', options:['是系统的一个实体','也叫活动者','在系统外部','与系统发生交互'], answer:0, tip:'看“参与者 + 不正确” → 反复考！参与者不在系统里面，说“是系统的一个实体”必错！秒选【A】！', explain:'参与者是系统外部与之交互的角色，不是系统内部实体。' },
+    { id:'oo_m71', orig:'#82', freq:1, stem:'面向对象方法的基本思想是（  ）', options:['运用图形、表、抽象、概括、关联、消息和封装等概念和原则来构造软件系统','运用图形、表、继承、聚合、关联、消息和封装等概念和原则来构造软件系统','运用对象、类、抽象、概括、关联、消息和封装等概念和原则来构造软件系统','运用对象、类、继承、聚合、关联、消息和封装等概念和原则来构造软件系统'], answer:3, tip:'看“基本思想” → 盯复习PPT第6页原话：以“对象、类、继承、聚合、关联、消息和封装”开头！秒选【D】！', explain:'复习 PPT 原句：运用对象、类、继承、聚合、关联、消息和封装等概念和原则构造软件系统。' },
+    { id:'oo_m72', orig:'#83', freq:1, stem:'下面哪一个对对象的说法不正确（  ）', options:['客观实体','事物的对立面','现实世界中有待于抽象的事物','软件的一个基本单位'], answer:1, tip:'看“对象说法不正确” → 对象就是客观事物本身，哪来的“对立面”！秒选【B. 事物的对立面】！', explain:'客观世界中的事物都是对象，而非事物的对立面。' },
+    { id:'oo_m73', orig:'#84', freq:1, stem:'以下关于软件构件及其接口的叙述，错误的是（  ）', options:['构件是软件系统中相对独立且具有一定意义的构成成分','构件在容器中进行管理并获取其属性或者服务','构件不允许外部对所支持的接口进行动态发现或调用','构件可以基于对象实现，也可以不基于对象实现'], answer:2, tip:'看“构件接口 + 错误” → 构件对外服务本来就要被发现调用，“不允许”绝对错！秒选【C】！', explain:'构件支持通过标准接口被外部动态发现和调用。' },
+    { id:'oo_m74', orig:'#85', freq:1, stem:'不是人机交互设计准则的是（  ）', options:['易学、易用、操作方便','尽量保持个性化','及时提供有意义的反馈','尽量减少用户的记忆'], answer:1, tip:'看“不是人机交互准则” → 界面设计讲究“一致性”让人少学，胡乱“个性化”反而是坑！秒选【B. 尽量保持个性化】！', explain:'人机交互强调界面一致性，而不是盲目个性化。' },
+    { id:'oo_m75', orig:'#88', freq:1, stem:'下面说法不正确的是（  ）', options:['一个过程包括多个活动','一个活动包括一组动作','一个动作包括多个操作','一个操作包括多个引脚'], answer:2, tip:'看“活动/动作/操作 + 不正确” → 动作（Action）是最小原子单元不能再分！选【C. 一个动作包括多个操作】！', explain:'在活动图中动作是原子的、不可再分的执行单元。' },
+    { id:'oo_m76', orig:'#89', freq:1, stem:'下面说法不正确的是（  ）', options:['一条活动边权重规定同时通过该边令牌的最大数目','控制流不能连接对象结点','对象流最少要连接一个对象结点','对象流传递对象令牌'], answer:0, tip:'看“活动边权重” → 权重规定的是通过令牌的【最小】数目，说“最大”必错！秒选【A】！', explain:'活动边的权重表示令牌通过该边所需的最小数量。' },
+    { id:'oo_m77', orig:'#91', freq:1, stem:'下面哪一个不属于交互建模的图形（  ）', options:['有序图','协作图','时序图','交互概览图'], answer:0, tip:'看“不属于交互建模” → 顺序图/时序图、协作图、交互概览图都是正规名，“有序图”是瞎编的！秒选【A. 有序图】！', explain:'UML 交互图包括顺序图、协作/通信图、时序图、交互概览图，没有“有序图”。' },
+    { id:'oo_m78', orig:'#93', freq:1, stem:'接口的构造型是（  ）', options:['《sign》','《interface》','《component》','《mode》'], answer:1, tip:'看“接口的构造型” → 接口英文就是 interface！秒选【B. 《interface》】！', explain:'UML 中接口使用构造型 <<interface>> 标识。' },
+    { id:'oo_m79', orig:'#94', freq:1, stem:'（  ）可以用于帮助设计人员在 UML 模型中为模型定义约束信息，创建更为精确的设计模型', options:['约束','历史','标记','构造型'], answer:0, tip:'看“定义约束信息” → 题干直接给了答案词！秒选【A. 约束】！', explain:'约束（Constraint）用于给 UML 模型元素添加规则限制。' },
+    { id:'oo_m80', orig:'#95', freq:1, stem:'以下哪一项不是 UML 的基本成分（  ）', options:['静态','动态','关系','注释'], answer:2, tip:'看“不是UML基本成分” → 原作业文档老师亲自标了答案【C. 关系】！（注：记住原题固定选C）', explain:'按原作业参考答案选 C（注：UML 公共机制与图视图分类中常作辨析干扰项）。' },
+    { id:'oo_m81', orig:'#96', freq:1, stem:'状态机图可以表现（  ）在生存期的行为、所经历的状态序列、引起状态转换的事件以及因状态转换引起的动作', options:['一组对象','一个对象','多个执行者','几个子系统'], answer:1, tip:'看“状态机图表现___生存期” → 牢记状态图只盯【B. 一个对象】！', explain:'状态机图聚焦单个对象在其生命周期内的状态变迁。' }
+  ],
+  fill: [
+    { id:'oo_f1', freq:1, text:'1. 认识的对象可以是客观中一个具体的 {{事物（实体）}} ，也可以是主观中的一个抽象 {{概念}} 。', tip:'看“具体 vs 抽象” → 客观具体=【事物】，主观抽象=【概念】！' },
+    { id:'oo_f2', freq:2, text:'2. （考了2次 #2/#11）OOA 强调运用面向对象方法，对 {{问题域}} 和 {{系统责任}} 进行分析和理解，找出所需的对象，定义对象的属性、操作以及对象之间的关系。', tip:'看“OOA 对___和___分析” → 固定双词：【问题域】和【系统责任】！' },
+    { id:'oo_f3', freq:1, text:'3. 参与者的类型可以是 {{人}} 、设备和 {{外部系统}} 。', tip:'看“参与者类型 + 设备” → 凑齐三件套：【人】、设备、【外部系统】！' },
+    { id:'oo_f4', freq:1, text:'4. OOA 基本模型由对象层、 {{特征层}} 和 {{关系层}} 构成。', tip:'看“OOA基本模型3层” → 单选#63刚刷过！对象层、【特征层】、【关系层】！' },
+    { id:'oo_f5', freq:2, text:'5. （考了2次 #5/#9）一个状态转换包括 {{事件}} ，监护条件和 {{动作}} 三要素。', tip:'看“状态转换三要素 + 监护条件” → 缺两头：【事件】触发 → 满足监护条件 → 执行【动作】！' },
+    { id:'oo_f6', freq:1, text:'6. 交互图主要由 {{顺序图}} 和 {{协作图（通信图）}} 两种形式。', tip:'看“交互图两种形式” → 顺着时间画【顺序图】，按结构连线画【协作图】！' },
+    { id:'oo_f7', freq:1, text:'7. 顺序图强调在交互过程中，各交互的 {{对象}} 之间消息传输的 {{时间顺序}} 关系。', tip:'看“顺序图强调” → 谁发消息？【对象】；强调什么关系？【时间顺序】！' },
+    { id:'oo_f8', freq:1, text:'8. 用例的英文名称是 {{Use Case}} ，也被称为 {{使用案例（用况）}} 。', tip:'看“用例英文” → 使用 Use + 案例 Case = 【Use Case】，中文别名【用况/使用案例】！' },
+    { id:'oo_f9', freq:1, text:'9. （#10）两个具有相同接口的构件可以相互 {{替换}} 。构件内部的要素、行为和状态被 {{隐藏（封装）}} 。', tip:'看“相同接口的构件” → 像同规格电池可互相【替换】，里面构造对外【隐藏】！' },
+    { id:'oo_f10', freq:1, text:'10. （#12）用例之间的关系有 {{泛化（继承）}} 、包含和 {{扩展}} 。', tip:'看“用例间三种关系” → 凑齐三剑客：【泛化】、包含、【扩展】！' },
+    { id:'oo_f11', freq:1, text:'11. （#13）用例图的要素包括 {{参与者}} 、用例和 {{关系}} 。', tip:'看“用例图三要素” → 单选#21刚刷过！【参与者】、用例、【关系】！' },
+    { id:'oo_f12', freq:1, text:'12. （#14）类描述具有相同性质的一组对象的 {{抽象（集合）}} ，类用 {{直角矩形}} 来表示。', tip:'看“类描述 + 用___表示” → 相同对象的【抽象】，画成三格【直角矩形】！' },
+    { id:'oo_f13', freq:1, text:'13. （#15）时序图的要素包括：生命线、 {{消息}} 、事件、 {{激活（控制焦点）}} 和时序约束。', tip:'看“时序图要素” → 竖线(生命线)上套小长条(【激活/控制焦点】)，之间发【消息】！' },
+    { id:'oo_f14', freq:1, text:'14. （#16）构件通过 {{供接口（提供接口）}} 向其他构件提供服务，获取其他构件服务的接口被称为 {{需接口（需求接口）}} 。', tip:'看“提供服务 vs 获取服务” → 拆字：提供=【供接口】，需要=【需接口】！' },
+    { id:'oo_f15', freq:1, text:'15. （#17）参与者的英文名称是 {{Actor}} ，参与者也被称为 {{活动者（角色/执行者）}} 。', tip:'看“参与者英文” → 演戏的演员 = 【Actor】，中文也叫【活动者/角色】！' },
+    { id:'oo_f16', freq:1, text:'16. （#18）执行用例之前系统所处的状态被称为 {{前置条件}} ， {{事件流}} 被称为用例执行的流程。', tip:'看“执行之前状态 vs 执行流程” → 之前=【前置条件】，流程=【事件流】！' },
+    { id:'oo_f17', freq:1, text:'17. （#19）按作用，可以把类分为 {{实体类}} 、边界类和 {{控制类}} 几种类型。', tip:'看“类的版型分类 + 边界类” → 复习PPT 4.7 经典三类：【实体类】、边界类、【控制类】！' },
+    { id:'oo_f18', freq:1, text:'18. （#20）类图的主要构成成分是类、属性、操作、泛化、 {{关联}} 和 {{依赖（或聚合/组合）}} 。', tip:'看“类图主要构成” → 补上最常见的关系词：【关联】和【依赖】！' }
+  ],
+  short: [
+    { id:'oo_s1', title:'1. 简述统一建模语言 (UML)', freq:4, tip:'看“简述UML” → 作业考了4次必背第一题！标准可视化建模语言 + 非编程语言 + 3大构成(构造块/规则/公共机制)！', keywords:['标准可视化建模语言','不是编程语言','基本构造块/规则/公共机制','支持可视化/规约/构造/文档化','独立于开发过程'], answer:'UML（Unified Modeling Language，统一建模语言）是一种用于对软件系统进行可视化、详述、构造和文档化的标准可视化建模语言（不是编程语言），独立于具体开发过程和编程语言。它由基本构造块（事物、关系、图）、语义规则和公共机制三部分构成，广泛用于面向对象系统的分析与设计。' },
+    { id:'oo_s2', title:'2. 简述类和对象的概念？', freq:3, tip:'看“类和对象” → 考了3次！对象=具体实体(属性+操作+标识)；类=同类对象的抽象模板(模具 vs 铸件)！', keywords:['对象是具体实体','属性(数据)+操作(行为)','类是对象的抽象模板','对象是类的实例','模具与铸件关系'], answer:'对象是客观世界中具有唯一标识、封装了自身状态（属性）和行为（操作/服务）的独立实体；类是对具有相同属性和相同操作的一组对象的抽象描述（模板）。对象是类的具体实例，类是创建对象的模板，两者如同“模具”与“铸件”的关系。' },
+    { id:'oo_s3', title:'3. 什么是状态，对象的状态和对象的属性有什么区别？', freq:2, tip:'看“状态与属性区别” → 考了2次！属性是静态数据变量；状态是某时刻属性值组合呈现的宏观阶段(如开机/待机)！', keywords:['状态是生命期的阶段/条件','属性是对象的数据特征','属性是微观变量值','状态是属性值组合的外在行为表现'], answer:'状态是指对象在其生命周期中满足某些条件、执行某些活动或等待某些事件时的某种情况或阶段（如订单的待支付、已发货）。区别：属性是描述对象静态特征的单个数据变量（如余额、温度）；而状态是由对象当前一组特定属性值共同决定、并直接影响对象对事件响应方式的宏观行为阶段。' },
+    { id:'oo_s4', title:'4. 活动图的作用是什么？', freq:2, tip:'看“活动图作用” → 考了2次！核心2大用途：对业务/工作流程建模 + 对具体操作算法建模（支持并行分支）！', keywords:['业务流程/工作流建模','具体操作/算法流程建模','描述并发与同步分支','泳道划分职责'], answer:'活动图本质上是一种面向对象的流程图，主要作用有两方面：① 对企业业务流程和工作流进行建模，清晰展示各部门（泳道）职责及分支、并行执行过程；② 对系统中某个复杂用例或具体类操作的内部执行算法流程进行建模。' },
+    { id:'oo_s5', title:'5. 简述面向对象方法的主要优点有哪些？', freq:2, tip:'看“OO主要优点” → 考了2次！记公式：封装+继承+标识 = 可重用、可扩展、易维护、贴近人类思维！', keywords:['符合人类自然思维','高可重用性','可扩展性与稳定性好','高内聚低耦合易维护','适合大型复杂软件'], answer:'① 与人类习惯的自然思维一致，从分析到实现无缝衔接；② 可重用性高（通过类库与继承复用）；③ 稳定性与可扩展性好（封装隔离局部变化）；④ 可维护性强（高内聚低耦合，定位修改方便）；⑤ 更易于开发大型复杂软件系统。' },
+    { id:'oo_s6', title:'6. 简述类的依赖关系，并画图举例说明', freq:2, tip:'看“依赖关系 + 画图” → 考了2次！临时使用关系（被依赖改→依赖受影响），画【虚线开放小箭头 --->】如 司机 ---> 汽车！', keywords:['临时使用关系(use-a)','被依赖变化影响依赖方','虚线+开放箭头(--->)','举例：司机 ---> 汽车'], answer:'依赖是一种最弱的“使用（use-a）”语义关系：当一个类（被依赖类）的属性或操作发生变化时，会影响到另一个类（依赖类）。常表现为局部变量、方法参数或静态方法调用。<br><b>画图示例：</b> <code>[司机] - - - - > [汽车]</code>（虚线 + 开放小箭头指向被依赖类“汽车”，如司机开车方法参数传入汽车对象）。' },
+    { id:'oo_s7', title:'7. 简述面向对象的基本原则', freq:1, tip:'看“OO基本原则” → 记 7 个词：抽象、分类、封装、消息通信、多态性、行为分析、复杂性控制！', keywords:['抽象','分类','封装','消息通信','多态性','复杂性控制'], answer:'面向对象的基本原则包括：① 抽象（抽取本质特征忽略次要细节）；② 分类（把相似对象归为一类）；③ 封装（数据与操作绑定并对外隐藏内部细节）；④ 消息通信（对象间唯一协作通道）；⑤ 多态性（同一消息不同对象响应不同）；⑥ 行为分析与复杂性控制。' },
+    { id:'oo_s8', title:'8. 用例叙述应该包括哪些基本内容？', freq:1, tip:'看“用例叙述内容” → 像写剧本表：用例名、参与者、前置/后置条件、主事件流、备选/异常事件流！', keywords:['用例名称与编号','参与者','前置条件与后置条件','基本(主)事件流','备选/异常事件流'], answer:'一份完整的用例叙述（用例规约）通常包含：① 用例名称与简述；② 参与者（主/辅参与者）；③ 前置条件（执行前系统状态）；④ 后置条件（执行后系统状态）；⑤ 基本事件流（正常主流程）；⑥ 备选事件流与异常流；⑦ 特殊需求/约束。' },
+    { id:'oo_s9', title:'9. 什么叫参与者，参与者有哪些基本特性？', freq:1, tip:'看“参与者概念与特性” → 系统外部与之交互的人/设备/外部系统；特性：必在系统外、代表一类角色而非某个人！', keywords:['系统外部交互的人/设备/外部系统','位于系统边界之外','代表一类角色','与系统直接交换信息'], answer:'参与者（Actor）是指位于目标系统外部、并与系统进行直接交互的人、外部硬件设备或其他外部软件系统。基本特性：① 必定在系统边界之外，不是系统内部成分；② 代表的是一种角色而非某个具体个人（同一人可扮演多个角色）；③ 主动触发用例或被动接收系统输出。' },
+    { id:'oo_s10', title:'10. 简述类的聚合关系，并画图举例说明', freq:1, tip:'看“聚合关系 + 画图” → 松散的整体-部分（拆了能单活），画【实线+空心菱形 ◇】贴整体，如 学院 ◇—— 学生！', keywords:['松散的整体-部分(has-a)','部分可脱离整体独立存在','实线+空心菱形(指向整体)','举例：电脑 ◇—— 配件 / 学院 ◇—— 学生'], answer:'聚合关系是一种弱“整体—部分”关联，表示整体由部分组成，但部分可以脱离整体独立存在（生命周期不同步）。<br><b>画图示例：</b> <code>[计算机] ◇———— [CPU/内存/键盘]</code> 或 <code>[学院] ◇———— [学生]</code>（空心菱形靠近“整体”端）。' },
+    { id:'oo_s11', title:'11. 用例之间有哪几种关系？', freq:1, tip:'看“用例间关系” → 3 种铁关系：包含(必做)、扩展(可选)、泛化(继承)！', keywords:['包含关系 <<include>>','扩展关系 <<extend>>','泛化关系(继承)'], answer:'用例之间有三种关系：① 包含关系（<<include>>）：基用例每次执行都必须调用公共被包含用例，虚线箭头从基用例指向被包含用例；② 扩展关系（<<extend>>）：在特定条件下可选触发扩展用例，虚线箭头从扩展用例指向基用例；③ 泛化关系：子用例继承父用例行为并加以特化，实线空心三角指向父用例。' },
+    { id:'oo_s12', title:'12. 简述面向对象的基本思想', freq:1, tip:'看“OO基本思想” → 万物皆对象、属性表数据+操作表行为、封装独立、抽象分类、消息动态联系！', keywords:['客观事物皆为对象','属性表数据/操作表行为','封装对外屏蔽细节','抽象分类与继承','消息实现动态通信'], answer:'核心思想是以对象为中心构造软件系统：① 客观世界存在的事物都是对象且存在关系；② 属性表示数据特征、操作表示行为特征并封装为独立整体；③ 通过抽象对事物分类，用继承表达一般与特殊；④ 复杂对象可由简单对象聚合组成；⑤ 对象间靠消息通信实现动态协作。' },
+    { id:'oo_s13', title:'13. 简述类的继承关系，并画图举例说明', freq:1, tip:'看“继承关系 + 画图” → 子类共享父类属性方法(is-a)，画【实线+空心三角 ▷】指向父类，如 学生 ──▷ 人！', keywords:['一般与特殊关系(is-a)','子类共享父类属性与操作','支持扩充与重写','实线+空心三角指向父类','举例：狗 ──▷ 动物'], answer:'继承（泛化）表示父类（一般类）与子类（特殊类）之间的“is-a”关系，子类自动继承父类的全部非私有属性和操作，并可新增特有成员或重写方法，极大提升复用性。<br><b>画图示例：</b> <code>[本科生] ————▷ [学生]</code>（实线 + 空心三角形指向父类“学生”）。' },
+    { id:'oo_s14', title:'14. 简述类的关联关系，并画图举例说明', freq:1, tip:'看“关联关系 + 画图” → 类之间长期稳定的结构连接，画【实线 ———】带角色/多重度，如 学生 n——n 课程！', keywords:['长期稳定的结构联系','实线连接(可带导航箭头)','含关联名/角色/多重度','举例：学生 n——选修——n 课程'], answer:'关联关系描述不同类对象之间长期稳定的静态结构连接，表明一个类知道另一个类的属性和方法，常标注关联名、角色名和多重度（如 1..n）。<br><b>画图示例：</b> <code>[学生] 1..n ———选修——— 0..n [课程]</code>。' },
+    { id:'oo_s15', title:'15. 活动的含义是什么？', freq:1, tip:'看“活动的含义” → 活动图里正在进行的持续执行工作流，由一组按顺序/并发连起来的动作组成！', keywords:['正在进行的非原子执行流','由一组动作(Action)组成','顺序/分支/并行流转','通过控制流与对象流连接'], answer:'在 UML 活动图中，活动（Activity）是指系统或业务流程中一个有组织、可分解的持续执行过程。它由一系列相互关联的原子动作结点、控制结点和对象结点构成，通过控制流和对象流表达任务执行的先后顺序、条件分支与并发同步。' },
+    { id:'oo_s16', title:'16. 状态机图通常由哪几部分组成？状态转换的要素有哪些？', freq:1, tip:'看“状态机图组成 + 转换要素” → 图由状态/转移/初态/终态组成；转换3要素=事件+监护条件+动作！', keywords:['初态/终态/普通状态/转移','转换3要素：事件','监护条件(Guard)','动作(Action)'], answer:'① 状态机图通常由：初始状态（实心黑点）、普通状态（圆角矩形）、终止状态（双圈黑点）和状态转移（带箭头连线）组成；② 状态转换的三个核心要素是：触发<b>事件</b>（Event）、<b>监护条件</b>（Guard，方括号内布尔表达式）和执行的<b>动作</b>（Action，斜杠后标注）。' }
+  ]
+};
+
+window.OO_EXTRA = {
+  id: 'oo',
+  shortName: '面向对象',
+  heroHTML: `
+    <h1>🟣 面向对象系统分析与设计：0 基础程序员速刷 75+ 全攻略</h1>
+    <p>全书核心就是 <strong>OO 概念 + UML 各种图</strong>！这门课的作业题重复率高到离谱（光「简述 UML」就重复考了 4 次，4 道综合大题 100% 全考画活动图！）。先用一张图理清 UML 5 大类图分工，再按 <strong>3 大核心主题 + 81 道条件反射记忆点</strong>一页速刷拿下 75+！</p>
+    <div class="hero-badges">
+      <span class="h-badge">📊 卷面：单选 30 + 填空 20 + 简答 30 + 综合画图 20</span>
+      <span class="h-badge">🎨 综合题 20 分：作业 4 道全考画活动图 → 背 1 套万能骨架稳拿 18 分！</span>
+      <span class="h-badge">🔥 简答前 6 道高频题占了原作业 25 题里的 15 题！</span>
+    </div>
+  `,
+  overviewHTML: `
+    <div class="card">
+      <div class="tbl-wrap"><table class="tbl">
+        <tr><th>题型</th><th>满分</th><th>程序员保底目标</th><th>怎么最省时间拿分</th></tr>
+        <tr class="hl-row"><td><strong>四、综合设计题</strong></td><td>20 分</td><td><strong>17 ~ 20 分</strong></td><td>作业 4 道（图书/酒店/人事/超市）<strong>100% 全考画活动图</strong>！照着下方万能骨架画稳拿 18 分！</td></tr>
+        <tr class="hl-row"><td><strong>一、单选题</strong></td><td>30 分</td><td><strong>25 ~ 28 分</strong></td><td>作业 96 题去重后 <strong>81 题（含 5 道原图 SVG 还原）</strong>，按 4 组背完「1秒记忆点」闭眼选！</td></tr>
+        <tr><td><strong>二、填空题</strong></td><td>20 分</td><td><strong>15 ~ 18 分</strong></td><td>作业 20 题去重后 <strong>18 题</strong>，大半内容直接和单选题互通（如 OOA 3层、状态转换3要素）！</td></tr>
+        <tr><td><strong>三、简答题</strong></td><td>30 分</td><td><strong>20 ~ 25 分</strong></td><td>原作业 25 题去重后实际仅 <strong>16 题</strong>！先死磕排最前面的 <strong>6 道重复高频题（考 2~4 次）</strong>！</td></tr>
+        <tr><td><strong>合计</strong></td><td>100 分</td><td><strong>77 ~ 91 分</strong></td><td><strong>预计 3 小时</strong>：阶段1(45m 主题+活动图模板) → 阶段2(1.2h 81单选+18填空) → 阶段3(1h 16简答)</td></tr>
+      </table></div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 780 185" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+          <rect width="780" height="185" fill="#fff" rx="8"/>
+          <text x="390" y="22" text-anchor="middle" font-size="14" font-weight="900" fill="#5b21b6">🗺️ UML 5 大类图全流程一张表看懂（搞定 60% 选择题的底层地图！）</text>
+          <rect x="14" y="40" width="142" height="128" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="85" y="62" text-anchor="middle" font-size="13" font-weight="900" fill="#5b21b6">1. 用例图</text>
+          <text x="85" y="83" text-anchor="middle" font-size="11.5" fill="#1e293b">站【用户角度】</text>
+          <text x="85" y="100" text-anchor="middle" font-size="11.5" fill="#1e293b">看系统功能菜单</text>
+          <text x="85" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">参与者必在系统外!</text>
+          <text x="85" y="140" text-anchor="middle" font-size="11" fill="#64748b">关系: 包含/扩展/泛化</text>
+          <text x="85" y="156" text-anchor="middle" font-size="10.5" fill="#dc2626">(用例间无关联!)</text>
+
+          <rect x="166" y="40" width="146" height="128" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="239" y="62" text-anchor="middle" font-size="13" font-weight="900" fill="#1e40af">2. 静态结构图</text>
+          <text x="239" y="83" text-anchor="middle" font-size="11.5" fill="#1e293b"><tspan font-weight="800">类图</tspan>: 直角矩形+6关系</text>
+          <text x="239" y="101" text-anchor="middle" font-size="11.5" fill="#1e293b"><tspan font-weight="800">对象图</tspan>: 某时刻快照</text>
+          <text x="239" y="119" text-anchor="middle" font-size="11.5" fill="#1e293b"><tspan font-weight="800">包图</tspan>: 分组+软件架构</text>
+          <text x="239" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">包可以嵌套包含包!</text>
+          <text x="239" y="156" text-anchor="middle" font-size="10.5" fill="#64748b">接口构造型&lt;&lt;interface&gt;&gt;</text>
+
+          <rect x="322" y="40" width="146" height="128" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="395" y="62" text-anchor="middle" font-size="13" font-weight="900" fill="#065f46">3. 交互图</text>
+          <text x="395" y="83" text-anchor="middle" font-size="11.5" fill="#1e293b"><tspan font-weight="800">顺序(序列)图</tspan>:</text>
+          <text x="395" y="100" text-anchor="middle" font-size="11.5" fill="#1e293b">强调消息时间顺序</text>
+          <text x="395" y="119" text-anchor="middle" font-size="11.5" fill="#1e293b"><tspan font-weight="800">协作(通信)图</tspan>:</text>
+          <text x="395" y="136" text-anchor="middle" font-size="11.5" fill="#1e293b">强调对象间连接链</text>
+          <text x="395" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">独有: 生命线/虚线返回</text>
+
+          <rect x="478" y="40" width="150" height="128" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+          <text x="553" y="62" text-anchor="middle" font-size="13" font-weight="900" fill="#92400e">4. 行为图</text>
+          <text x="553" y="83" text-anchor="middle" font-size="11.5" fill="#1e293b"><tspan font-weight="800">状态机图</tspan>: 盯1个对象</text>
+          <text x="553" y="100" text-anchor="middle" font-size="11.5" fill="#1e293b">生命周期(不含“类”)</text>
+          <text x="553" y="121" text-anchor="middle" font-size="11.5" fill="#1e293b"><tspan font-weight="800">活动图</tspan>: 企业工作流</text>
+          <text x="553" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">20分综合大题必考!</text>
+          <text x="553" y="156" text-anchor="middle" font-size="10.5" fill="#64748b">转换3素: 事件/条件/动作</text>
+
+          <rect x="638" y="40" width="128" height="128" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="702" y="62" text-anchor="middle" font-size="13" font-weight="900" fill="#991b1b">5. 实现图</text>
+          <text x="702" y="86" text-anchor="middle" font-size="11.5" fill="#1e293b"><tspan font-weight="800">构件(组件)图</tspan>:</text>
+          <text x="702" y="103" text-anchor="middle" font-size="11.5" fill="#1e293b">同接口可替换</text>
+          <text x="702" y="121" text-anchor="middle" font-size="11.5" fill="#1e293b">供接口/需接口</text>
+          <text x="702" y="142" text-anchor="middle" font-size="11.5" fill="#1e293b"><tspan font-weight="800">部署图</tspan>: 硬件物理</text>
+        </svg>
+      </div>
+    </div>
+  `,
+  themes: [
+    {
+      id: 'oo_t1', hot: true, badge: '🔥 主题 1 · OO 核心 + UML 6种关系（SVG接头口诀）',
+      title: '主题 1：面向对象底层概念 + UML 类图 6 种关系（直接通杀 25 道单选 + 4 道画图简答！）',
+      html: `
+        <div class="box-dev"><strong>🧠 4 句大白话打通 OO 基础概念：</strong><br>
+        ① <strong>类 = 铸造模具（抽象），对象 = 铸件（实例）</strong>（作业 #18 把语序说成“类和对象如同铸件和模具”故意挖坑！）；<br>
+        ② <strong>封装 = 把数据（属性）与数据操作（服务）绑在一起</strong>；对象对外唯一通道 = <strong>消息传递</strong>；好系统铁律 = <strong>高内聚、低耦合</strong>（考 3 次！）；<br>
+        ③ <strong>UML</strong> = 统一建模语言（<code>Unified Modeling Language</code>），是<strong>建模语言不是编程语言</strong>，<strong>不强绑 RUP</strong>，包含 <strong>5 大类图</strong>，由<strong>基本构造块 + 规则 + 公共机制</strong>组成；<br>
+        ④ <strong>OOA</strong>（分析问题域和系统责任）3 个层次 = <strong>对象层、特征层、关系层</strong>；类的版型 3 类 = <strong>实体类、边界类、控制类</strong>。</div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+            <rect width="820" height="350" fill="#fff" rx="8"/>
+            <text x="410" y="24" text-anchor="middle" font-size="15" font-weight="900" fill="#1e293b">UML 类图 6 种关系全景（考场只盯“线实虚 + 接头形状”，5秒绝不错！）</text>
+            <rect x="16" y="40" width="384" height="90" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+            <text x="30" y="61" font-size="13.5" font-weight="800" fill="#2563eb">1. 关联 — 实线光杆（带多重度如 0..1 / 1..n）</text>
+            <rect x="34" y="74" width="76" height="30" rx="4" fill="#fff" stroke="#334155"/><text x="72" y="94" text-anchor="middle" font-size="12" font-weight="700">学生</text>
+            <line x1="110" y1="89" x2="262" y2="89" stroke="#2563eb" stroke-width="2.2"/><text x="186" y="83" text-anchor="middle" font-size="11" fill="#2563eb">n  选修  n</text>
+            <rect x="262" y="74" width="76" height="30" rx="4" fill="#fff" stroke="#334155"/><text x="300" y="94" text-anchor="middle" font-size="12" font-weight="700">课程</text>
+            <text x="34" y="121" font-size="11.5" fill="#64748b">长期稳定的结构认识关系</text>
+
+            <rect x="420" y="40" width="384" height="90" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+            <text x="434" y="61" font-size="13.5" font-weight="800" fill="#d97706">2. 依赖 — 虚线开放小箭头 ---></text>
+            <rect x="438" y="74" width="76" height="30" rx="4" fill="#fff" stroke="#334155"/><text x="476" y="94" text-anchor="middle" font-size="12" font-weight="700">司机</text>
+            <line x1="514" y1="89" x2="660" y2="89" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4"/><polyline points="648,81 662,89 648,97" fill="none" stroke="#d97706" stroke-width="2.2"/>
+            <rect x="666" y="74" width="76" height="30" rx="4" fill="#fff" stroke="#334155"/><text x="704" y="94" text-anchor="middle" font-size="12" font-weight="700">汽车</text>
+            <text x="438" y="121" font-size="11.5" fill="#64748b">临时借用！改汽车会影响司机的属性/操作</text>
+
+            <rect x="16" y="142" width="384" height="90" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+            <text x="30" y="163" font-size="13.5" font-weight="800" fill="#7c3aed">3. 继承/泛化 — 实线空心三角 ───▷</text>
+            <rect x="34" y="176" width="76" height="30" rx="4" fill="#fff" stroke="#334155"/><text x="72" y="196" text-anchor="middle" font-size="12" font-weight="700">子类(猫)</text>
+            <line x1="110" y1="191" x2="242" y2="191" stroke="#7c3aed" stroke-width="2.2"/><polygon points="242,182 262,191 242,200" fill="#fff" stroke="#7c3aed" stroke-width="2.2"/>
+            <rect x="262" y="176" width="84" height="30" rx="4" fill="#fff" stroke="#334155"/><text x="304" y="196" text-anchor="middle" font-size="12" font-weight="700">父类(动物)</text>
+            <text x="34" y="223" font-size="11.5" fill="#64748b">实打实的血缘关系（is-a），箭头指父类</text>
+
+            <rect x="420" y="142" width="384" height="90" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+            <text x="434" y="163" font-size="13.5" font-weight="800" fill="#9333ea">4. 实现 — 虚线空心三角 ---▷</text>
+            <rect x="438" y="176" width="76" height="30" rx="4" fill="#fff" stroke="#334155"/><text x="476" y="196" text-anchor="middle" font-size="12" font-weight="700">实现类</text>
+            <line x1="514" y1="191" x2="646" y2="191" stroke="#9333ea" stroke-width="2.2" stroke-dasharray="6,4"/><polygon points="646,182 666,191 646,200" fill="#fff" stroke="#9333ea" stroke-width="2.2"/>
+            <rect x="666" y="173" width="104" height="36" rx="4" fill="#fff" stroke="#334155"/><text x="718" y="187" text-anchor="middle" font-size="9.5" fill="#64748b">&lt;&lt;interface&gt;&gt;</text><text x="718" y="202" text-anchor="middle" font-size="12" font-weight="700">接口</text>
+            <text x="438" y="223" font-size="11.5" fill="#64748b">签合同干活，虚线空心三角指向接口</text>
+
+            <rect x="16" y="244" width="384" height="92" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+            <text x="30" y="265" font-size="13.5" font-weight="800" fill="#059669">5. 聚合/聚集 — 实线空心菱形 ──◇</text>
+            <rect x="34" y="278" width="84" height="30" rx="4" fill="#fff" stroke="#334155"/><text x="76" y="298" text-anchor="middle" font-size="12" font-weight="700">配件/学生</text>
+            <line x1="118" y1="293" x2="238" y2="293" stroke="#059669" stroke-width="2.2"/><polygon points="238,293 250,285 262,293 250,301" fill="#fff" stroke="#059669" stroke-width="2.2"/>
+            <rect x="262" y="278" width="90" height="30" rx="4" fill="#fff" stroke="#334155"/><text x="307" y="298" text-anchor="middle" font-size="12" font-weight="700">电脑 / 学院</text>
+            <text x="34" y="326" font-size="11.5" fill="#64748b">弱整体-部分（拆了能单活），空心菱形贴整体</text>
+
+            <rect x="420" y="244" width="384" height="92" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+            <text x="434" y="265" font-size="13.5" font-weight="800" fill="#dc2626">6. 组合/组成 — 实线实心菱形 ──◆</text>
+            <rect x="438" y="278" width="84" height="30" rx="4" fill="#fff" stroke="#334155"/><text x="480" y="298" text-anchor="middle" font-size="12" font-weight="700">院系/引擎</text>
+            <line x1="522" y1="293" x2="642" y2="293" stroke="#dc2626" stroke-width="2.2"/><polygon points="642,293 654,285 666,293 654,301" fill="#dc2626" stroke="#dc2626" stroke-width="2.2"/>
+            <rect x="666" y="278" width="90" height="30" rx="4" fill="#fff" stroke="#334155"/><text x="711" y="298" text-anchor="middle" font-size="12" font-weight="700">学校 / 汽车</text>
+            <text x="438" y="326" font-size="11.5" fill="#64748b">生死绑定（整体没部分也没），实心菱形贴整体</text>
+          </svg>
+        </div>
+      `
+    },
+    {
+      id: 'oo_t2', hot: true, badge: '🔥 主题 2 · 用例/顺序/状态/活动/包图高频坑',
+      title: '主题 2：5 大高频易错坑点清单（专门对付“下面说法错误的是”）',
+      html: `
+        <div class="step-card">
+          <div class="step-h">🚨 考场 1 秒排雷清单（作业里反复出“下列说法错误的是”）</div>
+          <p><strong>1. 用例图 4 个坑：</strong>① 参与者（Actor = 人/设备/外部系统）<strong>永远在系统外部，绝不是系统内部组件</strong>（考 3 次！）；② 用例与用例之间只有 <strong>包含(必做) / 扩展(可选) / 泛化(继承)</strong>，<strong>没有“关联”</strong>！③ 用例是黑盒，<strong>不描述内部构成</strong>、不展现非功能特性；④ 用例图三要素 = 参与者 + 用例 + 关系（“包含”只是关系的一种）。</p>
+          <p><strong>2. 状态图 4 个坑：</strong>① 只描述<strong>一个对象</strong>的生命周期；② <strong>不能表示“类（class）”</strong>（考 3 次！）；③ 状态转换 3 要素 = <strong>事件 + 监护条件 + 动作</strong>（不含“活动”）；④ 状态 3 种类型 = 简单、复合、子机（不含“激活状态”）。</p>
+          <p><strong>3. 顺序图/交互图 4 个坑：</strong>① <strong>生命线</strong>独属于顺序图，<strong>返回消息</strong>是虚线箭头；② 垂直轴即时间线，不同生命线上的消息也有先后（说“时序不定”必错！）；③ 交互图包括顺序/协作/时序/交互概览（不含瞎编的“有序图”）；④ 软件体系结构用<strong>包图</strong>画，不用顺序图画！</p>
+          <p><strong>4. 活动图 4 个坑：</strong>① 最适合<strong>企业工作流程建模</strong>（不管“消息流程”）；② 活动边权重规定的是同时通过令牌的<strong>最小</strong>数目（说“最大”必错！）；③ <strong>动作</strong>是原子单元不可再分（说“一个动作包括多个操作”必错！）；④ 一个活动<strong>可以有多个起始结点</strong>；对象结点不含“队列”。</p>
+          <p><strong>5. 类/接口/包/构件 5 个坑：</strong>① 继承<strong>允许</strong>多重继承（说“仅仅单重”必错！）；② <strong>抽象类可以</strong>提供具体方法定义；③ <strong>对象不能定义操作</strong>（操作由类/接口定义）；④ <strong>包可以包含其他包</strong>；⑤ 构件允许外部动态发现调用接口；<strong>类和接口的关系类似于“包和子系统”</strong>（考 2 次，死记！）。</p>
+        </div>
+      `
+    },
+    {
+      id: 'oo_t3', hot: true, badge: '🔥 主题 3 · 20 分综合画图大题（4 题全用 1 套骨架！）',
+      title: '主题 3：20 分综合设计题——活动图 4 步万能画法 + 作业 4 题全模板',
+      html: `
+        <div class="box-ok"><strong>🎁 面向对象送分密码：</strong>作业里全部 4 道综合题（miniLib 图书、miniHM 酒店、miniHRS 人事、miniSM 超市）<strong>100% 全部考“用活动图描述工作流程”</strong>！背死下面这 4 步骨架，考场哪怕换个“外卖/挂号系统”也能 5 分钟稳拿 18 分！</div>
+
+        <div class="step-card">
+          <div class="step-h">🛠️ 考场固定 4 步画活动图（5 个标准符号画对就不扣分！）</div>
+          <p><strong>第 1 步（实心黑点 ● → 登录）：</strong>最左画实心黑圆点起点 → 箭头连圆角矩形 <code>管理员/用户登录</code>（可加个菱形判断 <code>[验证失败]回登录 / [成功]进主菜单</code>）。</p>
+          <p><strong>第 2 步（画菱形主分支 ◇）：</strong>把题干里的 ① ② ③ (④) 大模块作为菱形的几条分支引出去，箭头上用中括号写条件如 <code>[选择图书管理]</code>。</p>
+          <p><strong>第 3 步（抄题干里的子功能进圆角矩形！）：</strong>每个大模块后面再跟一个小菱形分支（或顺序连圆角框），把题干里写的所有增删改查/统计/报表功能<strong>一个不漏全抄进圆角矩形里</strong>！</p>
+          <p><strong>第 4 步（合并菱形 ◇ → 是否继续回路 → 双圈终点 ◉）：</strong>所有分支用箭头汇进一个合并菱形 → 连判断 <code>◇ 是否退出？</code>（<code>[否]</code>箭头折回主菜单，<code>[是]</code>指向<strong>圆圈套实心黑点</strong>的活动终止结点）！</p>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+            <rect width="760" height="270" fill="#fff" rx="8"/>
+            <text x="380" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">万能活动图模板示范（以作业题 1：miniLib 图书借阅管理系统为例，其余 3 题直接换右侧文字即可！）</text>
+            <defs><marker id="aoo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#475569"/></marker></defs>
+            <circle cx="30" cy="144" r="9" fill="#1e293b"/>
+            <line x1="39" y1="144" x2="68" y2="144" stroke="#475569" stroke-width="1.8" marker-end="url(#aoo)"/>
+            <rect x="70" y="124" width="90" height="40" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+            <text x="115" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">登录主菜单</text>
+            <line x1="160" y1="144" x2="194" y2="144" stroke="#475569" stroke-width="1.8" marker-end="url(#aoo)"/>
+            <polygon points="216,122 238,144 216,166 194,144" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <text x="216" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">选模块</text>
+
+            <path d="M216,122 L216,56 L278,56" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#aoo)"/>
+            <rect x="280" y="34" width="110" height="42" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="335" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">① 图书管理</text>
+            <line x1="390" y1="56" x2="424" y2="56" stroke="#475569" stroke-width="1.6" marker-end="url(#aoo)"/>
+            <rect x="426" y="32" width="218" height="46" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="535" y="52" text-anchor="middle" font-size="11.5">新书登记 | 图书查询 | 图书注销</text>
+            <text x="535" y="68" text-anchor="middle" font-size="10.5" fill="#64748b">（酒店=餐桌 / 人事=员工 / 超市=进货）</text>
+
+            <line x1="238" y1="144" x2="278" y2="144" stroke="#475569" stroke-width="1.6" marker-end="url(#aoo)"/>
+            <rect x="280" y="123" width="110" height="42" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="335" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">② 借阅管理</text>
+            <line x1="390" y1="144" x2="424" y2="144" stroke="#475569" stroke-width="1.6" marker-end="url(#aoo)"/>
+            <rect x="426" y="120" width="218" height="46" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="535" y="140" text-anchor="middle" font-size="11.5">借书 | 还书 | 查今日到期未还</text>
+            <text x="535" y="156" text-anchor="middle" font-size="10.5" fill="#64748b">（酒店=会员+菜单 / 人事=考勤 / 超市=销售）</text>
+
+            <path d="M216,166 L216,228 L278,228" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#aoo)"/>
+            <rect x="280" y="207" width="110" height="42" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="335" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">③ 读者管理</text>
+            <line x1="390" y1="228" x2="424" y2="228" stroke="#475569" stroke-width="1.6" marker-end="url(#aoo)"/>
+            <rect x="426" y="204" width="218" height="46" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="535" y="224" text-anchor="middle" font-size="11.5">增/删/查读者 | 读者类别管理</text>
+            <text x="535" y="240" text-anchor="middle" font-size="10.5" fill="#64748b">（酒店=订单 / 人事=工资报表 / 超市=报表）</text>
+
+            <path d="M644,56 L682,56 L682,124" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#aoo)"/>
+            <line x1="644" y1="144" x2="664" y2="144" stroke="#475569" stroke-width="1.6" marker-end="url(#aoo)"/>
+            <path d="M644,228 L682,228 L682,164" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#aoo)"/>
+            <polygon points="682,126 700,144 682,162 664,144" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <line x1="700" y1="144" x2="722" y2="144" stroke="#475569" stroke-width="1.8" marker-end="url(#aoo)"/>
+            <circle cx="736" cy="144" r="12" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="736" cy="144" r="7" fill="#1e293b"/>
+          </svg>
+        </div>
+        <div class="tbl-wrap"><table class="tbl">
+          <tr><th>4 道作业原题</th><th>把下面这些子功能一个不漏填进上图的分支圆角框即可！</th></tr>
+          <tr><td><strong>1. 图书 miniLib</strong></td><td>①图书(新书登记/查询/注销) · ②借阅(借书/还书/查今日到期未还) · ③读者(增/删/查/类别管理)</td></tr>
+          <tr><td><strong>2. 酒店 miniHM</strong></td><td>①餐桌(点击编辑订单/显示订单状态) · ②会员(增/改/删) · ③菜单(增/改/删) · ④订单(显示全部订单)</td></tr>
+          <tr><td><strong>3. 人事 miniHRS</strong></td><td>①员工信息(调入/调出/调动/离退休/查基本信息) · ②考勤(查上班/请假/加班/出差+统计工时) · ③工资(生成人事/考勤/工资三表)</td></tr>
+          <tr><td><strong>4. 超市 miniSM</strong></td><td>①进货(按进货单进货入库) · ②销售(收银产生销售数据) · ③报表(进货报表/销售报表)</td></tr>
+        </table></div>
+      `
+    }
+  ],
+  mcqGroups: [
+    { id:'og1', title:'第一组：OO 核心概念、原则、类与对象、UML 基础', rule:'封装=数据+操作；唯一途径=消息传递；好系统=高内聚低耦合；类=模具/直角矩形，对象=铸件/属性+服务；继承=派生新类且允许多继承；UML=建模语言非编程语言/不绑RUP/5大类图/基本构造块+规则+公共机制；OOA 3层=对象/特征/关系；发展3段=雏形/完善/繁荣！' },
+    { id:'og2', title:'第二组：类图 6 种关系 & 5 道原图判别题（SVG 已还原！）', rule:'实线光杆=关联；虚线小箭头=依赖(改一个影响另一个)；实线空心三角=继承；虚线空心三角=实现；空心菱形=聚集(电脑与配件)；实心菱形=组合(汽车与零件)；类和接口≈包和子系统；#39盯1..n；#59盯0..1+PersonRole接口！' },
+    { id:'og3', title:'第三组：用例图 & 交互图（顺序图 / 协作图）', rule:'用例图=用户角度/三要素(参与者+用例+关系)；参与者必在系统外(人/设备/外部系统)；用例间=包含(必做)/扩展(可选)/泛化，没有关联！顺序图=消息时间顺序+生命线+虚线返回消息+不同生命线也有时序；ERP讨论会固定选顺序图；交互图不含“有序图”！' },
+    { id:'og4', title:'第四组：状态机图、活动图、包图、构件图与人机交互', rule:'状态图=1个对象生命周期/不含类/转换3素(事件+条件+动作，不含活动)/状态3类(简单/复合/子机，不含激活)；活动图=企业工作流(不管消息流)/可多起点/权重是最小令牌/动作原子不可分/对象结点不含队列；包=组织成组+软件架构+可套包；构件可动态发现调用；人机交互不追求“个性化”！' }
+  ],
+  mcqGroupMap: {
+    // og1: OO basics & UML basics
+    oo_m1:'og1', oo_m7:'og1', oo_m9:'og1', oo_m10:'og1', oo_m12:'og1', oo_m13:'og1', oo_m14:'og1',
+    oo_m17:'og1', oo_m18:'og1', oo_m19:'og1', oo_m21:'og1', oo_m23:'og1', oo_m24:'og1', oo_m28:'og1',
+    oo_m29:'og1', oo_m30:'og1', oo_m40:'og1', oo_m44:'og1', oo_m45:'og1', oo_m56:'og1', oo_m57:'og1',
+    oo_m58:'og1', oo_m61:'og1', oo_m64:'og1', oo_m66:'og1', oo_m67:'og1', oo_m68:'og1', oo_m69:'og1',
+    oo_m71:'og1', oo_m72:'og1', oo_m78:'og1', oo_m79:'og1', oo_m80:'og1',
+    // og2: Class relations & diagram questions
+    oo_m11:'og2', oo_m15:'og2', oo_m36:'og2', oo_m37:'og2', oo_m49:'og2', oo_m50:'og2',
+    oo_m53:'og2', oo_m54:'og2', oo_m59:'og2', oo_m63:'og2',
+    // og3: Use case & Interaction
+    oo_m2:'og3', oo_m5:'og3', oo_m16:'og3', oo_m22:'og3', oo_m25:'og3', oo_m26:'og3', oo_m27:'og3',
+    oo_m31:'og3', oo_m34:'og3', oo_m35:'og3', oo_m38:'og3', oo_m41:'og3', oo_m42:'og3', oo_m43:'og3',
+    oo_m48:'og3', oo_m51:'og3', oo_m52:'og3', oo_m55:'og3', oo_m60:'og3', oo_m65:'og3', oo_m70:'og3', oo_m77:'og3',
+    // og4: State, Activity, Package, Component
+    oo_m3:'og4', oo_m4:'og4', oo_m6:'og4', oo_m8:'og4', oo_m20:'og4', oo_m32:'og4', oo_m33:'og4',
+    oo_m39:'og4', oo_m46:'og4', oo_m47:'og4', oo_m62:'og4', oo_m73:'og4', oo_m74:'og4', oo_m75:'og4',
+    oo_m76:'og4', oo_m81:'og4'
+  },
+  shortGroups: [
+    { id:'osg1', title:'🔥 第一优先级：作业重复考了 2~4 次的 6 道王牌必背题（占原作业 15/25 题！）', rule:'这 6 题老师在作业里反复复制粘贴了 2~4 遍！考前闭着眼先背熟这 6 题，简答保底先拿 18~20 分！' },
+    { id:'osg2', title:'A 组：类图 3 大关系画图简答（聚合 / 继承 / 关联，加上面依赖共 4 题）', rule:'每道都要求“并画图举例说明”！画好两个直角方框 + 对应的线和接头（关联实线 / 依赖虚箭头 / 继承实空三角 / 聚合空心菱形）直接白捡一半画图分！' },
+    { id:'osg3', title:'B 组：用例与参与者（3 题）+ 状态/活动与 OO 原则思想（4 题）', rule:'用例=剧本表(名/参与者/前后置/主备事件流)；参与者必在系统外；用例关系=包含/扩展/泛化；状态转换3素=事件+监护条件+动作！' }
+  ],
+  shortGroupMap: {
+    oo_s1:'osg1', oo_s2:'osg1', oo_s3:'osg1', oo_s4:'osg1', oo_s5:'osg1', oo_s6:'osg1',
+    oo_s10:'osg2', oo_s13:'osg2', oo_s14:'osg2',
+    oo_s7:'osg3', oo_s8:'osg3', oo_s9:'osg3', oo_s11:'osg3', oo_s12:'osg3', oo_s15:'osg3', oo_s16:'osg3'
+  },
+  shortSvgs: {
+    oo_s6: `<div class="svg-wrap"><svg viewBox="0 0 380 56" width="340" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif"><rect width="380" height="56" fill="#fff"/><rect x="16" y="13" width="90" height="30" fill="#fff" stroke="#334155" stroke-width="1.6"/><text x="61" y="33" text-anchor="middle" font-size="13" font-weight="700">司机</text><line x1="106" y1="28" x2="266" y2="28" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/><polyline points="254,21 268,28 254,35" fill="none" stroke="#d97706" stroke-width="2"/><text x="186" y="21" text-anchor="middle" font-size="11" fill="#d97706">虚线开放箭头(依赖)</text><rect x="272" y="13" width="90" height="30" fill="#fff" stroke="#334155" stroke-width="1.6"/><text x="317" y="33" text-anchor="middle" font-size="13" font-weight="700">汽车</text></svg></div>`,
+    oo_s10: `<div class="svg-wrap"><svg viewBox="0 0 380 56" width="340" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif"><rect width="380" height="56" fill="#fff"/><rect x="16" y="13" width="90" height="30" fill="#fff" stroke="#334155" stroke-width="1.6"/><text x="61" y="33" text-anchor="middle" font-size="13" font-weight="700">计算机</text><polygon points="106,28 118,21 130,28 118,35" fill="#fff" stroke="#059669" stroke-width="2"/><line x1="130" y1="28" x2="272" y2="28" stroke="#059669" stroke-width="2"/><text x="200" y="21" text-anchor="middle" font-size="11" fill="#059669">空心菱形贴“整体”(聚合)</text><rect x="272" y="13" width="94" height="30" fill="#fff" stroke="#334155" stroke-width="1.6"/><text x="319" y="33" text-anchor="middle" font-size="13" font-weight="700">CPU/内存</text></svg></div>`,
+    oo_s13: `<div class="svg-wrap"><svg viewBox="0 0 380 56" width="340" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif"><rect width="380" height="56" fill="#fff"/><rect x="16" y="13" width="90" height="30" fill="#fff" stroke="#334155" stroke-width="1.6"/><text x="61" y="33" text-anchor="middle" font-size="13" font-weight="700">本科生</text><line x1="106" y1="28" x2="252" y2="28" stroke="#7c3aed" stroke-width="2"/><polygon points="252,20 272,28 252,36" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="180" y="21" text-anchor="middle" font-size="11" fill="#7c3aed">实线空心三角指父类(继承)</text><rect x="272" y="13" width="90" height="30" fill="#fff" stroke="#334155" stroke-width="1.6"/><text x="317" y="33" text-anchor="middle" font-size="13" font-weight="700">学生</text></svg></div>`,
+    oo_s14: `<div class="svg-wrap"><svg viewBox="0 0 380 56" width="340" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif"><rect width="380" height="56" fill="#fff"/><rect x="16" y="13" width="90" height="30" fill="#fff" stroke="#334155" stroke-width="1.6"/><text x="61" y="33" text-anchor="middle" font-size="13" font-weight="700">学生</text><line x1="106" y1="28" x2="272" y2="28" stroke="#2563eb" stroke-width="2"/><text x="120" y="22" font-size="11">1..n</text><text x="189" y="21" text-anchor="middle" font-size="11" fill="#2563eb">选修(关联)</text><text x="248" y="22" font-size="11">0..n</text><rect x="272" y="13" width="90" height="30" fill="#fff" stroke="#334155" stroke-width="1.6"/><text x="317" y="33" text-anchor="middle" font-size="13" font-weight="700">课程</text></svg></div>`
+  }
+};
+
+(function(){
+  const B = window.BANK_OO, E = window.OO_EXTRA;
+  const mcqs = B.mcq.map(q => ({ ...q, group: E.mcqGroupMap[q.id] || 'og1' }));
+  const shorts = B.short.map(s => ({ ...s, group: E.shortGroupMap[s.id] || 'osg3', svgHTML: (E.shortSvgs && E.shortSvgs[s.id]) || '' }));
+  window.COURSE_GUIDE = {
+    id: 'oo', shortName: E.shortName, heroHTML: E.heroHTML, overviewHTML: E.overviewHTML,
+    themes: E.themes, mcqGroups: E.mcqGroups, mcqs: mcqs, fills: B.fill,
+    shortGroups: E.shortGroups, shorts: shorts
+  };
+})();
+
+const C = window.COURSE_GUIDE;
+const STORE = 'fudan_sprint_' + C.id + '_v1';
+
+let st = {
+  done: {},       // comp/theme, fill, short mastered
+  folded: {},
+  mcqAns: {},     // { id: chosenIdx }
+  mcqMode: 'study', // study | quiz
+  onlyHot: false,
+  search: '',
+  peekMcq: {},
+  revFill: {},
+  openShort: null,
+  dark: false
+};
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE);
+    if (raw) Object.assign(st, JSON.parse(raw), { search: '', peekMcq: {} });
+  } catch (e) {}
+  if (!st.openShort) {
+    st.openShort = {};
+    C.shorts.forEach(s => st.openShort[s.id] = true);
+  }
+  if (!st.folded) st.folded = {};
+  if (st.dark) document.body.classList.add('dark');
+}
+function save() {
+  const { search, peekMcq, ...keep } = st;
+  try { localStorage.setItem(STORE, JSON.stringify(keep)); } catch (e) {}
+}
+
+function updateHUD() {
+  const compDone = C.themes.filter(t => st.done[t.id]).length;
+  const mcqRight = C.mcqs.filter(q => st.mcqAns[q.id] === q.answer || st.done[q.id]).length;
+  const fillDone = C.fills.filter(f => st.done[f.id]).length;
+  const shortDone = C.shorts.filter(s => st.done[s.id]).length;
+
+  const est = (compDone / C.themes.length) * 20
+            + (mcqRight / C.mcqs.length) * 30
+            + (fillDone / C.fills.length) * 20
+            + (shortDone / C.shorts.length) * 30;
+  document.getElementById('progText').textContent =
+    `${C.shortName}预估：${est.toFixed(0)} 分（主题${compDone}/${C.themes.length} · 单选${mcqRight}/${C.mcqs.length} · 填空${fillDone}/${C.fills.length} · 简答${shortDone}/${C.shorts.length}）`;
+  document.getElementById('progFill').style.width = `${Math.min(100, est)}%`;
+}
+
+function renderStaticTop() {
+  document.getElementById('heroMount').innerHTML = C.heroHTML;
+  document.getElementById('overviewMount').innerHTML = C.overviewHTML;
+}
+
+function renderThemes() {
+  document.getElementById('themesMount').innerHTML = C.themes.map(t => {
+    const isDone = !!st.done[t.id];
+    const isFold = !!st.folded[t.id];
+    return `
+      <article class="card ${isDone ? 'done-card' : ''}">
+        <div class="badges"><span class="badge ${t.hot ? 'hot' : 'brand'}">${t.badge}</span></div>
+        <div class="card-head">
+          <h3>${t.title}</h3>
+          <div class="head-btns">
+            <button class="done-btn" data-fold="${t.id}">${isFold ? '▼ 展开精讲' : '▲ 收起'}</button>
+            <button class="done-btn ${isDone ? 'checked' : ''}" data-done="${t.id}">${isDone ? '✅ 已吃透' : '打卡已吃透'}</button>
+          </div>
+        </div>
+        ${isFold ? '' : t.html}
+      </article>
+    `;
+  }).join('');
+}
+
+function renderMcqs() {
+  document.getElementById('modeStudyBtn').classList.toggle('active', st.mcqMode === 'study');
+  document.getElementById('modeQuizBtn').classList.toggle('active', st.mcqMode === 'quiz');
+  const hotBtn = document.getElementById('filterHotBtn');
+  hotBtn.classList.toggle('active', st.onlyHot);
+  const hotCnt = C.mcqs.filter(q => q.freq >= 2).length;
+  hotBtn.textContent = st.onlyHot ? `🔥 正在只看高频重题 (${hotCnt}题 · 点此看全量)` : `🔥 只刷作业重复高频题 (${hotCnt}题)`;
+
+  const kw = st.search.trim().toLowerCase();
+  const letters = ['A', 'B', 'C', 'D'];
+  let html = '';
+
+  C.mcqGroups.forEach(grp => {
+    let items = C.mcqs.filter(q => q.group === grp.id);
+    if (st.onlyHot) items = items.filter(q => q.freq >= 2).sort((a,b) => b.freq - a.freq);
+    if (kw) items = items.filter(q => (q.stem + ' ' + (q.options||[]).join(' ') + ' ' + q.tip + ' ' + q.explain).toLowerCase().includes(kw));
+    if (!items.length) return;
+
+    html += `
+      <div class="group-banner">
+        <h3>${grp.title}（${items.length} 题）</h3>
+        <p><strong>💡 本组秒杀口诀：</strong>${grp.rule}</p>
+      </div>
+    `;
+    items.forEach((q, idx) => {
+      const chosen = st.mcqAns[q.id];
+      const isStudy = st.mcqMode === 'study';
+      const showAns = isStudy || chosen !== undefined;
+      const isRight = chosen === q.answer;
+      const opts = q.optionsHTML || q.options;
+
+      html += `
+        <div class="mcq-card ${isRight || st.done[q.id] ? 'ok-card' : ''}">
+          <div class="card-head" style="margin-bottom:6px">
+            <div class="badges" style="margin:0">
+              <span class="badge">原题 ${q.orig}</span>
+              ${q.freq >= 2 ? `<span class="badge hot">🔥 作业考了 ${q.freq} 次</span>` : ''}
+            </div>
+            <button class="done-btn ${st.done[q.id] || isRight ? 'checked' : ''}" data-done="${q.id}">${st.done[q.id] || isRight ? '✅ 已记住' : '标记会了'}</button>
+          </div>
+          <div class="mcq-stem">${idx + 1}. ${q.stem}</div>
+          ${q.diagramHTML || ''}
+          ${(isStudy || chosen !== undefined || st.peekMcq[q.id])
+            ? `<div class="mem-hook"><strong>⚡ 1秒记忆点：</strong>${q.tip}</div>`
+            : `<button class="btn" style="padding:4px 10px;font-size:12px;margin-bottom:8px" data-peek="${q.id}">💡 偷看记忆点</button>`}
+          <div class="opts">
+            ${opts.map((ot, oi) => {
+              let cls = '';
+              if (showAns) {
+                if (oi === q.answer) cls = 'correct';
+                else if (oi === chosen && chosen !== q.answer) cls = 'wrong';
+              }
+              return `<button class="opt ${cls}" data-qid="${q.id}" data-oi="${oi}"><span class="opt-k">${letters[oi]}</span><span>${ot}</span></button>`;
+            }).join('')}
+          </div>
+          ${showAns ? `<div class="mcq-exp"><strong>${isStudy ? `✅ 答案 ${letters[q.answer]}：` : (isRight ? '✅ 答对！' : `❌ 正确答案 ${letters[q.answer]}：`)}</strong>${q.explain}</div>` : ''}
+        </div>
+      `;
+    });
+  });
+
+  if (!html) html = `<div class="card" style="text-align:center;color:var(--muted)">没有搜到匹配的题目，换个关键词试试~</div>`;
+  document.getElementById('mcqMount').innerHTML = html;
+}
+
+function renderFills() {
+  document.getElementById('fillMount').innerHTML = C.fills.map(f => {
+    let idx = 0;
+    const body = f.text.replace(/\{\{([^}]+)\}\}/g, (_, ans) => {
+      const k = `${f.id}_${idx++}`;
+      const rev = !!st.revFill[k];
+      return `<button class="blank-chip ${rev ? 'rev' : ''}" data-fkey="${k}">${rev ? ans : '点击揭晓'}</button>`;
+    });
+    const isDone = !!st.done[f.id];
+    return `
+      <div class="fill-item ${isDone ? 'done-card' : ''}">
+        <div class="fill-body">
+          ${f.freq >= 2 ? `<span class="badge hot" style="margin-right:6px">🔥 考了 ${f.freq} 次</span>` : ''}
+          ${body}
+          <div class="fill-hook">⚡ ${f.tip}</div>
+        </div>
+        <button class="done-btn ${isDone ? 'checked' : ''}" data-done="${f.id}">${isDone ? '✅ 会了' : '打卡会了'}</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderShorts() {
+  let html = '';
+  C.shortGroups.forEach(grp => {
+    const items = C.shorts.filter(s => s.group === grp.id);
+    if (!items.length) return;
+    html += `
+      <div class="group-banner">
+        <h3>${grp.title}（${items.length} 题）</h3>
+        <p><strong>💡 本组对比通杀口诀：</strong>${grp.rule}</p>
+      </div>
+    `;
+    items.forEach(s => {
+      const isDone = !!st.done[s.id];
+      const isOpen = !!st.openShort[s.id];
+      html += `
+        <article class="card ${isDone ? 'done-card' : ''}">
+          <div class="badges">
+            ${s.freq >= 2 ? `<span class="badge hot">🔥 作业重复考了 ${s.freq} 次！必背</span>` : '<span class="badge brand">作业原题</span>'}
+          </div>
+          <div class="card-head">
+            <h3>${s.title}</h3>
+            <button class="done-btn ${isDone ? 'checked' : ''}" data-done="${s.id}">${isDone ? '✅ 已背熟' : '打卡已背熟'}</button>
+          </div>
+          <div class="box-tip" style="margin:6px 0"><strong>⚡ 1秒速记钩子：</strong>${s.tip}</div>
+          <div class="kw-row">${s.keywords.map(k => `<span class="kw">${k}</span>`).join('')}</div>
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn" data-toggleshort="${s.id}">${isOpen ? '🙈 收起完整答题模板' : '📖 展开完整答题模板'}</button>
+          </div>
+          ${isOpen ? `<div class="ans-detail">${s.answer}${s.svgHTML || ''}</div>` : ''}
+        </article>
+      `;
+    });
+  });
+  document.getElementById('shortMount').innerHTML = html;
+}
+
+function bindEvents() {
+  document.querySelectorAll('[data-done]').forEach(b => {
+    b.onclick = () => { const id = b.dataset.done; st.done[id] = !st.done[id]; save(); renderAll(); };
+  });
+  document.querySelectorAll('[data-fold]').forEach(b => {
+    b.onclick = () => { const id = b.dataset.fold; st.folded[id] = !st.folded[id]; save(); renderThemes(); bindEvents(); };
+  });
+  document.querySelectorAll('[data-peek]').forEach(b => {
+    b.onclick = () => { st.peekMcq[b.dataset.peek] = true; renderMcqs(); bindEvents(); };
+  });
+  document.querySelectorAll('[data-qid]').forEach(b => {
+    b.onclick = () => {
+      const qid = b.dataset.qid, oi = Number(b.dataset.oi);
+      st.mcqAns[qid] = oi;
+      const q = C.mcqs.find(x => x.id === qid);
+      if (q && oi === q.answer) st.done[qid] = true;
+      save(); updateHUD(); renderMcqs(); bindEvents();
+    };
+  });
+  document.querySelectorAll('[data-fkey]').forEach(b => {
+    b.onclick = () => { const k = b.dataset.fkey; st.revFill[k] = !st.revFill[k]; save(); renderFills(); bindEvents(); };
+  });
+  document.querySelectorAll('[data-toggleshort]').forEach(b => {
+    b.onclick = () => { const id = b.dataset.toggleshort; st.openShort[id] = !st.openShort[id]; save(); renderShorts(); bindEvents(); };
+  });
+}
+
+function renderAll() {
+  updateHUD();
+  renderThemes();
+  renderMcqs();
+  renderFills();
+  renderShorts();
+  bindEvents();
+}
+
+document.getElementById('modeStudyBtn').onclick = () => { st.mcqMode = 'study'; save(); renderMcqs(); bindEvents(); };
+document.getElementById('modeQuizBtn').onclick = () => { st.mcqMode = 'quiz'; st.peekMcq = {}; save(); renderMcqs(); bindEvents(); };
+document.getElementById('filterHotBtn').onclick = () => { st.onlyHot = !st.onlyHot; save(); renderMcqs(); bindEvents(); };
+document.getElementById('mcqSearch').oninput = e => { st.search = e.target.value; renderMcqs(); bindEvents(); };
+document.getElementById('showAllFillBtn').onclick = () => {
+  C.fills.forEach(f => { let i = 0; f.text.replace(/\{\{([^}]+)\}\}/g, () => { st.revFill[`${f.id}_${i++}`] = true; }); });
+  save(); renderFills(); bindEvents();
+};
+document.getElementById('hideAllFillBtn').onclick = () => { st.revFill = {}; save(); renderFills(); bindEvents(); };
+document.getElementById('expandShortBtn').onclick = () => { C.shorts.forEach(s => st.openShort[s.id] = true); save(); renderShorts(); bindEvents(); };
+document.getElementById('collapseShortBtn').onclick = () => { st.openShort = {}; save(); renderShorts(); bindEvents(); };
+document.getElementById('resetProgBtn').onclick = () => {
+  if (!confirm(`确定清空「${C.shortName}」全部打卡与作答记录吗？`)) return;
+  st.done = {}; st.mcqAns = {}; save(); renderAll();
+};
+document.getElementById('darkBtn').onclick = () => {
+  st.dark = !st.dark; document.body.classList.toggle('dark', st.dark); save();
+};
+
+load();
+renderStaticTop();
+renderAll();
+</script>
+</body>
+</html>
