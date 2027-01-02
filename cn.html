@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计算机网络与通信：0 基础速刷 75+ 全攻略</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --brand: #2563eb;
+  --brand-dark: #1e3a8a;
+  --brand-bg: #eff6ff;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --shadow: 0 4px 18px rgba(15,23,42,0.06);
+  --radius: 16px;
+}
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --brand-bg: rgba(99,102,241,0.2);
+  --green-bg: rgba(5,150,105,0.2);
+  --amber-bg: rgba(217,119,6,0.2);
+  --red-bg: rgba(220,38,38,0.22);
+  --shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.74; padding-bottom: 76px;
+}
+a { color: inherit; text-decoration: none; }
+
+.site-bar {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #fff; padding: 10px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.site-brand { font-weight: 800; font-size: 14.5px; }
+.site-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.site-link {
+  padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  background: rgba(255,255,255,0.12); color: #e2e8f0; border: 0; cursor: pointer;
+}
+.site-link.active { background: var(--brand); color: #fff; font-weight: 800; }
+
+.hud {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(15,23,42,0.06); padding: 10px 16px;
+}
+.hud-inner { max-width: 1000px; margin: 0 auto; }
+.hud-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 8px;
+}
+.prog-wrap { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 240px; }
+.prog-text { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+.prog-bar {
+  position: relative; flex: 1; max-width: 340px; height: 12px;
+  background: var(--surface-2); border-radius: 999px; border: 1px solid var(--border);
+}
+.prog-fill {
+  height: 100%; border-radius: 999px; width: 0%;
+  background: linear-gradient(90deg, #f59e0b, #10b981); transition: width .3s ease;
+}
+.line-75 { position: absolute; left: 75%; top: -3px; bottom: -3px; width: 2.5px; background: var(--red); }
+.tag-75 {
+  position: absolute; left: 75%; top: -18px; transform: translateX(-50%);
+  font-size: 10.5px; font-weight: 900; color: var(--red); white-space: nowrap;
+}
+.toc-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.toc-pill {
+  flex: 0 0 auto; padding: 5px 12px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+}
+.toc-pill:hover { border-color: var(--brand); color: var(--brand); }
+
+.container { max-width: 1000px; margin: 20px auto 0; padding: 0 16px; }
+.sec-anchor { scroll-margin-top: 112px; }
+
+.hero {
+  background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%);
+  color: #fff; border-radius: var(--radius); padding: 24px 26px;
+  box-shadow: var(--shadow); margin-bottom: 18px;
+}
+.hero h1 { font-size: 22px; line-height: 1.35; margin-bottom: 8px; }
+.hero p { font-size: 14px; opacity: 0.95; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.h-badge { background: rgba(255,255,255,0.18); padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+
+.sec-title { font-size: 19px; font-weight: 900; margin: 28px 0 12px; display: flex; align-items: center; gap: 8px; }
+.group-banner {
+  background: var(--brand-bg); border-left: 5px solid var(--brand);
+  border-radius: 12px; padding: 12px 16px; margin: 18px 0 12px;
+}
+.group-banner h3 { font-size: 15.5px; color: var(--brand); margin-bottom: 4px; }
+body.dark .group-banner h3 { color: #93c5fd; }
+.group-banner p { font-size: 13.5px; color: var(--text); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px 20px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.card.done-card { border-left: 5px solid var(--green); }
+.card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.card-head h3 { font-size: 16px; line-height: 1.42; flex: 1; }
+.head-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+.badge { font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.badge.hot { background: var(--red-bg); color: var(--red); border: 1px solid rgba(220,38,38,0.28); }
+.badge.brand { background: var(--brand-bg); color: var(--brand); }
+.badge.green { background: var(--green-bg); color: var(--green); }
+.badge.amber { background: var(--amber-bg); color: var(--amber); }
+
+.done-btn {
+  padding: 5px 12px; border-radius: 9px; border: 1.5px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.done-btn.checked { background: var(--green); border-color: var(--green); color: #fff; }
+
+.box-dev { background: var(--brand-bg); border-left: 4px solid var(--brand); padding: 11px 14px; border-radius: 10px; margin: 10px 0; font-size: 14.5px; }
+.box-dev strong { color: var(--brand); }
+body.dark .box-dev strong { color: #93c5fd; }
+.box-tip { background: var(--amber-bg); border-left: 4px solid var(--amber); padding: 10px 14px; border-radius: 10px; margin: 9px 0; font-size: 14px; }
+.box-tip strong { color: var(--amber); }
+.box-trap { background: var(--red-bg); border-left: 4px solid var(--red); padding: 10px 14px; border-radius: 10px; margin: 9px 0; font-size: 14px; }
+.box-trap strong { color: var(--red); }
+.box-ok { background: var(--green-bg); border-left: 4px solid var(--green); padding: 10px 14px; border-radius: 10px; margin: 9px 0; font-size: 14px; }
+
+.step-card { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 15px; margin: 10px 0; }
+.step-card p { margin-bottom: 6px; font-size: 14px; }
+.step-card p:last-child { margin-bottom: 0; }
+.step-h { font-size: 14.5px; font-weight: 900; color: var(--brand); margin-bottom: 7px; }
+body.dark .step-h { color: #93c5fd; }
+
+.code-box {
+  background: #0f172a; color: #e2e8f0; padding: 11px 13px; border-radius: 10px;
+  font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.62; overflow-x: auto; margin: 7px 0;
+}
+code, .mono {
+  font-family: ui-monospace, Consolas, monospace;
+  background: rgba(100,116,139,0.14); padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 13.5px;
+}
+ul.clean { padding-left: 20px; margin: 6px 0; }
+ul.clean li { margin-bottom: 5px; font-size: 14px; }
+
+.tbl-wrap { overflow-x: auto; margin: 10px 0; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); border: 1px solid var(--border); }
+table.tbl th, table.tbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+table.tbl th { background: var(--surface-2); font-weight: 800; }
+table.tbl tr.hl-row td { background: var(--green-bg); }
+
+.svg-box, .svg-wrap {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px; margin: 10px 0; overflow-x: auto; color: #1e293b;
+}
+.svg-box svg, .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+/* Toolbar */
+.toolbar {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.btn {
+  padding: 7px 13px; border-radius: 9px; border: 1.5px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.btn.active, .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.search-in {
+  flex: 1; min-width: 180px; max-width: 280px; padding: 7px 12px; border-radius: 9px;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 13.5px;
+}
+
+/* Fast-Memory MCQ Cards */
+.mcq-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 15px 17px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.mcq-card.ok-card { border-left: 5px solid var(--green); }
+.mcq-stem { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.mem-hook {
+  background: var(--amber-bg); border-left: 4px solid var(--amber);
+  border-radius: 8px; padding: 8px 12px; margin-bottom: 9px; font-size: 13.5px;
+}
+.mem-hook strong { color: var(--amber); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 7px; }
+.opt {
+  text-align: left; padding: 8px 11px; border-radius: 9px;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+.opt:hover { border-color: var(--brand); }
+.opt-k {
+  flex: 0 0 22px; height: 22px; border-radius: 50%; background: var(--surface);
+  border: 1px solid var(--border); font-weight: 800; font-size: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.opt.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); font-weight: 800; }
+.opt.correct .opt-k { background: var(--green); color: #fff; border-color: var(--green); }
+.opt.wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); font-weight: 700; }
+.opt.wrong .opt-k { background: var(--red); color: #fff; border-color: var(--red); }
+.mcq-exp { margin-top: 8px; font-size: 13px; padding: 7px 10px; border-radius: 8px; background: var(--surface-2); }
+
+/* Fill & Short */
+.fill-item {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 14px; border-radius: 12px; background: var(--surface);
+  border: 1px solid var(--border); margin-bottom: 10px;
+}
+.fill-item.done-card { border-left: 5px solid var(--green); }
+.fill-body { flex: 1; min-width: 240px; font-size: 14.5px; line-height: 2.0; }
+.fill-hook { font-size: 12.5px; color: var(--amber); font-weight: 700; line-height: 1.5; margin-top: 2px; }
+.blank-chip {
+  display: inline-block; min-width: 68px; text-align: center;
+  padding: 1px 10px; margin: 0 3px; border-radius: 999px;
+  border: 1.5px dashed var(--brand); background: var(--brand-bg); color: var(--brand);
+  font-weight: 800; font-size: 13.5px; cursor: pointer;
+}
+.blank-chip.rev { border-style: solid; background: var(--green); border-color: var(--green); color: #fff; }
+
+.kw-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0; }
+.kw {
+  padding: 3px 10px; border-radius: 8px; background: var(--red-bg); color: var(--red);
+  font-weight: 900; font-size: 13px; border: 1px solid rgba(220,38,38,0.25);
+}
+.ans-detail {
+  margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+  background: var(--surface-2); border-left: 4px solid var(--green); font-size: 14px;
+}
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+  border-radius: 9px; background: var(--brand); color: #fff; font-size: 13px; font-weight: 700; margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 18px; }
+  .hero h1 { font-size: 19px; }
+  .card { padding: 14px; }
+  .opts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="site-bar">
+  <div class="site-brand">🎯 三门课期末冲刺工作台</div>
+  <div class="site-links">
+    <a class="site-link" href="index.html">① 8 关导学</a>
+    <a class="site-link" href="quiz.html">② 全量刷题站</a>
+    <a class="site-link" href="demo.html">③ 演草纸</a>
+    <a class="site-link" href="se.html">④ 软工75+</a>
+    <a class="site-link active" href="cn.html">⑤ 计网速刷</a>
+    <a class="site-link " href="oo.html">⑥ 面向对象速刷</a>
+    <button class="site-link" id="darkBtn">🌙 护眼</button>
+  </div>
+</nav>
+
+<header class="hud">
+  <div class="hud-inner">
+    <div class="hud-top">
+      <div class="prog-wrap">
+        <span class="prog-text" id="progText">备考进度：0%（预估 0 分）</span>
+        <div class="prog-bar">
+          <div class="prog-fill" id="progFill"></div>
+          <div class="line-75"></div>
+          <span class="tag-75">75分目标线</span>
+        </div>
+      </div>
+      <button class="btn" id="resetProgBtn" style="padding:4px 10px;font-size:12px">重置本科打卡</button>
+    </div>
+    <nav class="toc-pills">
+      <a class="toc-pill" href="#sec-overview">🗺️ 全流程 & 75分路线</a>
+      <a class="toc-pill" href="#sec-themes">🔥 主题精讲 + 20分大题</a>
+      <a class="toc-pill" href="#sec-mcq">⚡ 选择题记忆点速刷 (30分)</a>
+      <a class="toc-pill" href="#sec-fill">✏️ 填空原题速扫 (20分)</a>
+      <a class="toc-pill" href="#sec-short">🃏 简答题口诀模板 (30分)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" id="heroMount"></section>
+  <h2 class="sec-title sec-anchor" id="sec-overview">🗺️ 一、整体全流程串讲 & 75+ 分速刷路线</h2>
+  <div id="overviewMount"></div>
+
+  <h2 class="sec-title sec-anchor" id="sec-themes">🔥 二、核心主题精讲 + 20 分综合大题手把手</h2>
+  <div id="themesMount"></div>
+
+  <h2 class="sec-title sec-anchor" id="sec-mcq">⚡ 三、全量作业单选题「条件反射记忆点」主题速刷（占 30 分！）</h2>
+  <div class="toolbar">
+    <div class="btn-row">
+      <button class="btn active" id="modeStudyBtn">⚡ 速背模式（亮答案+记忆点）</button>
+      <button class="btn" id="modeQuizBtn">🎯 闭卷自测（藏答案即点即判）</button>
+      <button class="btn" id="filterHotBtn">🔥 只刷作业重复高频题</button>
+    </div>
+    <input class="search-in" id="mcqSearch" type="search" placeholder="🔍 搜题干 / 关键词 / 记忆点...">
+  </div>
+  <div id="mcqMount"></div>
+
+  <h2 class="sec-title sec-anchor" id="sec-fill">✏️ 四、全量作业填空原题「口诀锚点 + 点击揭晓」（占 20 分）</h2>
+  <div class="toolbar">
+    <div class="btn-row">
+      <button class="btn primary" id="showAllFillBtn">👁️ 全部显示答案速览</button>
+      <button class="btn" id="hideAllFillBtn">🙈 全部隐藏自测</button>
+    </div>
+    <span style="font-size:13px;color:var(--muted)">每道都配了 1 句助记锚点，记关键词就行</span>
+  </div>
+  <div id="fillMount"></div>
+
+  <h2 class="sec-title sec-anchor" id="sec-short">🃏 五、全量作业简答题「分组口诀 + 红字得分卡」（占 30 分）</h2>
+  <div class="toolbar">
+    <div class="btn-row">
+      <button class="btn primary" id="expandShortBtn">📖 展开全部考场模板</button>
+      <button class="btn" id="collapseShortBtn">🙈 收起只看红字自测</button>
+    </div>
+    <span style="font-size:13px;color:var(--muted)">已按主题归类 + 标出作业重复考频</span>
+  </div>
+  <div id="shortMount"></div>
+</main>
+
+<script>
+window.BANK_CN = {
+  id: 'cn',
+  name: '计算机网络与通信',
+  shortName: '计算机网络',
+  color: '#2563eb',
+  hasMcq: true,
+  weights: { comp: 20, mcq: 30, fill: 20, short: 30 },
+  sectionOrder: ['comp', 'mcq', 'fill', 'short'],
+  sectionLabels: {
+    comp: '综合设计题 (20分 · 优先拿满)',
+    mcq: '单选题 (30分 · 全量去重74题)',
+    fill: '填空题 (20分 · 20道原题)',
+    short: '简答题 (30分 · 20道关键词卡)'
+  },
+  comp: [
+    {
+      id: 'cn_c1',
+      title: '1. CRC 检错计算（接收方收到序列判断有无出错）',
+      stem: '若接收方收到的二进制数字序列为 1010111001100111，CRC 生成多项式为 X⁴ + X² + X + 1，试说明数据传输过程中是否出错（要求写出计算过程）。',
+      tip: '看“收到序列 + 是否出错” → 不补0直接做模2除法（除数10111），余数为 0 即【没有出错】！',
+      keywords: ['除数 10111', '检错不补0', '模2异或(同0异1)', '余数 = 0000', '传输没有出错'],
+      answerHTML: `
+        <p><strong>① 生成多项式转除数：</strong>X⁴ + X² + X + 1 缺 X³ 项 → 除数 = <code>10111</code>（5位）。</p>
+        <p><strong>② 检错不补 0，直接做模 2 除法（同 0 异 1，不借位）：</strong></p>
+        <pre class="code-box">10101 11001100111 ÷ 10111
+  10101 XOR 10111 = 00010 → 划前导0剩 10，拉3位(110) → 10110
+  10110 XOR 10111 = 00001 → 划前导0剩 1，拉4位(0110) → 10110
+  10110 XOR 10111 = 00001 → 划前导0剩 1，拉4位(0111) → 10111
+  10111 XOR 10111 = 00000 → 余数 = 0！</pre>
+        <p><strong>③ 结论：</strong>余数为 <code>0</code>，说明<strong>数据传输过程中没有出错</strong>。（<a href="demo.html" style="color:#2563eb;font-weight:700">▶ 去演草纸看动画演示</a>）</p>
+      `
+    },
+    {
+      id: 'cn_c2',
+      title: '2. 卫星信道利用率（顺序接收管道协议，窗口=4）',
+      stem: '设卫星信道上数据传输速率为 1Mbps，数据帧长为 5625bit，卫星信道的传播时延为 270ms，采用顺序接收管道协议，其发送窗口尺寸为 4，帧的控制信息、确认帧长及帧处理时间均忽略不计。试求出此信道的利用率。（信道的利用率指信号传输时间与信号传输时间和信道时延之和的比值）',
+      tip: '看“1Mbps + 5625bit + 270ms + 窗口4” → 先算4帧总发送22.5ms，再除以(22.5+540)=562.5 → 刚好整除【4%】！',
+      keywords: ['单帧5.625ms', '4帧22.5ms', '往返2×270=540ms', '22.5/(22.5+540)', '利用率 = 4%'],
+      answerHTML: `
+        <p><strong>① 单帧发送时延：</strong><code>T_f = 5625 bit ÷ (1×10⁶ bps) = 0.005625 s = 5.625 ms</code>。</p>
+        <p><strong>② 一个窗口(W=4)总发送时间：</strong><code>4 × 5.625 ms = 22.5 ms</code>。</p>
+        <p><strong>③ 往返传播时延：</strong><code>2 × T_p = 2 × 270 ms = 540 ms</code>。</p>
+        <p><strong>④ 信道利用率：</strong><code>U = 22.5 ÷ (22.5 + 540) = 22.5 ÷ 562.5 = 225 ÷ 5625 = 1/25 = 0.04 = 4%</code>。</p>
+        <p style="font-size:12.5px;color:var(--muted)">（注：5625 是出题人专门凑出来整除得 4% 的数；若按严格流水线分母 T_f+2T_p=545.625 则约 4.12%，本题按题干括号明确公式写 4% 最契合标准答案！）</p>
+      `
+    },
+    {
+      id: 'cn_c3',
+      title: '3. CRC 编码计算（发送多项式补 0 求余拼接）',
+      stem: '设发送多项式为 X¹¹+X⁸+X⁷+X⁶+X⁴+X³+X²+1，CRC 生成多项式为 X⁴+X²+X+1，试求出该发送多项式的 CRC 编码（要求写出计算过程）。',
+      tip: '看“求CRC编码 + X⁴” → 数据100111011101末尾补4个0，模2除10111得余数1100 → 拼出【1001110111011100】！',
+      keywords: ['数据 100111011101', '尾部补4个0', '除数 10111', '余数 1100', 'CRC编码 1001110111011100'],
+      answerHTML: `
+        <p><strong>① 多项式转二进制：</strong>X¹¹~X⁰ 依次为 <code>100111011101</code>（12位）；除数 G(x)=X⁴+X²+X+1 → <code>10111</code>（最高次 r=4）。</p>
+        <p><strong>② 末尾补 4 个 0：</strong>被除数 = <code>1001110111010000</code>（16位）。</p>
+        <pre class="code-box">10011 XOR 10111 = 00100 → 剩 100，拉2位(10) → 10010
+10010 XOR 10111 = 00101 → 剩 101，拉2位(11) → 10111
+10111 XOR 10111 = 00000 → 全划掉，向下从第10位起取5位 → 10100
+10100 XOR 10111 = 00011 → 剩 11，拉最后2位(00) → 1100（不足5位停止）</pre>
+        <p><strong>③ 拼接结果：</strong>余数(校验码) = <code>1100</code>，最终 CRC 编码 = <strong><code>1001110111011100</code></strong>。（<a href="demo.html" style="color:#2563eb;font-weight:700">▶ 去演草纸看动画演示</a>）</p>
+      `
+    },
+    {
+      id: 'cn_c4',
+      title: '4. 地月点到点链路传照片求字节数',
+      stem: 'A 地到 B 地的距离大约为 3.8×10⁵ km，在它们之间架设一条 200Kbps 的点到点链路，信号传播速度为光速，将一幅照片从 A 地传回 B 地所需的时间为 501.3s。试求出这幅照片占用的字节数。',
+      tip: '看“3.8×10⁵km + 501.3s + 字节数” → 传播1.3s，发送整500s，乘200Kbps得10⁸bit，最后别忘÷8变字节【1.25×10⁷ B】！',
+      keywords: ['传播时延 ≈ 1.3s', '发送时延 = 500s', '总比特 = 10⁸ bit', '除以8变字节', '1.25×10⁷ 字节 (12.5MB)'],
+      answerHTML: `
+        <p><strong>① 算传播时延：</strong>光速 3×10⁵ km/s，<code>t_p = (3.8×10⁵) ÷ (3×10⁵) ≈ 1.267 s ≈ 1.3 s</code>。</p>
+        <p><strong>② 算发送时延：</strong><code>t_f = 总时间 - 传播时延 = 501.3 - 1.3 = 500 s</code>（刚好凑整！）。</p>
+        <p><strong>③ 算总比特数：</strong><code>L = 速率 × t_f = 200×10³ bps × 500 s = 10⁸ bit</code>。</p>
+        <p><strong>④ 换算成字节（÷8）：</strong><code>10⁸ ÷ 8 = 1.25 × 10⁷ 字节</code>（即 12,500,000 B，约 12.5 MB）。</p>
+      `
+    },
+    {
+      id: 'cn_c5',
+      title: '5. 奈奎斯特定理（无噪声信道最大波特率 & 比特率）',
+      stem: '设传输带宽为 4000Hz 无噪声信道的调制电平数为 16，试求出最大信号传输速率和最大数据传输速率。',
+      tip: '看“4000Hz + 16电平 + 无噪声” → 信号速率=2×4000=【8000 Baud】；数据速率再×log₂16(即×4)=【32000 bps】！',
+      keywords: ['信号速率 = 2H = 8000 Baud', 'log₂16 = 4', '数据速率 = 2H·log₂V', '32000 bps (32kbps)'],
+      answerHTML: `
+        <p><strong>① 最大信号传输速率（波特率）：</strong><code>B = 2H = 2 × 4000 = 8000 Baud（波特）</code>。</p>
+        <p><strong>② 算 log₂(16)：</strong>4 个 2 相乘得 16（2×2×2×2=16），所以 <code>log₂(16) = 4</code>。</p>
+        <p><strong>③ 最大数据传输速率（比特率）：</strong><code>C = 2H × log₂(V) = 8000 × 4 = 32000 bps（32 kbps）</code>。</p>
+      `
+    },
+    {
+      id: 'cn_c6',
+      title: '6. 停等协议求数据传输速率',
+      stem: '若发送 40 字节的数据帧，从开始发送到收到确认帧的时间为 120ms。设信道传播时延为 20ms，采用停等协议，帧的控制信息、确认帧长及帧处理时间均忽略不计。试求出数据传输速率。',
+      tip: '看“40字节 + 120ms + 传播20ms” → 40×8=320bit；发送时间=120-2×20=80ms=0.08s → 320÷0.08=【4000 bps】！',
+      keywords: ['40×8 = 320 bit', '往返 2×20 = 40ms', '发送时延 = 80ms = 0.08s', '320 ÷ 0.08 = 4000 bps'],
+      answerHTML: `
+        <p><strong>① 帧长转比特：</strong><code>L = 40 字节 × 8 = 320 bit</code>。</p>
+        <p><strong>② 算来回传播时延：</strong><code>2 × t_p = 2 × 20 ms = 40 ms</code>。</p>
+        <p><strong>③ 算发送时延：</strong><code>t_f = 120 ms - 40 ms = 80 ms = 0.08 s</code>。</p>
+        <p><strong>④ 求速率：</strong><code>R = 320 ÷ 0.08 = 32000 ÷ 8 = 4000 bps（4 kbps）</code>。</p>
+      `
+    },
+    {
+      id: 'cn_c7',
+      title: '7. CSMA/CD 局域网最小帧长反推传输速率',
+      stem: '设长度为 2km 的 CSMA/CD 局域网的最小帧长度为 2500 字节，信号传播速度为 200000 km/s。试求出该局域网的数据传输速率。',
+      tip: '看“2km + 最小帧2500字节 + 200000km/s” → 2500×8=20000bit，争用期2τ=2×10⁻⁵s → 速率=【1 Gbps】！',
+      keywords: ['最小帧 = 20000 bit', '单程 τ = 10⁻⁵ s', '争用期 2τ = 2×10⁻⁵ s', 'R = L_min / 2τ = 1 Gbps'],
+      answerHTML: `
+        <p><strong>① 最小帧长变比特：</strong><code>L_min = 2500 × 8 = 20000 bit</code>。</p>
+        <p><strong>② 单程传播时延：</strong><code>τ = 2 km ÷ 200000 km/s = 10⁻⁵ s（10 μs）</code>。</p>
+        <p><strong>③ 争用期（来回传播时延）：</strong><code>2τ = 2 × 10⁻⁵ s（20 μs）</code>。</p>
+        <p><strong>④ 由 L_min = R × 2τ 得速率：</strong><code>R = 20000 ÷ (2×10⁻⁵) = 10000 × 10⁵ = 10⁹ bps = 1 Gbps（1000 Mbps）</code>。</p>
+      `
+    }
+  ],
+  mcq: [
+    { id:'cn_m1', orig:'#1/#88', freq:2, stem:'计算机网络中可以共享的资源包括（  ）', options:['硬件、软件、数据、通信信道','主机、外设、软件、通信信道','硬件、程序、数据、通信信道','主机、程序、数据、通信信道'], answer:0, tip:'看“共享的资源” → 直接选【A. 硬件、软件、数据、通信信道】（三大资源+信道最全面）。', explain:'计算机网络共享硬、软、数三大资源及通信信道。' },
+    { id:'cn_m2', orig:'#2/#49/#89', freq:3, stem:'由于帧中继可以使用链路层来实现复用和转接，所以帧中继网中间节点中只有（  ）', options:['物理层和链路层','链路层和网络层','物理层和网络层','网络层和运输层'], answer:0, tip:'看“帧中继 + 中间节点/体系结构” → 拆字“帧”在链路层，下面托着物理层，直接选【A. 物理层和链路层】！', explain:'帧中继简化掉了网络层，只保留最底层的物理层和数据链路层。' },
+    { id:'cn_m3', orig:'#3/#54/#90', freq:3, stem:'提供传输层及其以上各层之间协议转换的网间连接器是（  ）', options:['转发器','网桥','路由器','网关'], answer:3, tip:'看“传输层及以上 + 协议转换” → 高层跨体系海关翻译官，直接选【D. 网关】！', explain:'转发器=物理层，网桥=链路层，路由器=网络层，网关=传输层及以上。' },
+    { id:'cn_m4', orig:'#4/#37/#91/#99', freq:4, stem:'Internet 采用的拓扑结构是（  ）', options:['星型结构','环型结构','树型结构','网状结构'], answer:3, tip:'看“Internet + 拓扑结构” → 全球互联四通八达，考了4次直接选【D. 网状结构】！', explain:'广域互联网没有单一中心，路由器互相交织成网状结构。' },
+    { id:'cn_m5', orig:'#5', freq:1, stem:'所谓“三网合一”中的“三网”是指（  ）', options:['局域网、城域网和广域网','电信网、广播电视网和计算机网','Internet、Intranet 和 Extranet','高速局域网、交换局域网和虚拟局域网'], answer:1, tip:'看“三网合一” → 打电话+看电视+上网三合一，直接选【B. 电信网、广播电视网和计算机网】！', explain:'三网融合指电信网、有线广播电视网和计算机互联网融合。' },
+    { id:'cn_m6', orig:'#6', freq:1, stem:'第二代计算机网络的主要特点是（  ）', options:['计算机-计算机网络','以单机为中心的联机系统','国际网络体系结构标准化','各计算机制造厂商网络结构标准化'], answer:0, tip:'看“第二代网络” → 一代单机带终端，二代多台电脑互联，直接选【A. 计算机-计算机网络】！', explain:'第一代面向终端(单机中心)，第二代以ARPANET为代表的计算机-计算机网络，第三代开放标准化。' },
+    { id:'cn_m7', orig:'#7/#12', freq:2, stem:'计算机网络是计算机技术和通信技术相结合的产物，这种结合开始于（  ）', options:['20世纪50年代','20世纪60年代初期','20世纪60年代中期','20世纪70年代'], answer:0, tip:'看“结合开始于” → 最早起步选最老的年份【A. 20世纪50年代】！', explain:'20世纪50年代美国SAGE系统标志着计算机技术与通信技术开始结合。' },
+    { id:'cn_m8', orig:'#8', freq:1, stem:'报文交换技术说法不正确的是（  ）', options:['报文交换采用的传送方式是“存储—转发”方式','报文交换方式中数据传输的数据块长度不限且可变','报文交换可以把一个报文发送到多个目的地','报文交换方式适用于语音连接或交互式终端到计算机的连接'], answer:3, tip:'看“报文交换 + 不正确” → 整包存储转发太慢了，根本没法打电话，直接选【D. 适用于语音/交互】！', explain:'报文交换整块存储转发时延很大，不适合实时语音或交互式通信。' },
+    { id:'cn_m9', orig:'#9', freq:1, stem:'计算机网络的交换方式不包括（  ）', options:['电路交换','无线交换','分组交换','报文交换'], answer:1, tip:'看“交换方式 + 不包括” → 三大经典交换是电路/报文/分组，排除怪词直接选【B. 无线交换】！', explain:'三大基本数据交换方式是电路交换、报文交换和分组交换。' },
+    { id:'cn_m10', orig:'#10', freq:1, stem:'下列有关数据交换技术的说法中不正确的是（  ）', options:['电路交换方式具有数据传输迅速、数据较易丢失的特点','报文交换网络可以把一个报文发到多个目的地','报文交换网络可以进行速度和代码的转换','分组交换的方式分为虚电路交换和数据报交换'], answer:0, tip:'看“数据交换 + 不正确” → 电路交换独占专线，数据绝不易丢失！直接选【A】！', explain:'电路交换建立专用物理通路，数据按序到达，不易丢失。' },
+    { id:'cn_m11', orig:'#11/#38', freq:2, stem:'下列属于广域网拓扑结构的是（  ）', options:['树形结构','集中式结构','总线形结构','环形结构'], answer:1, tip:'看“属于广域网拓扑” → 总线/环形/树形全是局域网常客，排除法直接选【B. 集中式结构】！', explain:'总线、环形、树形主要用于局域网，广域网常采用集中式/分散式/网状结构。' },
+    { id:'cn_m12', orig:'#13/#40', freq:2, stem:'在星型局域网结构中，连接文件服务器与工作站的设备是（  ）', options:['调制解调器','交换器','路由器','集线器'], answer:3, tip:'看“星型局域网 + 文件服务器与工作站” → 经典老题库固定考【D. 集线器】！', explain:'传统星型局域网中心连接设备为集线器（Hub）。' },
+    { id:'cn_m13', orig:'#14/#23/#29', freq:3, stem:'通信系统必须具备的三个基本要素是（  ）', options:['终端、电缆、计算机','信号发生器、通信线路、信号接收设备','信源、通信媒体、信宿','终端、通信设施、接收设备'], answer:2, tip:'看“通信系统 + 三个基本要素” → 发件人+路+收件人，考了3次直接选【C. 信源、通信媒体、信宿】！', explain:'数据通信三要素：信源（发送方）、通信媒体（传输介质）、信宿（接收方）。' },
+    { id:'cn_m14', orig:'#15', freq:1, stem:'在 OSI 七层协议参考模型中，可以完成加密功能的是（  ）', options:['物理层','传输层','会话层','表示层'], answer:3, tip:'看“OSI + 加密功能” → 加密就是改数据表现形式，直接选【D. 表示层】！', explain:'表示层负责数据格式转换、加密解密和压缩解压。' },
+    { id:'cn_m15', orig:'#16', freq:1, stem:'数据链路层添加报头到数据包中，形成（  ），再传递到物理层，在物理层传输比特流', options:['帧','信元','数据包','段'], answer:0, tip:'看“数据链路层 + 形成” → 物理比特、链路帧、网络分组、传输段，直接选【A. 帧】！', explain:'数据链路层的协议数据单元（PDU）是帧（Frame）。' },
+    { id:'cn_m16', orig:'#17', freq:1, stem:'数据信道的每一端既可以是发送端也可以是接收端，但是在同一时刻信息只能向一个方向传输的通信方式为（  ）', options:['单工通信','半双工','全双工','模拟'], answer:1, tip:'看“双向 + 同一时刻只能一个方向” → 独木桥/对讲机模式，直接选【B. 半双工】！', explain:'单工只能单向；半双工双向交替；全双工双向同时。' },
+    { id:'cn_m17', orig:'#18', freq:1, stem:'TCP 和 UDP 协议的相似之处是（  ）', options:['面向连接的协议','面向非连接的协议','传输层协议','以上均不对'], answer:2, tip:'看“TCP和UDP + 相似” → 一个有连接一个无连接，唯一共同点是都在【C. 传输层协议】！', explain:'TCP面向连接，UDP无连接，两者同属于传输层协议。' },
+    { id:'cn_m18', orig:'#19/#26/#32/#96', freq:4, stem:'以下属于物理层的设备是 / 在中继系统中，中继器处于（  ）', options:['中继器 / 物理层','以太网交换机 / 数据链路层','桥 / 网络层','网关 / 高层'], answer:0, tip:'看“中继器 / 物理层设备” → 考了4次送分题！中继=中途接力电信号，直接选【A. 中继器(物理层)】！', explain:'中继器（转发器）工作在物理层，负责信号再生放大。' },
+    { id:'cn_m19', orig:'#20/#61', freq:2, stem:'路由选择协议 / 完成路径选择功能位于 OSI 模型的（  ）', options:['物理层','数据链路层','网络层','应用层/运输层'], answer:2, tip:'看“路由选择 / 路径选择” → 选路永远归路由器管，直接选【C. 网络层】！', explain:'网络层的核心功能就是寻址与路由（路径）选择。' },
+    { id:'cn_m20', orig:'#21', freq:1, stem:'在局域网中，MAC 指的是（  ）', options:['逻辑链路控制子层','介质访问控制子层','物理层','数据链路层'], answer:1, tip:'看“MAC” → 盯首字母 M = Media(介质)，直接选【B. 介质访问控制子层】！', explain:'数据链路层分为 LLC（逻辑链路控制）和 MAC（介质访问控制）两个子层。' },
+    { id:'cn_m21', orig:'#22/#39/#41', freq:3, stem:'世界上很多国家都相继组建了自己国家的公用数据网，现有的公用数据网大多采用（  ）', options:['分组交换方式','报文交换方式','电路交换方式','空分交换方式'], answer:0, tip:'看“公用数据网 + 大多采用” → 考了3次！拆包跑得快，直接选【A. 分组交换方式】！', explain:'公用数据网（如 X.25、互联网）普遍采用高效灵活的分组交换。' },
+    { id:'cn_m22', orig:'#24/#30', freq:2, stem:'计算机网络通信系统是（  ）', options:['电信号传输系统','文字通信系统','信号通信系统','数据通信系统'], answer:3, tip:'看“计算机网络通信系统是” → 电脑传的是0/1数据，直接选【D. 数据通信系统】！', explain:'计算机网络本质上是数据通信系统。' },
+    { id:'cn_m23', orig:'#25/#31/#71', freq:3, stem:'在 TCP/IP 协议簇的层次中，解决计算机（到计算机）之间通信问题是在（  ）', options:['网络接口层','网际层','传输层','应用层'], answer:1, tip:'看“计算机之间通信” → 考了3次！找机器靠 IP 地址在【B. 网际层】（找进程才选传输层）！', explain:'网际层(IP)负责主机到主机的通信寻址，传输层(TCP/UDP)负责进程到进程的端到端通信。' },
+    { id:'cn_m24', orig:'#27/#59', freq:2, stem:'网络协议主要要素为（  ）', options:['数据格式、编码、信号电平','数据格式、控制信息、速度匹配','语法、语义、时序（同步）','编码、控制信息、同步'], answer:2, tip:'看“网络协议 + 主要要素” → 背死三个双字词【C. 语法、语义、时序/同步】！', explain:'协议三要素：语法（结构格式）、语义（含义控制）、时序/同步（顺序速率）。' },
+    { id:'cn_m25', orig:'#28', freq:1, stem:'采用专用线路通信时，可以省去的通信阶段是（  ）', options:['建立通信线路','建立数据传输链路','传送通信控制信号和数据','双方确认通信结束'], answer:0, tip:'看“专用线路 + 省去” → 专线早就接好了不用现拨号，直接选【A. 建立通信线路】！', explain:'专线物理连接始终连通，省去了建立物理通信线路阶段。' },
+    { id:'cn_m26', orig:'#33', freq:1, stem:'就交换技术而言，局域网中的以太网采用的是（  ）', options:['分组交换技术','电路交换技术','报文交换技术','分组交换与电路交换结合技术'], answer:0, tip:'看“以太网 + 交换技术” → 帧本质是小包分组，直接选【A. 分组交换技术】！', explain:'以太网以帧为单位传输，属于分组交换范畴。' },
+    { id:'cn_m27', orig:'#34', freq:1, stem:'双绞线分（  ）两种', options:['基带和窄带','粗和细','屏蔽和非屏蔽','基带和宽带'], answer:2, tip:'看“双绞线分两种” → STP 和 UTP（套没套锡纸屏蔽层），直接选【C. 屏蔽和非屏蔽】！（粗细是同轴电缆）', explain:'双绞线分为屏蔽双绞线（STP）和非屏蔽双绞线（UTP）。' },
+    { id:'cn_m28', orig:'#35', freq:1, stem:'在 Internet 的基本服务功能中，远程登录所使用的命令是（  ）', options:['ftp','telnet','mail','open'], answer:1, tip:'看“远程登录” → 盯 T = Tele(远程)，直接选【B. telnet】！', explain:'Telnet 协议用于远程登录，FTP 用于文件传输。' },
+    { id:'cn_m29', orig:'#36', freq:1, stem:'TCP/IP 协议规定为（  ）', options:['4层','5层','6层','7层'], answer:0, tip:'看“TCP/IP + 几层” → OSI 是 7 层，TCP/IP 精简成【A. 4层】！', explain:'TCP/IP 4层：主机-网络层、互连层、传输层、应用层。' },
+    { id:'cn_m30', orig:'#42', freq:1, stem:'智能大厦及计算机网络的信息基础设施是（  ）', options:['集散系统','电子大学网络','结构化综合布线系统','计算机集成制造系统'], answer:2, tip:'看“智能大厦 + 基础设施” → 盖楼先布网线管道，直接选【C. 结构化综合布线系统】！', explain:'结构化综合布线系统（SCS）是智能大厦的神经与信息基础设施。' },
+    { id:'cn_m31', orig:'#43', freq:1, stem:'下列关于拓扑结构的正确描述是（  ）', options:['星型拓扑各节点分布处理能力较强','总线拓扑不能保证信息的及时传送且不具有实时功能','树型拓扑不能扩展','网状拓扑结构复杂成本较低'], answer:1, tip:'看“拓扑结构 + 正确” → 总线大家抢一根线容易撞车延迟，直接选【B】！', explain:'总线共享信道采用争用机制（CSMA/CD），无法保证实时性；树型易扩展、网状成本高。' },
+    { id:'cn_m32', orig:'#44', freq:1, stem:'局域网具有的几种典型的拓扑结构中，一般不含（  ）', options:['星型','环型','总线型','全连接网型'], answer:3, tip:'看“局域网拓扑 + 一般不含” → 局域网机器两两拉线成本爆炸，直接选【D. 全连接网型】！', explain:'局域网典型拓扑是星型、环型、总线型（及树型），一般不含全连接网型。' },
+    { id:'cn_m33', orig:'#45', freq:1, stem:'智能大厦系统的典型技术组成包括结构化布线系统和 3A 系统。3A 系统是指楼宇自动化系统、通信自动化系统和（  ）', options:['办公自动化系统','消防自动化系统','信息管理自动化系统','安保自动化系统'], answer:0, tip:'看“3A系统” → BA楼宇 + CA通信 + OA办公，直接选【A. 办公自动化系统】！', explain:'3A 指 BA(楼宇自动化)、CA(通信自动化)、OA(办公自动化)。' },
+    { id:'cn_m34', orig:'#46/#81', freq:2, stem:'TCP 采用的数据传输单位是（  ）', options:['字节','比特','分组','报文'], answer:3, tip:'看“TCP + 数据传输单位” → TCP 封装传输的是报文段（选项简称报文），选【D. 报文】！（注：编号按字节流）', explain:'TCP 虽面向字节流编号，但实际封装传输的协议数据单元是 TCP 报文段（本题选项对应 D.报文）。' },
+    { id:'cn_m35', orig:'#47', freq:1, stem:'在 CRC 编码中，与 101101 对应的多项式为（  ）', options:['x⁵+x⁴+x³+1','x⁶+x⁵+x⁴+1','x⁵+x³+x²+x','x⁵+x³+x²+1'], answer:3, tip:'看“101101” → 共6位最高x⁵，尾位1是常数+1，倒数第2位0无x，秒选【D. x⁵+x³+x²+1】！', explain:'1·x⁵ + 0·x⁴ + 1·x³ + 1·x² + 0·x¹ + 1·x⁰ = x⁵+x³+x²+1。' },
+    { id:'cn_m36', orig:'#48', freq:1, stem:'ATM 信元头中的虚路径与虚通道标识字段用于（  ）', options:['标识信元号','流量控制','拆除虚电路','路由选择'], answer:3, tip:'看“ATM + 虚路径/虚通道标识” → 路径/通道就是用来指路的，直接选【D. 路由选择】！', explain:'VPI（虚路径标识）和 VCI（虚通道标识）共同决定 ATM 交换机的路由转发。' },
+    { id:'cn_m37', orig:'#50', freq:1, stem:'ATM 采用的线路复用方式为（  ）', options:['频分多路复用','同步时分多路复用','异步时分多路复用','独占信道'], answer:2, tip:'看“ATM + 复用方式” → 盯首字母 A = Asynchronous(异步)，直接选【C. 异步时分多路复用】！', explain:'ATM 采用异步时分多路复用（统计时分复用），按需分配时隙。' },
+    { id:'cn_m38', orig:'#51/#52/#94', freq:3, stem:'在网络层提供协议转换，在不同网络之间存储和转发分组的网络设备是（  ）', options:['转发器/集线器','网桥','路由器','网关'], answer:2, tip:'看“网络层 + 存储转发分组” → 考了3次！网络层老大直接选【C. 路由器】！', explain:'路由器工作在网络层，根据路由表在不同网络间存储转发分组。' },
+    { id:'cn_m39', orig:'#53', freq:1, stem:'下列路由算法中最简单的是（  ）', options:['泛射路由选择算法','链路状态路由算法','最短路由选择算法','基于流量路由算法'], answer:0, tip:'看“路由算法 + 最简单” → 收到包往所有口无脑广播最省脑子，直接选【A. 泛射（扩散）路由选择算法】！', explain:'泛射（扩散）路由不需要任何路由计算，直接向除入端口外的所有端口广播，最为简单。' },
+    { id:'cn_m40', orig:'#55', freq:1, stem:'因特网互连层的功能不包含（  ）', options:['寻址','数据包的分割和组装','路由选择','数据交换'], answer:3, tip:'看“互连层功能 + 不包含” → 寻址/分片重组/选路都是IP干的，排除选【D. 数据交换】！', explain:'互连层负责 IP 寻址、路由选择和数据报分片重组，数据交换属于底层通信网机制。' },
+    { id:'cn_m41', orig:'#56', freq:1, stem:'在采用 CSMA/CD 控制方式的网络中（  ）', options:['不存在集中控制结点','存在一个集中控制结点','存在多个集中控制结点','可存在或不存在集中控制结点'], answer:0, tip:'看“CSMA/CD” → 大家自己先听再抢发（人人平等无老大），直接选【A. 不存在集中控制结点】！', explain:'CSMA/CD 是分布式随机争用控制协议，没有中心控制结点。' },
+    { id:'cn_m42', orig:'#157/#97', freq:2, stem:'下列协议中，属于 TCP/IP 参考模型应用层的是（  ）', options:['DNS','UDP/ICMP','TCP/ARP','ARP/RARP'], answer:0, tip:'看“属于应用层” → 考了2次！DNS 盯 N(域名解析) 在应用层，秒选【A. DNS】！', explain:'DNS 是应用层协议；TCP/UDP 在传输层，ICMP/ARP/RARP 在互连/网络层。' },
+    { id:'cn_m43', orig:'#58', freq:1, stem:'因特网的互连层协议中不包括（  ）', options:['ICMP','SNMP','IP','RARP'], answer:1, tip:'看“互连层 + 不包括” → SNMP 盯 M(Management 简单网络管理) 在应用层！秒选【B. SNMP】！', explain:'IP、ICMP、ARP、RARP 属于互连层，SNMP 属于应用层。' },
+    { id:'cn_m44', orig:'#60', freq:1, stem:'划分虚拟局域网（VLAN）的方法中不包括（  ）', options:['按 IP 地址划分','按交换端口号划分','按 MAC 地址划分','按第 3 层协议划分'], answer:0, tip:'看“VLAN划分 + 不包括” → 教材三大法：端口、MAC、第3层协议，排除孤立的【A. 按 IP 地址划分】！', explain:'经典教材规定 VLAN 划分主要按交换机端口、MAC 地址、第3层协议（或IP子网），不含单纯IP地址。' },
+    { id:'cn_m45', orig:'#62/#100', freq:2, stem:'以信息的保密性作为攻击目标，非授权用户获得系统资源访问的网络攻击形式称为（  ）', options:['中断','截获','修改','伪造'], answer:1, tip:'看“保密性 + 攻击目标” → 考了2次！偷看秘密 = 【B. 截获】！', explain:'截获破坏保密性，中断破坏可用性，修改破坏完整性，伪造破坏真实性。' },
+    { id:'cn_m46', orig:'#63/#58(重)', freq:2, stem:'虚拟专用网 VPN 采用的类似于点对点连接技术的基本安全技术是（  ）', options:['加密技术','身份认证技术','隧道技术','密钥管理技术'], answer:2, tip:'看“VPN + 基本安全技术” → 考了2次！在公网里挖条私有地道，秒选【C. 隧道技术】！', explain:'VPN 的核心基本技术是在公用网络上建立逻辑专用通道的隧道技术。' },
+    { id:'cn_m47', orig:'#64/#65', freq:2, stem:'在 OSI 七层模型中，工作在第三层以上、用于高层协议转换的网间连接器是（  ）', options:['集线器 / 路由器','网关','网桥','中继器'], answer:1, tip:'看“第三层以上 / 高层协议转换” → 跨体系海关翻译官，秒选【B. 网关】！', explain:'网关工作在传输层及更高层，专门负责异构网络高层协议转换。' },
+    { id:'cn_m48', orig:'#66', freq:1, stem:'桥接器互连反映了数据链路层一级的转换，下列功能属于桥接器的是（  ）', options:['根据实际情况可以变更帧的格式','可以对不同格式的帧进行重组','根据实际情况可以变更帧的内容','只能对相同格式的帧进行重组'], answer:1, tip:'看“桥接器功能” → 不能改内容，不是只能同格式，而是【B. 可以对不同格式的帧进行重组】！', explain:'网桥可互连不同 MAC 标准的局域网，对不同格式的帧进行拆封与重组，但绝不更改帧有效内容。' },
+    { id:'cn_m49', orig:'#67/#70', freq:2, stem:'用于 WWW 传输控制 / 浏览器和 WWW 服务器之间传输网页使用的协议是（  ）', options:['URL / IP','SMTP / FTP','HTTP','HTML / Telnet'], answer:2, tip:'看“WWW + 传输网页” → 盯 H = Hypertext 超文本传输协议，秒选【C. HTTP】！', explain:'HTTP（超文本传输协议）用于浏览器与 Web 服务器间传输网页。' },
+    { id:'cn_m50', orig:'#68', freq:1, stem:'域名服务器上存放有 Internet 主机的（  ）', options:['域名','IP 地址','域名和 IP 地址','E-mail 地址'], answer:2, tip:'看“域名服务器存放” → 翻译字典两边都得存，直接选【C. 域名和 IP 地址】！', explain:'DNS 服务器保存域名与 IP 地址的对应映射表。' },
+    { id:'cn_m51', orig:'#69', freq:1, stem:'在 IP 地址方案中，159.226.181.1 是一个（  ）', options:['A 类地址','B 类地址','C 类地址','D 类地址'], answer:1, tip:'看首段“159” → A类1~126，B类128~191，C类192~223 → 159 落在 B 类，秒选【B. B 类地址】！', explain:'首字节 128~191 属于 B 类 IP 地址。' },
+    { id:'cn_m52', orig:'#72', freq:1, stem:'IPv6 把 IP 地址长度增加到了（  ）（注：原作业漏印选项）', options:['32 位','64 位','128 位','256 位'], answer:2, tip:'看“IPv6 + 长度” → IPv4 是 32 位，IPv6 翻了 4 倍变【C. 128 位】！', explain:'IPv4 地址长 32 位，IPv6 扩展到 128 位彻底解决地址枯竭。' },
+    { id:'cn_m53', orig:'#73', freq:1, stem:'下列加密方法中，不能用于数字签名的是（  ）', options:['DES','RSA','DSS','Hash'], answer:0, tip:'看“不能用于数字签名” → DES 是对称加密（双方钥匙相同无法防抵赖），秒选【A. DES】！', explain:'数字签名依赖非对称密钥（如 RSA、DSS）及摘要（Hash），对称加密 DES 不能用于数字签名。' },
+    { id:'cn_m54', orig:'#74', freq:1, stem:'避免拒绝授权访问或拒绝服务的网络安全术语是（  ）', options:['保密性','可用性','完整性','访问控制'], answer:1, tip:'看“避免拒绝服务” → 拒绝服务让你“用不了”，反过来保护它就是【B. 可用性】！', explain:'可用性保证合法用户在需要时能正常访问服务，不被拒绝服务。' },
+    { id:'cn_m55', orig:'#75', freq:1, stem:'ATM 传输模式的异步特征是指（  ）', options:['信元不需周期性地出现在信道上','信元的格式与业务类型无关','网络采用了面向连接的信元交换','允许根据需求进行带宽预约'], answer:0, tip:'看“ATM + 异步特征” → “同步”是固定节拍周期出现，“异步”就是【A. 不需周期性出现】！', explain:'异步时分复用按实际业务到达分配时隙，同一用户的信元不需要周期性出现。' },
+    { id:'cn_m56', orig:'#76', freq:1, stem:'被称为计算机网络技术发展里程碑的计算机网络系统是（  ）', options:['ATM 网','DEC 网','ARPA 网','SNA 网'], answer:2, tip:'看“发展里程碑” → 互联网的老祖宗，直接选【C. ARPA 网】！', explain:'美国国防部 ARPANET 是现代计算机网络和 Internet 的起源里程碑。' },
+    { id:'cn_m57', orig:'#77', freq:1, stem:'用于实现网络物理层互连的设备是（  ）', options:['网桥','转发器','路由器','网关'], answer:1, tip:'看“物理层互连” → 转发器就是中继器的别名，直接选【B. 转发器】！', explain:'转发器（Repeater，又称中继器）工作在物理层。' },
+    { id:'cn_m58', orig:'#78', freq:1, stem:'下列各组设备中属于网间连接器的是（  ）', options:['转发器、网桥、路由器、网关','转发器、网桥、路由器、交换机','网桥、路由器、网关、交换机','转发器、路由器、网关、交换机'], answer:0, tip:'看“网间连接器” → 就是第1关的经典四件套【A. 转发器、网桥、路由器、网关】！', explain:'四大经典网间互连设备：物理层转发器、链路层网桥、网络层路由器、高层网关。' },
+    { id:'cn_m59', orig:'#79', freq:1, stem:'访问 WWW 服务所使用的客户端应用程序是（  ）', options:['浏览器','搜索引擎','URL','Outlook'], answer:0, tip:'看“访问WWW + 客户端” → 上网看网页打开啥？秒选【A. 浏览器】！', explain:'浏览器（Browser）是访问万维网的客户端软件。' },
+    { id:'cn_m60', orig:'#80', freq:1, stem:'OSI 参考模型中提供应用进程之间端—端连接服务的是（  ）', options:['物理层','网络层','传输层','应用层'], answer:2, tip:'看“应用进程之间 + 端—端” → 找机器用网络层，找软件进程端到端必选【C. 传输层】！', explain:'传输层提供端到端（应用进程之间）的通信服务。' },
+    { id:'cn_m61', orig:'#82', freq:1, stem:'下列协议中，可用于接收电子邮件的协议是（  ）', options:['SNMP','ICMP','SMTP','IMAP'], answer:3, tip:'看“接收电子邮件” → SMTP 盯 S(Send)发邮件，收邮件用 POP3 或【D. IMAP】！', explain:'SMTP 用于发送邮件，POP3 和 IMAP 用于接收邮件。' },
+    { id:'cn_m62', orig:'#83', freq:1, stem:'IP 数据报经分段后进行传输，在到达目的主机之前，分段后的 IP 数据报（  ）', options:['可能再次分段，但不进行重组','不可能再次分段和重组','不可能再次分段，但可能进行重组','可能再次分段和重组'], answer:0, tip:'看“IP分段 + 到达目的主机前” → 中途遇到更窄的路还能再切小，但绝不在半路拼装！选【A】！', explain:'IP 分片在传输途中如遇更小 MTU 可能继续分片，但只在最终目的主机才重组。' },
+    { id:'cn_m63', orig:'#84', freq:1, stem:'在 Internet 中，路由器的路由表通常包含（  ）', options:['目的网络和到达该网络的完整路径','所有目的主机和到达该主机的完整路径','目的网络和到达该网络的下一个路由器的 IP 地址','互联网中所有路由器的地址'], answer:2, tip:'看“路由表通常包含” → 只指“下一跳”绝不背全程地图！秒选【C. 目的网络 + 下一个路由器的 IP】！', explain:'路由表采用下一跳机制，只记录目的网络及下一跳路由器地址，大大压缩表项。' },
+    { id:'cn_m64', orig:'#85', freq:1, stem:'DNS 协议主要用于实现（  ）', options:['域名到 IP 地址的映射','IP 地址到域名的映射','域名到物理地址的映射','物理地址到域名的映射'], answer:0, tip:'看“DNS协议” → 输入网址(域名)查出 IP，选【A. 域名到 IP 地址的映射】！', explain:'DNS 将人类好记的域名解析为机器识别的 IP 地址。' },
+    { id:'cn_m65', orig:'#86', freq:1, stem:'下列哪种技术不是实现防火墙的主流技术（  ）', options:['包过滤技术','应用级网关技术','代理服务器技术','NAT 技术'], answer:3, tip:'看“不是防火墙主流技术” → NAT 是网络地址转换（省IP用的），不是防火墙主流！选【D. NAT技术】！', explain:'防火墙主流技术为包过滤、应用级网关、代理服务和状态检测等；NAT 主要用于地址转换。' },
+    { id:'cn_m66', orig:'#87', freq:1, stem:'在下列网络威胁中，哪个不属于信息泄露（  ）', options:['数据窃听','流量分析','拒绝服务攻击','偷窃用户账号'], answer:2, tip:'看“不属于信息泄露” → 窃听/分析/偷账号都在偷信息，只有【C. 拒绝服务攻击】是搞瘫痪不偷信息！', explain:'拒绝服务攻击（DoS）破坏可用性，不属于信息泄露。' },
+    { id:'cn_m67', orig:'#92', freq:1, stem:'下列关于网络互连设备的正确描述是（  ）', options:['中继器和网桥都具备纠错功能','路由器和网关都具备协议转换功能','网桥不具备路由选择功能','网关是数据链路层的互连设备'], answer:1, tip:'看“互连设备 + 正确” → 路由器管网络层转换，网关管高层转换，秒选【B. 路由器和网关都具备协议转换功能】！', explain:'路由器和网关均具备协议转换能力；中继器不纠错，网关在高层而非链路层。' },
+    { id:'cn_m68', orig:'#93', freq:1, stem:'下列能够实现即插即用的设备是（  ）', options:['网桥','路由器','网关','无线 AP'], answer:0, tip:'看“即插即用” → 透明网桥插上网线自动学习 MAC 表不用配，秒选【A. 网桥】！', explain:'透明网桥通过自学习算法自动建立 MAC 过滤转发表，实现即插即用。' },
+    { id:'cn_m69', orig:'#95', freq:1, stem:'下列关于光纤传输介质的叙述中错误的是（  ）', options:['光纤具有不受电磁干扰的特征','光纤普遍应用于点到点的链路','一条光纤线路只能传输一个载波','对光载波的调制属于移幅键控法'], answer:2, tip:'看“光纤 + 错误” → 光波分复用(WDM)让一根光纤同时跑多种颜色的光载波！秒选【C. 只能传一个载波】！', explain:'采用波分多路复用（WDM）技术，一根光纤可同时传输多个不同波长的光载波。' },
+    { id:'cn_m70', orig:'#98', freq:1, stem:'IP 协议向传输层提供的是（  ）', options:['无连接不可靠的服务','面向连接不可靠的服务','无连接的可靠的服务','面向连接的可靠的服务'], answer:0, tip:'看“IP协议提供” → IP 尽力而为、不管丢包也不建连接，秒选【A. 无连接不可靠的服务】！', explain:'IP 协议是无连接、尽最大努力交付（不可靠）的，可靠性交给上层 TCP。' },
+    { id:'cn_m71', orig:'#100(末)', freq:1, stem:'TCP/IP 参考模型的 4 个层次从低到高的顺序是（  ）', options:['应用层、传输层、互连层、主机—网络层','互连层、主机—网络层、传输层、应用层','应用层、主机—网络层、传输层、互连层','主机—网络层、互连层、传输层、应用层'], answer:3, tip:'看“4层从低到高” → 先接网线(主机-网络) → 选路(互连) → 传进程(传输) → 给人用(应用)，秒选【D】！', explain:'TCP/IP 自底向上依次为主机—网络层、互连层、传输层、应用层。' }
+  ],
+  fill: [
+    { id:'cn_f1', text:'1. TCP/IP 协议包含了 100 多个协议，其中 {{TCP}} 和 {{IP}} 是其中两个最重要的协议，因此通常用 TCP/IP 来代表整个通信协议的集合。', tip:'看“TCP/IP 两个最重要” → 直接拆名字写【TCP】和【IP】！' },
+    { id:'cn_f2', text:'2. 帧中继网通常用于 {{局域网互联}} 、 {{图像传送}} 和虚拟专用网等方面。', tip:'看“帧中继应用 + 虚拟专用网” → 对照复习 PPT 3.2：局域网互联、图像传送！' },
+    { id:'cn_f3', text:'3. 网关又称为 {{协议转换器}} （或网间连接器），它工作在 {{传输层}} 或更高层。', tip:'看“网关又称 + 工作在” → 专管高层翻译 =【协议转换器】、【传输层】！' },
+    { id:'cn_f4', text:'4. 网络掩码为 32 位二进制数值，对于 IP 地址中的网络号码部分在网络掩码中用 {{1}} 表示，对于主机号码部分用 {{0}} 表示。', tip:'看“网络掩码 + 网络号/主机号” → 罩住网络全用【1】，留给主机全用【0】！' },
+    { id:'cn_f5', text:'5. 计算机病毒一般由 {{引导模块（或传染模块）}} 、 {{触发模块（或表现模块）}} 和破坏模块组成。', tip:'看“病毒组成 + 破坏模块” → 先传染(引导)、再触发、最后破坏！' },
+    { id:'cn_f6', text:'6. 有两种数据通信方式， {{串行通信}} 是指数据流一位一位地传送； {{并行通信}} 一次同时传送一个字节（8位）。', tip:'看“一位一位 vs 同时8位” → 串糖葫芦=【串行通信】，并排齐步走=【并行通信】！' },
+    { id:'cn_f7', text:'7. 以太网最初是采用 {{总线型}} 的拓扑结构，或是基于集线器的 {{星型}} 拓扑结构。', tip:'看“以太网最初 + 集线器” → 一根线挂机=【总线型】，中心集线器=【星型】！' },
+    { id:'cn_f8', text:'8. 光纤的分类方法可以分为 4 种，即按传播模式分类、 {{按折射率分布分类}} 、 {{按制造材料分类}} 和按套塑类型分类。', tip:'看“光纤 4 种分类” → 模式、折射率、材料、套塑（记“模折材套”）！' },
+    { id:'cn_f9', text:'9. Internet 由 {{路由器}} 、 {{通信线路}} 、终端设备和信息资源组成。', tip:'看“Internet 组成 + 终端 + 信息资源” → 缺了中间骨干硬件：【路由器】和【通信线路】！' },
+    { id:'cn_f10', text:'10. 对网络信息产生安全威胁的因素主要有： {{人为因素（非法访问/黑客攻击）}} 、 {{自然灾害（环境因素）}} 、信息泄密、服务干扰、病毒传播、固有缺陷和线路质量等。', tip:'看“安全威胁因素” → 先天灾(自然灾害)后人祸(人为攻击/窃取篡改)！' },
+    { id:'cn_f11', text:'11. 近年来数据交换方式有了新的发展，有多种高速网络技术，如 {{帧中继}} 、 {{ATM（异步传输模式）}} 、综合业务数字网络，以及光交换技术等。', tip:'看“高速网络技术 + 综合业务数字网” → 第 3 章紧挨着的两大技术：【帧中继】和【ATM】！' },
+    { id:'cn_f12', text:'12. ATM 网的虚连接可以分为 {{虚路径（VP）}} 和 {{虚通道（VC）}} 两级。', tip:'看“ATM 虚连接两级” → 记大路包小道：【虚路径(VP)】和【虚通道(VC)】！' },
+    { id:'cn_f13', text:'13. 路由器的作用是 {{连接不同网络（网间互连）}} 、 {{路径选择（路由转发）}} 、实现网络层的一些功能、流量控制、网络管理与安全和多协议路由选择等。', tip:'看“路由器作用” → 最本职两件事：【连接不同网络】、【路由选择(分组转发)】！' },
+    { id:'cn_f14', text:'14. 在 C 类 IP 地址的四段号码中，前三段号码为 {{网络}} 号码，剩下的一段为 {{主机}} 的号码。', tip:'看“C类IP + 前三段/剩一段” → 前3段定小区=【网络】，后1段定门牌=【主机】！' },
+    { id:'cn_f15', text:'15. 新一代的防火墙有 {{分布式防火墙}} 、 {{嵌入式防火墙（或硬件/芯片级防火墙）}} 和智能防火墙几种类型。', tip:'看“新一代防火墙 + 智能防火墙” → 记【分布式防火墙】、【嵌入式防火墙】！' },
+    { id:'cn_f16', text:'16. 数据传输可以分为 {{模拟传输}} 和 {{数字传输}} （或基带传输和频带传输）两种传输方式。', tip:'看“数据传输两种方式” → 看复习PPT 2.3/2.4 两节标题：【模拟传输】和【数字传输】！' },
+    { id:'cn_f17', text:'17. CSMA/CD 算法是对共享介质访问进行控制的算法，其中包含了载波侦听、 {{多路访问}} 和 {{冲突检测}} 三部分内容。', tip:'看“CSMA/CD” → CS载波侦听 + MA【多路访问】 + CD【冲突检测】！' },
+    { id:'cn_f18', text:'18. 中继器是最简单的网络互连设备，主要完成 {{物理}} 层的功能，互联两个 {{相同}} 类型的网段。', tip:'看“中继器” → 第1层【物理】层，傻瓜信号放大只连【相同】类型网段！' },
+    { id:'cn_f19', text:'19. Internet 使用 {{路由器}} 和 {{TCP/IP 协议}} （或通信线路）将分布在世界各地的数以万计的、规模不一的计算机网络互联起来，形成一个超大型国际网。', tip:'看“Internet 互联起来” → 硬件靠【路由器】，软件规则靠【TCP/IP 协议】！' },
+    { id:'cn_f20', text:'20. 防火墙是一套独立的软硬件配置，它位于 {{内部网络（受保护网）}} 和 {{外部网络（Internet/公网）}} 之间，是两个网络之间的安全屏障。', tip:'看“防火墙位于___和___之间” → 像小区大门保安，挡在【内部网】和【外部网】之间！' }
+  ],
+  short: [
+    { id:'cn_s1', title:'1. 简述计算机网络的功能', freq:1, tip:'看“网络功能” → 4大点：传数据、享资源、分担活、更可靠！', keywords:['数据通信','资源共享(软/硬/数据)','负载均衡与分布处理','提高系统安全可靠性'], answer:'① 数据通信（最基本功能）；② 资源共享（包括硬件共享、软件共享和数据共享）；③ 负载均衡和分布处理（多台主机协同运算）；④ 提高系统的安全可靠性（互为备份容错）。' },
+    { id:'cn_s2', title:'2. 简述总线型网络的优缺点', freq:1, tip:'看“总线型优缺点” → 优点省线易接；缺点主干一断全瘫+冲突无实时！', keywords:['结构简单布线少成本低','易于扩充节点','主干故障全网瘫痪','冲突争用无实时性','故障诊断难'], answer:'优点：结构简单、布线少、成本低；单节点故障不影响全网；易于增删节点。缺点：主干总线一处断裂会导致全网瘫痪；共享信道易冲突、不能保证实时性；故障定位与隔离较困难。' },
+    { id:'cn_s3', title:'3. 简述树形网络的优缺点', freq:1, tip:'看“树形优缺点” → 像公司层级树：易扩展好查错，但越靠近根节点越脆弱！', keywords:['易于扩展','故障隔离容易','对根节点依赖大','根故障大面积瘫痪'], answer:'优点：层次清晰，易于扩展新分支和新节点；局部故障容易隔离和排查。缺点：节点对根节点和上级干线依赖性大，若根节点或高干线发生故障会导致整棵子树甚至全网瘫痪。' },
+    { id:'cn_s4', title:'4. 简述线路（电路）交换方式', freq:1, tip:'看“线路交换” → 像打电话：建路→通话→拆路，实时独占但利用率低！', keywords:['建立连接/传输/释放三阶段','独占物理信道','实时性好时延小','信道利用率低'], answer:'通信前必须在收发双方之间建立一条专用的物理通信线路，分为连接建立、数据传输、连接释放三个阶段。特点：通信期间独占信道、实时性强、数据按序不易丢失；缺点是连接建立有延迟、空闲时信道利用率低。' },
+    { id:'cn_s5', title:'5. 简述星形网络的优缺点', freq:1, tip:'看“星形优缺点” → 中心集线器/交换机牵所有线：好管理单机坏不连累，但中心一坏全挂+线多！', keywords:['集中管理易维护','单节点故障不影响全网','中心设备单点故障','布线量大成本高'], answer:'优点：控制简单、集中管理方便、故障诊断隔离容易、单个终端故障不影响其他节点。缺点：高度依赖中心节点（一旦故障全网瘫痪）；每个节点单独拉线，电缆耗费大、扩展受中心端口数限制。' },
+    { id:'cn_s6', title:'6. 简述分组交换方式', freq:1, tip:'看“分组交换” → 拆成小包+存储转发，分虚电路和数据报，利用率高！', keywords:['拆分固定上限分组','存储-转发','虚电路与数据报','信道利用率高','有额外开销和时延'], answer:'将长报文分割成若干较短的、带首部地址的“分组”，各节点采用存储-转发方式动态选路传输，到目的地再重新组装。分为虚电路和数据报两种。优点：信道利用率高、容错性强、适合突发数据；缺点：每个分组带头部开销、存在排队和乱序时延。' },
+    { id:'cn_s7', title:'7. 简述报文交换方式', freq:1, tip:'看“报文交换” → 整封信不拆包存储转发，可一发多，不适合语音！', keywords:['整个报文为单位','存储-转发','无需预先建链','可发多目的地/速率转换','时延大不适于实时语音'], answer:'以整个报文为单位，在交换节点采用“存储-转发”方式逐站传递，无需事先建立专用线路。优点：信道利用率较高、支持一对多发送及不同速率/代码转换；缺点：报文长度不限，节点缓存压力大、转发时延大，不适合实时语音和交互式通信。' },
+    { id:'cn_s8', title:'8. 简述路由器的工作原理', freq:1, tip:'看“路由器原理” → 网络层收分组 → 拆包看目的IP → 查路由表选下一跳 → 转发！', keywords:['工作在网络层','读取目的IP地址','查找路由表','选择最佳下一跳','存储转发分组'], answer:'路由器工作在网络层，连接多个不同网络。收到数据包后，提取其中的目的 IP 地址，查询内部路由表（确定匹配的目的网络和下一跳路由器地址），若找到最佳路径则重新封装帧头向对应端口转发，找不到则丢弃并返回差错报文。' },
+    { id:'cn_s9', title:'9. 简述 IP 地址与域名的关系', freq:1, tip:'看“IP与域名关系” → 机器认数字IP、人记字母域名，靠DNS翻译，可多对一！', keywords:['IP机器识别(32/128位)','域名便于人记忆','DNS系统相互解析','非严格一一对应(可多域名同IP)'], answer:'IP 地址是网络层用于唯一标识主机的数字地址，便于机器路由但不便记忆；域名是层次化的字符名称，方便人类记忆。两者通过域名系统（DNS）完成域名到 IP 的解析映射；它们不是绝对一一对应，多个域名可指向同一 IP，同一域名也可对应多个负载均衡 IP。' },
+    { id:'cn_s10', title:'10. 简述防火墙的主要技术', freq:1, tip:'看“防火墙主要技术” → 3大金刚：包过滤、应用级网关(代理)、状态检测！', keywords:['包过滤技术','应用级网关(代理服务器)','状态检测技术','网络地址转换(辅助)'], answer:'主要包括：① 包过滤技术（在网络层/传输层检查 IP、端口、协议，按规则放行或丢弃）；② 应用级网关/代理服务技术（在应用层截断连接并检查应用内容，隐藏内网拓扑）；③ 状态检测技术（动态跟踪会话连接状态表，兼顾安全与效率）。' },
+    { id:'cn_s11', title:'11. 简述网桥的工作原理', freq:1, tip:'看“网桥原理” → 数据链路层看MAC → 自学习建表 → 同网段过滤、跨网段转发！', keywords:['数据链路层','检查MAC地址','自学习建立转发表','过滤本网段流量','跨网段转发/隔离冲突域'], answer:'网桥工作在数据链路层。收到数据帧时，先记录源 MAC 地址及进入端口以自动更新 MAC 转发表；再查目的 MAC 地址：若目的主机与源主机在同一网段则直接丢弃（过滤），若在另一网段则转发过去，未知则泛洪广播，从而有效隔离冲突域。' },
+    { id:'cn_s12', title:'12. 简述 IPv6 与 IPv4 的区别', freq:1, tip:'看“IPv6 vs IPv4” → 地址32变128位、首部定长简化、原生IPSec安全、即插即用！', keywords:['地址长度 32位→128位','固定简化首部(40字节)','内置安全(IPSec)','支持自动配置与QoS'], answer:'① 地址空间极大扩展：IPv4 为 32 位，IPv6 为 128 位；② 首部格式简化：IPv6 采用固定 40 字节基本首部，路由器不再分片，转发更快；③ 安全性增强：原生集成 IPSec 加密与认证；④ 支持无状态地址自动配置、更好支持移动性和服务质量（QoS）。' },
+    { id:'cn_s13', title:'13. 简述常见的网络安全风险', freq:1, tip:'看“网络安全风险” → 攻系统漏洞、传病毒木马、窃听篡改、拒绝服务！', keywords:['协议与系统漏洞','病毒/木马/蠕虫','信息窃听与篡改','拒绝服务攻击(DoS/DDoS)','内部管理疏漏'], answer:'主要包括：① 网络协议及操作系统/应用软件的固有安全漏洞；② 恶意代码（计算机病毒、蠕虫、木马）的入侵与传播；③ 外部黑客攻击（窃听、截获、伪造、篡改、拒绝服务 DoS/DDoS 攻击）；④ 内部人员越权操作、弱口令及管理制度缺失。' },
+    { id:'cn_s14', title:'14. 简述虚拟局域网（VLAN）概念', freq:1, tip:'看“VLAN概念” → 不受物理位置限制，在交换机上用软件逻辑划成多个广播域！', keywords:['逻辑划分工作组','不受物理位置限制','隔离广播域','提高安全性与灵活性'], answer:'虚拟局域网（VLAN）是在交换式局域网基础上，通过网络管理软件将物理位置分散的节点在逻辑上划分成若干独立的广播域。同一 VLAN 内主机可像在同一个物理局域网一样直接通信，不同 VLAN 间广播隔离、需经三层路由通信，提升安全性与管理灵活性。' },
+    { id:'cn_s15', title:'15. 简述 Internet 的特点', freq:1, tip:'看“Internet特点” → 全球最大开放网、TCP/IP统一协议、网状结构、资源极丰富！', keywords:['全球性开放互连','统一采用 TCP/IP 协议','分布式网状结构','海量信息资源与丰富服务'], answer:'① 规模庞大、覆盖全球的开放式“网络的网络”；② 采用统一的 TCP/IP 协议族实现异构网络互联；③ 去中心化的分布式网状拓扑，容错和扩展性极强；④ 提供 WWW、Email、FTP 等丰富应用服务与海量共享信息资源。' },
+    { id:'cn_s16', title:'16. 简述非适应型路由选择算法', freq:1, tip:'看“非适应型路由” → 死板不看实时路况，记住3个名字：固定式、扩散(泛射)式、随机式！', keywords:['不随网络拓扑/流量变化','静态预设路由','固定式路由','扩散(泛射)式路由','随机式路由'], answer:'非适应型（静态）路由算法在选路时不测量当前网络的实时流量和拓扑变化，而是预先设定固定规则。典型算法包括：① 扩散式（泛射式）路由；② 随机式路由；③ 固定式（静态路由表）路由。优点是实现简单、开销小；缺点是无法适应网络拥塞或链路故障。' },
+    { id:'cn_s17', title:'17. 简述网关的工作原理', freq:1, tip:'看“网关原理” → 传输层及以上拆包重装，完成两种完全不同协议体系之间的翻译！', keywords:['工作在传输层及高层','异构网络互连','拆包并重新封装','高层协议/数据格式转换'], answer:'网关工作在 OSI 传输层及以上各层，用于互连体系结构完全不同的异构网络。它接收来自一种网络协议的数据，逐层解封至高层后，按照目标网络的协议标准进行语义、数据格式和地址体系的转换并重新封装发送，充当不同网络体系间的“翻译官”。' },
+    { id:'cn_s18', title:'18. 简述 FTP 协议', freq:1, tip:'看“FTP协议” → 应用层文件传输，C/S模式，两条TCP连接（21控制+20数据）！', keywords:['文件传输协议(应用层)','C/S 客户端/服务器模式','基于 TCP 可靠传输','控制连接(21)与数据连接(20)'], answer:'FTP（文件传输协议）是 TCP/IP 应用层协议，基于客户端/服务器（C/S）模式和可靠的 TCP 传输，用于在远程主机与本地主机间上传、下载文件。它采用双连接机制：一条控制连接（默认 21 端口）传送命令，一条数据连接（默认 20 端口）传送实际文件。' },
+    { id:'cn_s19', title:'19. 简述网络安全目标是什么？', freq:1, tip:'看“安全目标” → 必背 5 个词：保密性、完整性、可用性、可控性、不可否认性！', keywords:['保密性(防泄露)','完整性(防篡改)','可用性(防瘫痪)','可控性','不可否认性(抗抵赖)'], answer:'网络安全的核心目标包括五大要素：① 保密性（防止信息泄露给非授权者）；② 完整性（确保信息在存储传输中不被篡改破坏）；③ 可用性（保障合法用户随时可正常访问服务）；④ 可控性（对信息内容与传播实施有效控制）；⑤ 不可否认性（防止通信双方事后抵赖）。' },
+    { id:'cn_s20', title:'20. 简述计算机病毒的特征', freq:1, tip:'看“病毒特征” → 必背 5 个性：传染性、隐蔽性、潜伏性、破坏性、可执行/寄生性！', keywords:['传染性(核心)','隐蔽性','潜伏性','破坏性','寄生性/触发性'], answer:'计算机病毒是一段人为编写的恶意程序代码，具有以下典型特征：① 传染性（自我复制传播，最核心特征）；② 隐蔽性（寄生在正常程序或引导区不易察觉）；③ 潜伏性（平时隐藏，满足特定条件才发作）；④ 破坏性（占用资源、破坏数据或系统）；⑤ 可执行性与针对性。' }
+  ]
+};
+
+window.CN_EXTRA = {
+  id: 'cn',
+  shortName: '计算机网络',
+  heroHTML: `
+    <h1>📘 计算机网络与通信：0 基础程序员速刷 75+ 全攻略</h1>
+    <p>严格对照《总复习 PPT》+《全量作业》整理：先用一张“快递发包全景图”串通全书，再按 <strong>4 大主题精讲 + 7 道 20 分计算题断点手算 + 71 道单选条件反射记忆点 + 20 填空 + 20 简答对比口诀</strong> 一页刷穿！</p>
+    <div class="hero-badges">
+      <span class="h-badge">📊 卷面：单选 30 + 填空 20 + 简答 30 + 综合计算 20</span>
+      <span class="h-badge">✂️ 老师划掉不考：第5章网络OS / 傅里叶 / 无线通信 / 卫星通信 / WLAN</span>
+      <span class="h-badge">🔥 作业原题复现率极高（部分考点作业里重复了 4~5 次！）</span>
+    </div>
+  `,
+  overviewHTML: `
+    <div class="card">
+      <div class="tbl-wrap"><table class="tbl">
+        <tr><th>题型</th><th>满分</th><th>程序员保底目标</th><th>怎么最省时间拿分</th></tr>
+        <tr class="hl-row"><td><strong>四、综合计算题</strong></td><td>20 分</td><td><strong>18 ~ 20 分</strong></td><td>作业一共只给了 <strong>7 道计算题</strong>（CRC 2道 + 5道套公式），程序员 30 分钟学会直接拿满分！</td></tr>
+        <tr class="hl-row"><td><strong>一、单选题</strong></td><td>30 分</td><td><strong>25 ~ 28 分</strong></td><td>作业 101 题去重后实际只有 <strong>71 题</strong>（其中 22 道反复出现！），靠「1秒记忆点」闭眼秒选！</td></tr>
+        <tr><td><strong>二、填空题</strong></td><td>20 分</td><td><strong>14 ~ 18 分</strong></td><td>作业一共 <strong>20 题</strong>，一半答案跟单选题完全重合，顺手就能写出来！</td></tr>
+        <tr><td><strong>三、简答题</strong></td><td>30 分</td><td><strong>18 ~ 24 分</strong></td><td>作业 <strong>20 题</strong>已按 5 组打包对比，每组记 1 句口诀 + 4 个红字词即可！</td></tr>
+        <tr><td><strong>合计</strong></td><td>100 分</td><td><strong>75 ~ 90 分</strong></td><td><strong>预计 3.5 小时</strong>：阶段1(1h 主题+7道计算) → 阶段2(1.5h 71道单选+20填空) → 阶段3(1h 20简答)</td></tr>
+      </table></div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 780 185" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+          <rect width="780" height="185" fill="#fff" rx="8"/>
+          <text x="390" y="22" text-anchor="middle" font-size="14" font-weight="900" fill="#1e3a8a">🗺️ 计网全书一张图串通：你在浏览器敲回车，数据包经过哪 4 关 + 哪 4 件设备？</text>
+          <defs><marker id="acn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#2563eb"/></marker></defs>
+          <rect x="14" y="42" width="166" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="97" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#1e40af">4. 应用层 (高3层)</text>
+          <text x="97" y="84" text-anchor="middle" font-size="11.5" fill="#1e293b">HTTP网页 / DNS查IP</text>
+          <text x="97" y="101" text-anchor="middle" font-size="11.5" fill="#1e293b">FTP / Telnet / IMAP</text>
+          <text x="97" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">表示层加密 · 设备=网关</text>
+          <line x1="180" y1="88" x2="206" y2="88" stroke="#2563eb" stroke-width="2" marker-end="url(#acn)"/>
+
+          <rect x="208" y="42" width="166" height="92" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="291" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#5b21b6">3. 传输层 (端到端)</text>
+          <text x="291" y="84" text-anchor="middle" font-size="11.5" fill="#1e293b">找电脑里的哪个进程!</text>
+          <text x="291" y="101" text-anchor="middle" font-size="11.5" fill="#1e293b">TCP(可靠报文) / UDP</text>
+          <text x="291" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">跨体系转换 → 网关</text>
+          <line x1="374" y1="88" x2="400" y2="88" stroke="#2563eb" stroke-width="2" marker-end="url(#acn)"/>
+
+          <rect x="402" y="42" width="168" height="92" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+          <text x="486" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#92400e">2. 互连层/网络层</text>
+          <text x="486" y="84" text-anchor="middle" font-size="11.5" fill="#1e293b">找机器! IP/ICMP/ARP</text>
+          <text x="486" y="101" text-anchor="middle" font-size="11.5" fill="#1e293b">分组选路(只存下一跳)</text>
+          <text x="486" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">核心设备 = 路由器</text>
+          <line x1="570" y1="88" x2="596" y2="88" stroke="#2563eb" stroke-width="2" marker-end="url(#acn)"/>
+
+          <rect x="598" y="42" width="168" height="92" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="682" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#065f46">1. 链路层 + 物理层</text>
+          <text x="682" y="84" text-anchor="middle" font-size="11.5" fill="#1e293b">链路: 帧/MAC/CRC/网桥</text>
+          <text x="682" y="101" text-anchor="middle" font-size="11.5" fill="#1e293b">物理: 比特/双绞线/光纤</text>
+          <text x="682" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">物理设备 = 中继/转发器</text>
+
+          <rect x="14" y="146" width="752" height="28" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+          <text x="390" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">🛡️ 外层护盾（第7章网络安全）：防火墙（包过滤/代理/状态检测，不含NAT） + VPN（隧道技术） + 加密/数字签名（DES对称不能签名！）</text>
+        </svg>
+      </div>
+    </div>
+  `,
+  themes: [
+    {
+      id: 'cn_t1', hot: true, badge: '🔥 主题 1 · 单选占 20+ 题！',
+      title: '主题 1：网络 4 件套设备 + OSI 七层 / TCP-IP 四层（一口气秒杀 20 道作业题）',
+      html: `
+        <div class="box-dev"><strong>🧠 1 句生活画面记住全部 4 件互连设备（从底层到高层）：</strong><br>
+        上海发信号到北京遇到 4 个麻烦：① 线长衰减 → <strong>物理层：中继器/转发器/集线器</strong>（只放大电信号，连同类型网段）；② 本楼太吵要门卫按门牌过滤 → <strong>数据链路层：网桥/桥接器/交换机</strong>（看 MAC，支持即插即用与不同格式帧重组）；③ 跨小区选路口 → <strong>网络层：路由器</strong>（看 IP，存转分组，路由表只存“目的网络+下一跳IP”）；④ 跨国家语言协议完全不同 → <strong>传输层及以上：网关</strong>（高级协议翻译官）！</div>
+        <div class="tbl-wrap"><table class="tbl">
+          <tr><th>高频易混问法</th><th>标准答案（条件反射锁定！）</th><th>为什么（1 句逻辑）</th></tr>
+          <tr><td>解决<strong>计算机之间</strong>通信问题在哪层？</td><td><strong>网际层（网络层）</strong></td><td>IP 地址负责把包从这台机器送到那台机器</td></tr>
+          <tr><td>提供<strong>应用进程之间端—端</strong>连接在哪层？</td><td><strong>传输层</strong></td><td>TCP/UDP 端口号负责找到机器里的微信/浏览器进程</td></tr>
+          <tr><td>OSI 中完成<strong>加密功能</strong>的是哪层？</td><td><strong>表示层</strong></td><td>加密/压缩/编码都是改数据的“表现形式”</td></tr>
+          <tr><td>TCP/IP 4 层从低到高顺序？</td><td><strong>主机-网络 → 互连 → 传输 → 应用</strong></td><td>先接网线 → IP选路 → 端口进程 → 给人用</td></tr>
+          <tr><td>网络协议三要素？</td><td><strong>语法、语义、时序（同步）</strong></td><td>格式长啥样 + 每位啥意思 + 谁先发谁后发</td></tr>
+        </table></div>
+      `
+    },
+    {
+      id: 'cn_t2', hot: true, badge: '🔥 主题 2 · 交换/帧中继/ATM/拓扑',
+      title: '主题 2：三大交换、帧中继、ATM、双工与拓扑（最爱出“哪项不正确”题！）',
+      html: `
+        <div class="box-dev"><strong>🧠 3 种数据交换对比（打电话 vs 寄整箱大货 vs 拆小快递盒）：</strong><br>
+        ① <strong>电路（线路）交换</strong>：独占一条物理专线 → 实时性好、<strong>数据不易丢失</strong>（说“较易丢失”必错！），但利用率低；<br>
+        ② <strong>报文交换</strong>：整封报文“存储-转发”，长度不限，可发多个目的地、可做速率/代码转换 → <strong>时延大，绝不适合语音或实时交互</strong>！<br>
+        ③ <strong>分组交换</strong>：切小包存储转发（分虚电路+数据报）→ <strong>公用数据网（考3次！）和以太网</strong>全用它！</div>
+        <div class="step-card">
+          <div class="step-h">⚡ 高频 6 条秒杀铁律（直接对号入座选择题！）</div>
+          <p><strong>1. 帧中继：</strong>名字带“帧”（链路层）→ 砍掉网络层提速，中间节点只有 <strong>物理层 + 链路层</strong>（作业考 3 次！）。</p>
+          <p><strong>2. ATM：</strong>盯首字母 <strong>A = 异步</strong> → 采用<strong>异步时分多路复用</strong>；异步 = <strong>信元不需周期性出现</strong>；虚路径 VP / 虚通道 VC 用于<strong>路由选择</strong>。</p>
+          <p><strong>3. 拓扑结构 4 题通杀：</strong><strong>Internet = 网状</strong>（考 4 次！）；局域网不含<strong>全连接网型</strong>；广域网拓扑选<strong>集中式结构</strong>；总线型缺点 = <strong>不能保证及时传送、无实时性</strong>；星型连服务器和工作站 = <strong>集线器</strong>。</p>
+          <p><strong>4. 双工与介质：</strong>双向但同一时刻只走一边（对讲机）= <strong>半双工</strong>；双绞线分<strong>屏蔽/非屏蔽</strong>；一根光纤用波分复用(WDM)可传<strong>多个载波</strong>（说“只能传一个载波”必错！）。</p>
+          <p><strong>5. CSMA/CD：</strong>大家先听再抢发 → <strong>不存在集中控制结点</strong>；三部分 = 载波侦听 + 多路访问 + 冲突检测。</p>
+          <p><strong>6. 通信三要素与演化：</strong>通信系统三要素 = <strong>信源、通信媒体、信宿</strong>（考 3 次！）；里程碑 = <strong>ARPA 网</strong>；结合始于 <strong>20世纪50年代</strong>；二代特点 = <strong>计算机-计算机网络</strong>；专线可省去<strong>建立通信线路</strong>阶段。</p>
+        </div>
+      `
+    },
+    {
+      id: 'cn_t3', hot: true, badge: '🔥 主题 3 · Internet / IP / 网络安全',
+      title: '主题 3：Internet 协议字母锚点 + IP 分类 + 网络安全攻防',
+      html: `
+        <div class="box-dev"><strong>🔤 英文协议只盯 1 个字母（1 秒绝不混！）：</strong><br>
+        • <code>D<b style="color:var(--red)">N</b>S</code>（Name）= 域名→IP 映射，属于<strong>应用层</strong>（作业考 3 次！）<br>
+        • <code><b style="color:var(--red)">H</b>TTP</code>（Hypertext）= WWW 浏览器传网页 | <code><b style="color:var(--red)">T</b>elnet</code> = 远程登录 | <code><b style="color:var(--red)">F</b>TP</code> = 文件传输<br>
+        • <code><b style="color:var(--red)">S</b>MTP</code>（Send）发邮件 vs <code>I<b style="color:var(--red)">M</b>AP</code> 收邮件 | <code>SNMP</code>（网管）属于<strong>应用层</strong>（不属于互连层！）<br>
+        • <code>IP / ICMP / ARP / RARP</code> = 全是<strong>互连层（网络层）</strong>！IP 向传输层提供<strong>无连接不可靠</strong>服务；IP 分段途中<strong>可能再次分段，但绝不重组</strong>（到终点才拼）。</div>
+        <div class="step-card">
+          <div class="step-h">🛡️ IP 地址 & 安全 5 条闭眼选结论</div>
+          <p><strong>1. IP 分类看首段：</strong>A类 <code>1~126</code>，<strong>B类 <code>128~191</code></strong>（如 <code>159.226.181.1</code> → B类！），C类 <code>192~223</code>（前3段网络号+后1段主机号）；掩码网络位全 <code>1</code>、主机位全 <code>0</code>；<strong>IPv6 = 128 位</strong>。</p>
+          <p><strong>2. 4 大安全攻击对号入座：</strong>攻保密性(偷看) = <strong>截获</strong>（考2次！）；攻可用性(搞瘫痪) = <strong>中断 / 拒绝服务</strong>（所以“拒绝服务”不属于信息泄露，“避免拒绝服务”= <strong>可用性</strong>！）；攻完整性 = 修改；攻真实性 = 伪造。</p>
+          <p><strong>3. 数字签名：</strong><strong>DES</strong> 是对称加密（双方钥匙相同无法防抵赖）→ <strong>不能用于数字签名</strong>！（RSA/DSS/Hash 都可以）。</p>
+          <p><strong>4. VPN & 防火墙：</strong>VPN 基本技术 = <strong>隧道技术</strong>（考2次！）；防火墙 3 大主流技术 = 包过滤、应用级网关、代理服务（<strong>不含 NAT 技术</strong>！）。</p>
+        </div>
+      `
+    },
+    {
+      id: 'cn_t4', hot: true, badge: '🔥 主题 4 · 20 分综合计算题（全 7 题零跳步！）',
+      title: '主题 4：计网 20 分大题全 7 道原题「先认词 + 4 步一行不跳手算」',
+      html: `
+        <div class="box-trap"><strong>🚨 计算题最容易丢分的 3 处单位陷阱（动笔前先扫一眼！）：</strong><br>
+        ① 看到<strong>字节 (Byte)</strong> + 速率 <code>bps</code> → 立刻 <strong>× 8 变 bit</strong>！反过来求字节最后必须 <strong>÷ 8</strong>！<br>
+        ② 看到 <strong>ms（毫秒）</strong> → <strong>÷ 1000 变秒 s</strong>！<br>
+        ③ 停等 / 管道 / CSMA-CD 凡是涉及“发出去+确认/碰撞信号回来”，传播时延一律乘 <strong>2 倍（2τ）</strong>！</div>
+
+        <div class="step-card">
+          <div class="step-h">① 作业综合题 #1（CRC 检错）& #3（CRC 编码）—— 规则：同 0 异 1、绝不借位！</div>
+          <p>• <strong>检错题（不补 0）：</strong>收到 <code>1010111001100111</code>，<code>G(x)=X⁴+X²+X+1</code>（缺X³写 <code>10111</code>）→ 4 轮异或刚好除尽，<strong>余数 = 0000 → 数据传输没有出错</strong>！</p>
+          <p>• <strong>编码题（尾巴补 r=4 个 0）：</strong>发送多项式 <code>X¹¹+X⁸+X⁷+X⁶+X⁴+X³+X²+1</code> → <code>100111011101</code>，补 4 个 0 得 <code>1001110111010000</code> ÷ <code>10111</code> → <strong>余数 = 1100</strong> → 最终 CRC 编码 = <strong><code>1001110111011100</code></strong>！</p>
+          <a class="cta-btn" href="demo.html">▶ 去演草纸点【下一步】看这两道 CRC 动画全过程</a>
+        </div>
+
+        <div class="step-card">
+          <div class="step-h">② 作业综合题 #5（奈奎斯特定理：4000Hz，16电平）</div>
+          <p>1. 最大信号传输速率（波特率）= <code>2 × 带宽 = 2 × 4000 = </code><span class="mono">8000 Baud</span>；<br>
+          2. 算 <code>log₂16</code>（问几个 2 相乘等于 16：2×2×2×2=16 → <strong>4</strong>）；<br>
+          3. 最大数据传输速率 = <code>8000 × 4 = </code><span class="mono">32000 bps（32 kbps）</span> ✅</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-h">③ 作业综合题 #6（停等协议：40字节，总120ms，单程20ms）</div>
+          <p>1. 帧长变 bit：<code>40 × 8 = 320 bit</code>；<br>
+          2. 往返传播时延：<code>2 × 20 = 40 ms</code>；<br>
+          3. 抠出发送时延：<code>120 - 40 = 80 ms = 0.08 s</code>；<br>
+          4. 去小数点求速率：<code>320 ÷ 0.08 = 32000 ÷ 8 = </code><span class="mono">4000 bps（4 kbps）</span> ✅</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-h">④ 作业综合题 #4（地月传照片：3.8×10⁵km，200Kbps，501.3s，求字节数）</div>
+          <p>1. 单程传播时延：<code>(3.8×10⁵) ÷ (3×10⁵) ≈ 1.3 s</code>；<br>
+          2. 抠出发送时延：<code>501.3 - 1.3 = 500 s</code>（刚好凑整！）；<br>
+          3. 总比特数：<code>200×10³ × 500 = 10⁸ bit</code>；<br>
+          4. <strong>别忘 ÷8 变字节</strong>：<code>10⁸ ÷ 8 = </code><span class="mono">1.25×10⁷ 字节（12.5 MB）</span> ✅</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-h">⑤ 作业综合题 #2（卫星窗口利用率：1Mbps，5625bit，270ms，窗口=4）</div>
+          <p>1. 发 1 帧时间：<code>5625 ÷ 10⁶ = 0.005625 s = 5.625 ms</code>；连发 4 帧 = <code>4 × 5.625 = 22.5 ms</code>；<br>
+          2. 往返传播时延：<code>2 × 270 = 540 ms</code>；<br>
+          3. 按题干括号公式：<code>22.5 ÷ (22.5 + 540) = 22.5 ÷ 562.5 = 225 ÷ 5625 = 1/25 = </code><span class="mono">4%</span> ✅</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-h">⑥ 作业综合题 #7（CSMA/CD 最小帧长：2km，2500字节，200000km/s，求速率）</div>
+          <p>1. 最小帧长变 bit：<code>2500 × 8 = 20000 bit</code>；<br>
+          2. 争用期（往返传播 2τ）：<code>2 × (2 ÷ 200000) = 2 × 10⁻⁵ s</code>；<br>
+          3. 由 <code>L_min = R × 2τ</code>：<code>R = 20000 ÷ (2×10⁻⁵) = 10000 × 10⁵ = 10⁹ bps = </code><span class="mono">1 Gbps（1000 Mbps）</span> ✅</p>
+          <a class="cta-btn" style="background:var(--green)" href="demo.html#cards">▶ 去演草纸逐行展开练这 5 道计算</a>
+        </div>
+      `
+    }
+  ],
+  mcqGroups: [
+    { id:'g1', title:'第一组：网络设备与分层体系（OSI / TCP-IP）', rule:'物理=中继/转发/集线器；链路=帧/MAC/网桥(即插即用+异构帧重组)；网络=IP/机器间/路由选路/路由器；传输=进程端到端/TCP+UDP；表示=加密；第三层以上/高层协议转换=网关！' },
+    { id:'g2', title:'第二组：三大数据交换、帧中继、ATM 与拓扑介质', rule:'公用网/以太网=分组；报文存储转发不适合语音；电路不易丢数据；帧中继=物理+链路；ATM=异步时分/不周期出现/VPI-VCI选路；Internet=网状；广域=集中式；总线无实时；半双工=独木桥；光纤WDM多载波！' },
+    { id:'g3', title:'第三组：Internet 协议、IP 地址与路由细节', rule:'DNS=应用层/域名→IP；HTTP=网页；Telnet=远程登录；IMAP=收邮件；SNMP=应用层；B类首段128~191(159)；IPv6=128位；路由表=目的网+下一跳IP；IP分段途中可再分但绝不重组；IP无连接不可靠！' },
+    { id:'g4', title:'第四组：网络安全、加密、防火墙、VPN 与概论杂项', rule:'保密性=截获；可用性=防拒绝服务；拒绝服务≠信息泄露；DES对称不能数字签名；VPN=隧道技术；防火墙不含NAT；通信三要素=信源/媒体/信宿；里程碑=ARPA；50年代结合；二代=计算机-计算机！' }
+  ],
+  mcqGroupMap: {
+    // g1: devices & layers
+    cn_m3:'g1', cn_m14:'g1', cn_m15:'g1', cn_m17:'g1', cn_m18:'g1', cn_m19:'g1', cn_m20:'g1',
+    cn_m23:'g1', cn_m24:'g1', cn_m29:'g1', cn_m34:'g1', cn_m38:'g1', cn_m40:'g1', cn_m47:'g1',
+    cn_m48:'g1', cn_m57:'g1', cn_m58:'g1', cn_m60:'g1', cn_m67:'g1', cn_m68:'g1', cn_m71:'g1',
+    // g2: switching, FR, ATM, topo, media
+    cn_m2:'g2', cn_m4:'g2', cn_m8:'g2', cn_m9:'g2', cn_m10:'g2', cn_m11:'g2', cn_m12:'g2',
+    cn_m16:'g2', cn_m21:'g2', cn_m25:'g2', cn_m26:'g2', cn_m27:'g2', cn_m31:'g2', cn_m32:'g2',
+    cn_m35:'g2', cn_m36:'g2', cn_m37:'g2', cn_m41:'g2', cn_m44:'g2', cn_m55:'g2', cn_m69:'g2',
+    // g3: Internet, IP, routing
+    cn_m28:'g3', cn_m39:'g3', cn_m42:'g3', cn_m43:'g3', cn_m49:'g3', cn_m50:'g3', cn_m51:'g3',
+    cn_m52:'g3', cn_m59:'g3', cn_m61:'g3', cn_m62:'g3', cn_m63:'g3', cn_m64:'g3', cn_m70:'g3',
+    // g4: security & basics
+    cn_m1:'g4', cn_m5:'g4', cn_m6:'g4', cn_m7:'g4', cn_m13:'g4', cn_m22:'g4', cn_m30:'g4',
+    cn_m33:'g4', cn_m45:'g4', cn_m46:'g4', cn_m53:'g4', cn_m54:'g4', cn_m56:'g4', cn_m65:'g4', cn_m66:'g4'
+  },
+  shortGroups: [
+    { id:'sg1', title:'A 组：网络拓扑优缺点（总线 / 星形 / 树形 · 3 题对比记！）', rule:'星形=中心好管但中心单点挂+线贵；总线=省线易加但主干一断全瘫+冲突无实时；树形=层级易扩展但依赖根节点！' },
+    { id:'sg2', title:'B 组：三大数据交换方式（线路 / 报文 / 分组 · 3 题对比记！）', rule:'线路=打电话三阶段独占实时利用率低；报文=整封存储转发不拆包可多发但不适合语音；分组=拆小包存储转发(虚电路+数据报)利用率高！' },
+    { id:'sg3', title:'C 组：核心互连设备原理（网桥 / 路由器 / 网关 + 非适应路由 · 4 题）', rule:'网桥=链路层看MAC自学习过滤转发；路由器=网络层看IP查路由表选下一跳转发；网关=高层拆包重装跨体系翻译；非适应路由=不看实时流量(固定/扩散/随机)！' },
+    { id:'sg4', title:'D 组：Internet、IP/域名、IPv6、VLAN、FTP 与网络功能（6 题）', rule:'网络4功能=通信/共享/分布/可靠；域名靠DNS转IP可多对一；IPv6=128位+40B定长首部+IPSec；VLAN=逻辑划分广播域；FTP=TCP双连接(21控+20数)！' },
+    { id:'sg5', title:'E 组：网络安全目标、风险、防火墙与病毒特征（4 题）', rule:'安全5目标=保密/完整/可用/可控/不可否认；防火墙3技术=包过滤/代理/状态检测；病毒5特征=传染/隐蔽/潜伏/破坏/寄生！' }
+  ],
+  shortGroupMap: {
+    cn_s2:'sg1', cn_s3:'sg1', cn_s5:'sg1',
+    cn_s4:'sg2', cn_s6:'sg2', cn_s7:'sg2',
+    cn_s8:'sg3', cn_s11:'sg3', cn_s16:'sg3', cn_s17:'sg3',
+    cn_s1:'sg4', cn_s9:'sg4', cn_s12:'sg4', cn_s14:'sg4', cn_s15:'sg4', cn_s18:'sg4',
+    cn_s10:'sg5', cn_s13:'sg5', cn_s19:'sg5', cn_s20:'sg5'
+  }
+};
+
+(function(){
+  const B = window.BANK_CN, E = window.CN_EXTRA;
+  const mcqs = B.mcq.map(q => ({ ...q, group: E.mcqGroupMap[q.id] || 'g4' }));
+  const shorts = B.short.map(s => ({ ...s, group: E.shortGroupMap[s.id] || 'sg4' }));
+  window.COURSE_GUIDE = {
+    id: 'cn', shortName: E.shortName, heroHTML: E.heroHTML, overviewHTML: E.overviewHTML,
+    themes: E.themes, mcqGroups: E.mcqGroups, mcqs: mcqs, fills: B.fill,
+    shortGroups: E.shortGroups, shorts: shorts
+  };
+})();
+
+const C = window.COURSE_GUIDE;
+const STORE = 'fudan_sprint_' + C.id + '_v1';
+
+let st = {
+  done: {},       // comp/theme, fill, short mastered
+  folded: {},
+  mcqAns: {},     // { id: chosenIdx }
+  mcqMode: 'study', // study | quiz
+  onlyHot: false,
+  search: '',
+  peekMcq: {},
+  revFill: {},
+  openShort: null,
+  dark: false
+};
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE);
+    if (raw) Object.assign(st, JSON.parse(raw), { search: '', peekMcq: {} });
+  } catch (e) {}
+  if (!st.openShort) {
+    st.openShort = {};
+    C.shorts.forEach(s => st.openShort[s.id] = true);
+  }
+  if (!st.folded) st.folded = {};
+  if (st.dark) document.body.classList.add('dark');
+}
+function save() {
+  const { search, peekMcq, ...keep } = st;
+  try { localStorage.setItem(STORE, JSON.stringify(keep)); } catch (e) {}
+}
+
+function updateHUD() {
+  const compDone = C.themes.filter(t => st.done[t.id]).length;
+  const mcqRight = C.mcqs.filter(q => st.mcqAns[q.id] === q.answer || st.done[q.id]).length;
+  const fillDone = C.fills.filter(f => st.done[f.id]).length;
+  const shortDone = C.shorts.filter(s => st.done[s.id]).length;
+
+  const est = (compDone / C.themes.length) * 20
+            + (mcqRight / C.mcqs.length) * 30
+            + (fillDone / C.fills.length) * 20
+            + (shortDone / C.shorts.length) * 30;
+  document.getElementById('progText').textContent =
+    `${C.shortName}预估：${est.toFixed(0)} 分（主题${compDone}/${C.themes.length} · 单选${mcqRight}/${C.mcqs.length} · 填空${fillDone}/${C.fills.length} · 简答${shortDone}/${C.shorts.length}）`;
+  document.getElementById('progFill').style.width = `${Math.min(100, est)}%`;
+}
+
+function renderStaticTop() {
+  document.getElementById('heroMount').innerHTML = C.heroHTML;
+  document.getElementById('overviewMount').innerHTML = C.overviewHTML;
+}
+
+function renderThemes() {
+  document.getElementById('themesMount').innerHTML = C.themes.map(t => {
+    const isDone = !!st.done[t.id];
+    const isFold = !!st.folded[t.id];
+    return `
+      <article class="card ${isDone ? 'done-card' : ''}">
+        <div class="badges"><span class="badge ${t.hot ? 'hot' : 'brand'}">${t.badge}</span></div>
+        <div class="card-head">
+          <h3>${t.title}</h3>
+          <div class="head-btns">
+            <button class="done-btn" data-fold="${t.id}">${isFold ? '▼ 展开精讲' : '▲ 收起'}</button>
+            <button class="done-btn ${isDone ? 'checked' : ''}" data-done="${t.id}">${isDone ? '✅ 已吃透' : '打卡已吃透'}</button>
+          </div>
+        </div>
+        ${isFold ? '' : t.html}
+      </article>
+    `;
+  }).join('');
+}
+
+function renderMcqs() {
+  document.getElementById('modeStudyBtn').classList.toggle('active', st.mcqMode === 'study');
+  document.getElementById('modeQuizBtn').classList.toggle('active', st.mcqMode === 'quiz');
+  const hotBtn = document.getElementById('filterHotBtn');
+  hotBtn.classList.toggle('active', st.onlyHot);
+  const hotCnt = C.mcqs.filter(q => q.freq >= 2).length;
+  hotBtn.textContent = st.onlyHot ? `🔥 正在只看高频重题 (${hotCnt}题 · 点此看全量)` : `🔥 只刷作业重复高频题 (${hotCnt}题)`;
+
+  const kw = st.search.trim().toLowerCase();
+  const letters = ['A', 'B', 'C', 'D'];
+  let html = '';
+
+  C.mcqGroups.forEach(grp => {
+    let items = C.mcqs.filter(q => q.group === grp.id);
+    if (st.onlyHot) items = items.filter(q => q.freq >= 2).sort((a,b) => b.freq - a.freq);
+    if (kw) items = items.filter(q => (q.stem + ' ' + (q.options||[]).join(' ') + ' ' + q.tip + ' ' + q.explain).toLowerCase().includes(kw));
+    if (!items.length) return;
+
+    html += `
+      <div class="group-banner">
+        <h3>${grp.title}（${items.length} 题）</h3>
+        <p><strong>💡 本组秒杀口诀：</strong>${grp.rule}</p>
+      </div>
+    `;
+    items.forEach((q, idx) => {
+      const chosen = st.mcqAns[q.id];
+      const isStudy = st.mcqMode === 'study';
+      const showAns = isStudy || chosen !== undefined;
+      const isRight = chosen === q.answer;
+      const opts = q.optionsHTML || q.options;
+
+      html += `
+        <div class="mcq-card ${isRight || st.done[q.id] ? 'ok-card' : ''}">
+          <div class="card-head" style="margin-bottom:6px">
+            <div class="badges" style="margin:0">
+              <span class="badge">原题 ${q.orig}</span>
+              ${q.freq >= 2 ? `<span class="badge hot">🔥 作业考了 ${q.freq} 次</span>` : ''}
+            </div>
+            <button class="done-btn ${st.done[q.id] || isRight ? 'checked' : ''}" data-done="${q.id}">${st.done[q.id] || isRight ? '✅ 已记住' : '标记会了'}</button>
+          </div>
+          <div class="mcq-stem">${idx + 1}. ${q.stem}</div>
+          ${q.diagramHTML || ''}
+          ${(isStudy || chosen !== undefined || st.peekMcq[q.id])
+            ? `<div class="mem-hook"><strong>⚡ 1秒记忆点：</strong>${q.tip}</div>`
+            : `<button class="btn" style="padding:4px 10px;font-size:12px;margin-bottom:8px" data-peek="${q.id}">💡 偷看记忆点</button>`}
+          <div class="opts">
+            ${opts.map((ot, oi) => {
+              let cls = '';
+              if (showAns) {
+                if (oi === q.answer) cls = 'correct';
+                else if (oi === chosen && chosen !== q.answer) cls = 'wrong';
+              }
+              return `<button class="opt ${cls}" data-qid="${q.id}" data-oi="${oi}"><span class="opt-k">${letters[oi]}</span><span>${ot}</span></button>`;
+            }).join('')}
+          </div>
+          ${showAns ? `<div class="mcq-exp"><strong>${isStudy ? `✅ 答案 ${letters[q.answer]}：` : (isRight ? '✅ 答对！' : `❌ 正确答案 ${letters[q.answer]}：`)}</strong>${q.explain}</div>` : ''}
+        </div>
+      `;
+    });
+  });
+
+  if (!html) html = `<div class="card" style="text-align:center;color:var(--muted)">没有搜到匹配的题目，换个关键词试试~</div>`;
+  document.getElementById('mcqMount').innerHTML = html;
+}
+
+function renderFills() {
+  document.getElementById('fillMount').innerHTML = C.fills.map(f => {
+    let idx = 0;
+    const body = f.text.replace(/\{\{([^}]+)\}\}/g, (_, ans) => {
+      const k = `${f.id}_${idx++}`;
+      const rev = !!st.revFill[k];
+      return `<button class="blank-chip ${rev ? 'rev' : ''}" data-fkey="${k}">${rev ? ans : '点击揭晓'}</button>`;
+    });
+    const isDone = !!st.done[f.id];
+    return `
+      <div class="fill-item ${isDone ? 'done-card' : ''}">
+        <div class="fill-body">
+          ${f.freq >= 2 ? `<span class="badge hot" style="margin-right:6px">🔥 考了 ${f.freq} 次</span>` : ''}
+          ${body}
+          <div class="fill-hook">⚡ ${f.tip}</div>
+        </div>
+        <button class="done-btn ${isDone ? 'checked' : ''}" data-done="${f.id}">${isDone ? '✅ 会了' : '打卡会了'}</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderShorts() {
+  let html = '';
+  C.shortGroups.forEach(grp => {
+    const items = C.shorts.filter(s => s.group === grp.id);
+    if (!items.length) return;
+    html += `
+      <div class="group-banner">
+        <h3>${grp.title}（${items.length} 题）</h3>
+        <p><strong>💡 本组对比通杀口诀：</strong>${grp.rule}</p>
+      </div>
+    `;
+    items.forEach(s => {
+      const isDone = !!st.done[s.id];
+      const isOpen = !!st.openShort[s.id];
+      html += `
+        <article class="card ${isDone ? 'done-card' : ''}">
+          <div class="badges">
+            ${s.freq >= 2 ? `<span class="badge hot">🔥 作业重复考了 ${s.freq} 次！必背</span>` : '<span class="badge brand">作业原题</span>'}
+          </div>
+          <div class="card-head">
+            <h3>${s.title}</h3>
+            <button class="done-btn ${isDone ? 'checked' : ''}" data-done="${s.id}">${isDone ? '✅ 已背熟' : '打卡已背熟'}</button>
+          </div>
+          <div class="box-tip" style="margin:6px 0"><strong>⚡ 1秒速记钩子：</strong>${s.tip}</div>
+          <div class="kw-row">${s.keywords.map(k => `<span class="kw">${k}</span>`).join('')}</div>
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn" data-toggleshort="${s.id}">${isOpen ? '🙈 收起完整答题模板' : '📖 展开完整答题模板'}</button>
+          </div>
+          ${isOpen ? `<div class="ans-detail">${s.answer}${s.svgHTML || ''}</div>` : ''}
+        </article>
+      `;
+    });
+  });
+  document.getElementById('shortMount').innerHTML = html;
+}
+
+function bindEvents() {
+  document.querySelectorAll('[data-done]').forEach(b => {
+    b.onclick = () => { const id = b.dataset.done; st.done[id] = !st.done[id]; save(); renderAll(); };
+  });
+  document.querySelectorAll('[data-fold]').forEach(b => {
+    b.onclick = () => { const id = b.dataset.fold; st.folded[id] = !st.folded[id]; save(); renderThemes(); bindEvents(); };
+  });
+  document.querySelectorAll('[data-peek]').forEach(b => {
+    b.onclick = () => { st.peekMcq[b.dataset.peek] = true; renderMcqs(); bindEvents(); };
+  });
+  document.querySelectorAll('[data-qid]').forEach(b => {
+    b.onclick = () => {
+      const qid = b.dataset.qid, oi = Number(b.dataset.oi);
+      st.mcqAns[qid] = oi;
+      const q = C.mcqs.find(x => x.id === qid);
+      if (q && oi === q.answer) st.done[qid] = true;
+      save(); updateHUD(); renderMcqs(); bindEvents();
+    };
+  });
+  document.querySelectorAll('[data-fkey]').forEach(b => {
+    b.onclick = () => { const k = b.dataset.fkey; st.revFill[k] = !st.revFill[k]; save(); renderFills(); bindEvents(); };
+  });
+  document.querySelectorAll('[data-toggleshort]').forEach(b => {
+    b.onclick = () => { const id = b.dataset.toggleshort; st.openShort[id] = !st.openShort[id]; save(); renderShorts(); bindEvents(); };
+  });
+}
+
+function renderAll() {
+  updateHUD();
+  renderThemes();
+  renderMcqs();
+  renderFills();
+  renderShorts();
+  bindEvents();
+}
+
+document.getElementById('modeStudyBtn').onclick = () => { st.mcqMode = 'study'; save(); renderMcqs(); bindEvents(); };
+document.getElementById('modeQuizBtn').onclick = () => { st.mcqMode = 'quiz'; st.peekMcq = {}; save(); renderMcqs(); bindEvents(); };
+document.getElementById('filterHotBtn').onclick = () => { st.onlyHot = !st.onlyHot; save(); renderMcqs(); bindEvents(); };
+document.getElementById('mcqSearch').oninput = e => { st.search = e.target.value; renderMcqs(); bindEvents(); };
+document.getElementById('showAllFillBtn').onclick = () => {
+  C.fills.forEach(f => { let i = 0; f.text.replace(/\{\{([^}]+)\}\}/g, () => { st.revFill[`${f.id}_${i++}`] = true; }); });
+  save(); renderFills(); bindEvents();
+};
+document.getElementById('hideAllFillBtn').onclick = () => { st.revFill = {}; save(); renderFills(); bindEvents(); };
+document.getElementById('expandShortBtn').onclick = () => { C.shorts.forEach(s => st.openShort[s.id] = true); save(); renderShorts(); bindEvents(); };
+document.getElementById('collapseShortBtn').onclick = () => { st.openShort = {}; save(); renderShorts(); bindEvents(); };
+document.getElementById('resetProgBtn').onclick = () => {
+  if (!confirm(`确定清空「${C.shortName}」全部打卡与作答记录吗？`)) return;
+  st.done = {}; st.mcqAns = {}; save(); renderAll();
+};
+document.getElementById('darkBtn').onclick = () => {
+  st.dark = !st.dark; document.body.classList.toggle('dark', st.dark); save();
+};
+
+load();
+renderStaticTop();
+renderAll();
+</script>
+</body>
+</html>
